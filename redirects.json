@@ -1,0 +1,26 @@
+{
+  "/dog-age/": [
+    301,
+    "/dog-age-calculator-by-breed/"
+  ],
+  "/puppy-weight/": [
+    301,
+    "/puppy-weight-calculator/"
+  ],
+  "/tools/cat-age-calculator/": [
+    301,
+    "/cat-age-calculator/"
+  ],
+  "/tools/cat-years-to-human-years/": [
+    301,
+    "/cat-years-to-human-years/"
+  ],
+  "/tools/dog-age-calculator/": [
+    301,
+    "/dog-age-calculator/"
+  ],
+  "/tools/dog-years-to-human-years/": [
+    301,
+    "/dog-years-to-human-years/"
+  ]
+}

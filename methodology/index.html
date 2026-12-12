@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How AgePaws Calculates Pet Ages: Methods and Sources</title>
+  <meta name="description" content="The formulas, published lifespan and maturity figures, and known limits behind every AgePaws pet age calculator.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://agepaws.com/methodology/">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=2026121203">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgePaws">
+  <meta property="og:url" content="https://agepaws.com/methodology/">
+  <meta property="og:title" content="How AgePaws Calculates Pet Ages: Methods and Sources">
+  <meta property="og:description" content="The formulas, published lifespan and maturity figures, and known limits behind every AgePaws pet age calculator.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agepaws.com/"},{"@type":"ListItem","position":2,"name":"Methodology and sources","item":"https://agepaws.com/methodology/"}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="AgePaws home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="10.2" cy="10" r="2.7"/><circle cx="16" cy="8.2" r="2.7"/><circle cx="21.8" cy="10" r="2.7"/><circle cx="25.8" cy="14.8" r="2.3"/><path d="M16 13.4c4 0 8.2 4 8.2 7.5 0 2.4-1.9 4-4.2 4-1.6 0-2.8-.7-4-.7s-2.4.7-4 .7c-2.3 0-4.2-1.6-4.2-4 0-3.5 4.2-7.5 8.2-7.5Z"/></svg></span>
+        <span class="brand-text">AgePaws<small>Pet age calculators</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="dogs-menu">Dogs<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu" id="dogs-menu">
+            <div class="nav-menu-group">
+              <p class="nav-menu-label">Age</p>
+              <a href="/dog-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Dog age calculator</span><span class="nav-menu-desc">Human years by adult size</span></span></a>
+              <a href="/dog-age-calculator-by-breed/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.5"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.5"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.5"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.5"/></svg></span><span><span class="nav-menu-title">Dog age by breed</span><span class="nav-menu-desc">Charts and senior ages for 31 breeds</span></span></a>
+              <a href="/dog-years-to-human-years/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 16.5h13M6 13.5V9M10 13.5V5.5M14 13.5v-6" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Dog years chart</span><span class="nav-menu-desc">Ages 1–20 by size</span></span></a>
+              <a href="/puppy-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Puppy age calculator</span><span class="nav-menu-desc">Months to human years</span></span></a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-label">Growth and later life</p>
+              <a href="/puppy-weight-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Puppy weight calculator</span><span class="nav-menu-desc">Estimate adult weight</span></span></a>
+              <a href="/blog/how-long-do-dogs-live/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h10v12H5zM8 8h4m-4 4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="nav-menu-title">Dog lifespan</span><span class="nav-menu-desc">Typical lifespan by adult size</span></span></a>
+              <a href="/blog/senior-dog-care/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h10v12H5zM8 8h4m-4 4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="nav-menu-title">Senior dog care</span><span class="nav-menu-desc">What changes with age</span></span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="cats-menu">Cats<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu" id="cats-menu">
+            <div class="nav-menu-group">
+              <p class="nav-menu-label">Age</p>
+              <a href="/cat-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Cat age calculator</span><span class="nav-menu-desc">Any breed, indoor or outdoor</span></span></a>
+              <a href="/cat-years-to-human-years/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 16.5h13M6 13.5V9M10 13.5V5.5M14 13.5v-6" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Cat years chart</span><span class="nav-menu-desc">Ages 1–20 on one curve</span></span></a>
+              <a href="/kitten-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Kitten age calculator</span><span class="nav-menu-desc">Months to human years</span></span></a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-label">Growth and later life</p>
+              <a href="/blog/cat-lifespan/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h10v12H5zM8 8h4m-4 4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="nav-menu-title">Cat lifespan</span><span class="nav-menu-desc">Indoor, outdoor, and breed comparisons</span></span></a>
+              <a href="/blog/senior-cat-care/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h10v12H5zM8 8h4m-4 4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="nav-menu-title">Senior cat care</span><span class="nav-menu-desc">What changes with age</span></span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="small-pets-menu">Small pets<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu" id="small-pets-menu">
+            <div class="nav-menu-group">
+              <p class="nav-menu-label">Small mammals</p>
+              <a href="/small-pet-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.5"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.5"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.5"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.5"/></svg></span><span><span class="nav-menu-title">Small pet age calculators</span><span class="nav-menu-desc">All species in one place</span></span></a>
+              <a href="/hamster-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Hamster age calculator</span><span class="nav-menu-desc">Typical range 1–2 years</span></span></a>
+              <a href="/guinea-pig-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Guinea pig age calculator</span><span class="nav-menu-desc">Typical range 4–8 years</span></span></a>
+              <a href="/rabbit-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Rabbit age calculator</span><span class="nav-menu-desc">Typical range 5–7 years</span></span></a>
+            </div>
+            <div class="nav-menu-group">
+              <p class="nav-menu-label">Reptiles and birds</p>
+              <a href="/bearded-dragon-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Bearded dragon age calculator</span><span class="nav-menu-desc">Typical range 5–10 years</span></span></a>
+              <a href="/ball-python-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Ball python age calculator</span><span class="nav-menu-desc">Typical range 15–20 years</span></span></a>
+              <a href="/budgie-age-calculator/"><span class="nav-menu-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.5"/><path d="M7 6.5h6M7 10.5h.01M10 10.5h.01M13 10.5h.01M7 13.8h.01M10 13.8h.01M13 13.8h.01" stroke-linecap="round"/></svg></span><span><span class="nav-menu-title">Budgie age calculator</span><span class="nav-menu-desc">Typical range 5–10 years</span></span></a>
+            </div>
+          </div>
+        </div>
+        <a href="/blog/">Guides</a>
+      </nav>
+      <a class="btn header-cta" href="/tools/">All calculators</a>
+    </div>
+  </header>
+
+  <main id="main"><div class="wrap-narrow"><div class="article-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Methodology and sources</span></nav>
+      <h1>Methodology and sources</h1><p class="lede">The formulas behind the calculators, the published figures they use, and where they are weakest.</p></div>
+    <article class="article-body prose">
+<h2>What a human-year figure is</h2>
+<p>It is a comparison of life stages. It does not measure biological age, predict how long an animal will live, or replace a veterinary exam.</p>
+<h2>Small pets</h2>
+<p>No published formula converts small-pet ages to human ages, so we use three fixed points per species and straight lines between them.</p>
+<ol>
+<li><strong>Sexual maturity equals 13.5 human years.</strong> That is the midpoint of the female and male human entries in AnAge, 4,745 and 5,110 days. Where a source gives a range for the animal, we use its midpoint.</li>
+<li><strong>The top of the typical lifespan range equals 80 human years.</strong> This one is our choice. We use typical ranges and not record ages, because records would make ordinary pets look far younger than they are.</li>
+<li><strong>The longest recorded life equals 122.5 human years.</strong> That is the human record in AnAge. It only affects animals that have already passed their typical range.</li>
+</ol>
+<p>Example: a one-year-old hamster. Hamsters mature at 4–7 weeks and the typical range tops out at two years. One year falls a little under halfway between those points, which gives about 45.</p>
+<p>The senior stage starts at the last quarter of the typical range. <a href="https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/" rel="noopener">Canine guidelines from the American Animal Hospital Association</a> define senior dogs that way; applying it to other animals is our extension.</p>
+<h2>Species data</h2>
+<div class="table-wrap"><table><caption>Published figures used by the small-pet calculators</caption><thead><tr><th scope="col">Species</th><th scope="col">Typical lifespan</th><th scope="col">Maturity</th><th scope="col">Record</th><th scope="col">Sources</th></tr></thead><tbody><tr><th scope="row"><a href="/hamster-age-calculator/">Hamster</a></th><td>1–2 years</td><td>4–7 weeks</td><td>3.9 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/guinea-pig-age-calculator/">Guinea pig</a></th><td>4–8 years</td><td>10–12 weeks</td><td>12 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/rabbit-age-calculator/">Rabbit</a></th><td>5–7 years</td><td>5–6 months</td><td>13 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/select-physiological-data-for-laboratory-animals" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/gerbil-age-calculator/">Gerbil</a></th><td>2.5–4 years</td><td>9–12 weeks</td><td>6.3 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/chinchilla-age-calculator/">Chinchilla</a></th><td>4–15 years</td><td>32–36 weeks</td><td>17.2 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/rat-age-calculator/">Rat</a></th><td>2–3 years</td><td>6–8 weeks</td><td>3.8 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/mouse-age-calculator/">Mouse</a></th><td>1–2 years</td><td>6–8 weeks</td><td>4 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/degu-age-calculator/">Degu</a></th><td>5–8 years</td><td>16–24 weeks</td><td>14 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/sugar-glider-age-calculator/">Sugar glider</a></th><td>9–12 years</td><td>8–15 months</td><td>17.8 years</td><td><a href="https://www.merckvetmanual.com/all-other-pets/sugar-gliders/description-and-physical-characteristics-of-sugar-gliders" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/bearded-dragon-age-calculator/">Bearded dragon</a></th><td>5–10 years</td><td>about 18 months</td><td>12 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/average-life-span-of-reptiles-in-captivity" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/corn-snake-age-calculator/">Corn snake</a></th><td>10–15 years</td><td>about 20 months</td><td>32.3 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/average-life-span-of-reptiles-in-captivity" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/ball-python-age-calculator/">Ball python</a></th><td>15–20 years</td><td>about 5 years</td><td>47.5 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/average-life-span-of-reptiles-in-captivity" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/iguana-age-calculator/">Iguana</a></th><td>5–15 years</td><td>about 4.5 years</td><td>19.8 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/average-life-span-of-reptiles-in-captivity" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/box-turtle-age-calculator/">Box turtle</a></th><td>25–50 years</td><td>about 6 years</td><td>138 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/average-life-span-of-reptiles-in-captivity" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr><tr><th scope="row"><a href="/budgie-age-calculator/">Budgie</a></th><td>5–10 years</td><td>about 6 months</td><td>21 years</td><td><a href="https://www.merckvetmanual.com/multimedia/table/popular-pet-birds" rel="noopener">Merck</a>, <a href="https://genomics.senescence.info/species/" rel="noopener">AnAge</a></td></tr></tbody></table></div>
+<p>Known weak spots: the rabbit range comes from a laboratory-animal table and is probably low for house rabbits. AnAge rates its bearded dragon entry as questionable. The box turtle record comes from a wild animal.</p>
+<h2>Dogs and cats</h2>
+<p>Dogs and cats use a staged curve: about 15 human years at the first birthday and 24 at the second. Cats then add 4 a year. Dogs add 4, 5, 6, or 7 depending on adult size. The <a href="/dog-age-calculator/">dog</a> and <a href="/cat-age-calculator/">cat</a> calculators explain the details.</p>
+<p>The <a href="/dog-age-calculator-by-breed/">breed pages</a> use the same curve, with the size group taken from the middle of the breed’s AKC weight range. They start the senior stage at the last quarter of the breed’s own life expectancy, using the middle of the AKC range rounded to the nearest half year. The general calculators use one senior age per size group, which is earlier for most breeds.</p>
+<h2>Data credits</h2>
+<ul><li><a href="https://genomics.senescence.info/species/" rel="noopener">AnAge: The Animal Ageing and Longevity Database</a>. Human Ageing Genomic Resources, AnAge dataset released July 2023, CC BY 3.0</li><li><a href="https://www.merckvetmanual.com/multimedia/table/biological-data-of-pet-rodents" rel="noopener">Merck Veterinary Manual: Biological Data of Pet Rodents</a></li><li><a href="https://www.merckvetmanual.com/multimedia/table/select-physiological-data-for-laboratory-animals" rel="noopener">Merck Veterinary Manual: Select Physiological Data for Laboratory Animals</a></li><li><a href="https://www.merckvetmanual.com/all-other-pets/sugar-gliders/description-and-physical-characteristics-of-sugar-gliders" rel="noopener">Merck Veterinary Manual: Description and Physical Characteristics of Sugar Gliders</a></li><li><a href="https://www.merckvetmanual.com/multimedia/table/average-life-span-of-reptiles-in-captivity" rel="noopener">Merck Veterinary Manual: Average Life Span of Reptiles in Captivity</a></li><li><a href="https://www.merckvetmanual.com/multimedia/table/popular-pet-birds" rel="noopener">Merck Veterinary Manual: Popular Pet Birds</a></li><li><a href="https://www.akc.org/dog-breeds/" rel="noopener">American Kennel Club: Dog Breeds</a>. Weight and life expectancy from each breed page</li><li><a href="https://doi.org/10.1038/s41598-023-50458-w" rel="noopener">McMillan et al. 2024: Longevity of companion dog breeds</a>. Scientific Reports 14, 531. Median survival of UK dogs, CC BY 4.0</li></ul>
+<p>Photos are credited beside each image.</p>
+    </article></div></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid footer-grid--four">
+        <div>
+          <a class="footer-brand" href="/" aria-label="AgePaws home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="10.2" cy="10" r="2.7"/><circle cx="16" cy="8.2" r="2.7"/><circle cx="21.8" cy="10" r="2.7"/><circle cx="25.8" cy="14.8" r="2.3"/><path d="M16 13.4c4 0 8.2 4 8.2 7.5 0 2.4-1.9 4-4.2 4-1.6 0-2.8-.7-4-.7s-2.4.7-4 .7c-2.3 0-4.2-1.6-4.2-4 0-3.5 4.2-7.5 8.2-7.5Z"/></svg></span>AgePaws</a>
+          <p class="footer-blurb">AgePaws converts pet ages into human years, with life stages, charts, and the sources behind each number.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Dogs</h3>
+          <a href="/dog-age-calculator/">Dog age calculator</a>
+          <a href="/dog-age-calculator-by-breed/">Dog age by breed</a>
+          <a href="/dog-years-to-human-years/">Dog years chart</a>
+          <a href="/puppy-age-calculator/">Puppy age calculator</a>
+          <a href="/puppy-weight-calculator/">Puppy weight calculator</a>
+        </div>
+        <div class="footer-col">
+          <h3>Cats</h3>
+          <a href="/cat-age-calculator/">Cat age calculator</a>
+          <a href="/cat-years-to-human-years/">Cat years chart</a>
+          <a href="/kitten-age-calculator/">Kitten age calculator</a>
+        </div>
+        <div class="footer-col">
+          <h3>Small pets</h3>
+          <a href="/small-pet-age-calculator/">Small pet age calculators</a>
+          <a href="/hamster-age-calculator/">Hamster age calculator</a>
+          <a href="/guinea-pig-age-calculator/">Guinea pig age calculator</a>
+          <a href="/rabbit-age-calculator/">Rabbit age calculator</a>
+          <a href="/bearded-dragon-age-calculator/">Bearded dragon age calculator</a>
+        </div>
+        <div class="footer-col">
+          <h3>AgePaws</h3>
+          <a href="/tools/">All calculators</a>
+          <a href="/blog/">Guides</a>
+          <a href="/methodology/">Methodology and sources</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Estimates only. AgePaws is for general information and is not veterinary advice. Always discuss health changes with your veterinarian.</p>
+        <p>© 2026 AgePaws</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/nav.js?v=2026121203" defer></script>
+</body>
+</html>

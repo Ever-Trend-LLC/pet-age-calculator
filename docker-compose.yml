@@ -1,0 +1,17 @@
+# Local pSEO database. Not used in production: the site ships as static HTML.
+services:
+  db:
+    image: postgres:17
+    container_name: agepaws-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agepaws
+      POSTGRES_DB: agepaws
+      POSTGRES_PASSWORD: ${AGEPAWS_DB_PASSWORD:?set AGEPAWS_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - agepaws-db-data:/var/lib/postgresql/data
+
+volumes:
+  agepaws-db-data:

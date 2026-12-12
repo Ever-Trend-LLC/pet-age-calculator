@@ -2481,3 +2481,59 @@ tbody td:first-child {
     font-size: 0.8rem;
   }
 }
+
+/* ------------------------------------------------------------------
+   Generated pages: small-pet calculators
+   ------------------------------------------------------------------ */
+
+@media (min-width: 961px) {
+  .footer-grid--four {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  }
+}
+
+.answer {
+  font-size: 1.08rem !important;
+}
+
+.age-curve,
+.species-photo {
+  margin: 26px 0;
+}
+
+.age-curve svg {
+  width: 100%;
+  height: auto;
+}
+
+.age-curve figcaption,
+.species-photo figcaption {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.species-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.curve-grid { stroke: var(--line); stroke-width: 1; }
+.curve-line { fill: none; stroke: var(--purple); stroke-width: 3; stroke-linejoin: round; }
+.curve-dot { fill: var(--purple); stroke: #fff; stroke-width: 2; }
+.curve-senior { fill: var(--bg-lav); }
+.curve-tick { fill: var(--muted); font-size: 13px; font-weight: 600; }
+.curve-label { fill: var(--ink-2); font-size: 13px; font-weight: 700; }
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 20px;
+}
+
+/* .prose p would otherwise put dark text on the purple result card */
+.prose .result .pace-note {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.88rem;
+}

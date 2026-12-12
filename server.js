@@ -19,10 +19,22 @@ const PORT = Number(process.env.PORT) || 3000;
 // on both keeps the probe green whether the platform injects PORT or keeps 3000.
 const HEALTHCHECK_PORT = Number(process.env.HEALTHCHECK_PORT) || 10031;
 
+// Written by pseo/build.mjs: { "/old/": [301, "/new/"] }
+const REDIRECTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'redirects.json'), 'utf8'));
+
+// The repository root is the web root, so keep source files and dotfiles (.env, .git) private.
+const PRIVATE = new Set(['db', 'pseo', 'design', 'node_modules', 'server.js', 'package.json', 'redirects.json', 'docker-compose.yml']);
+
+function isPrivate(relativePath) {
+  const segments = relativePath.split(path.sep).filter(Boolean);
+  return PRIVATE.has((segments[0] || '').toLowerCase()) || segments.some((segment) => segment.startsWith('.'));
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
@@ -69,7 +81,7 @@ function resolveFile(urlPath) {
   const cleaned = path.normalize(decoded).replace(/^(\.\.[/\\])+/, '');
   const target = path.join(ROOT, cleaned);
 
-  if (!isInsideRoot(target)) return null;
+  if (!isInsideRoot(target) || isPrivate(path.relative(ROOT, target))) return null;
 
   const stats = statOrNull(target);
   if (!stats) return null;
@@ -101,11 +113,18 @@ function handle(req, res) {
     return;
   }
 
+  const redirect = REDIRECTS[pathname] || REDIRECTS[pathname + '/'];
+  if (redirect) {
+    res.writeHead(redirect[0], { Location: redirect[1] });
+    res.end();
+    return;
+  }
+
   // Canonical URLs use trailing slashes, so redirect the slashless form.
   const lastSegment = pathname.split('/').pop();
   if (pathname !== '/' && !pathname.endsWith('/') && !lastSegment.includes('.')) {
     const dirStats = statOrNull(path.join(ROOT, pathname));
-    if (dirStats && dirStats.isDirectory()) {
+    if (dirStats && dirStats.isDirectory() && !isPrivate(path.relative(ROOT, path.join(ROOT, pathname)))) {
       res.writeHead(301, { Location: pathname + '/' });
       res.end();
       return;
@@ -134,7 +153,7 @@ function handle(req, res) {
   const isAsset = pathname.startsWith('/assets/');
   const cacheControl = ext === '.html'
     ? 'public, max-age=0, must-revalidate'
-    : isAsset
+    : isAsset && ext !== '.mjs' // imported without a ?v= version, so it must stay refreshable
       ? 'public, max-age=31536000, immutable'
       : 'public, max-age=3600';
 

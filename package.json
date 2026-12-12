@@ -5,7 +5,9 @@
   "description": "AgePaws — dog, cat, and kitten age calculators.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node pseo/build.mjs",
+    "check": "node pseo/build.mjs --check"
   },
   "engines": {
     "node": ">=18"

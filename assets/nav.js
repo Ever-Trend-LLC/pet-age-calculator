@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // Tools dropdown in the header: opens on hover (via CSS) and on click/tap.
+  // Header dropdowns: open on hover (via CSS) and on click/tap. Only one stays open at a time.
   var drops = Array.prototype.slice.call(document.querySelectorAll('.nav-drop'));
   if (!drops.length) return;
 
@@ -17,7 +17,8 @@
 
     button.addEventListener('click', function (event) {
       event.stopPropagation();
-      setOpen(drop, !drop.classList.contains('is-open'));
+      var open = !drop.classList.contains('is-open');
+      drops.forEach(function (other) { setOpen(other, other === drop && open); });
     });
 
     drop.addEventListener('keydown', function (event) {

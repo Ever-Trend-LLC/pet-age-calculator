@@ -22,6 +22,7 @@
     ? speciesAttr
     : null;
   var compact = root.dataset.compact === 'true';
+  var puppy = root.dataset.puppy === 'true';
   // Calculators without a fixed species (homepage hero, /tools/) switch
   // between dog, cat, and kitten in place.
   var switchable = !fixedSpecies;
@@ -163,6 +164,11 @@
   }
 
   function normalizeInputs() {
+    if (puppy) {
+      var puppyMonths = readPuppyMonths();
+      el.months.value = puppyMonths ? String(puppyMonths) : '';
+      return;
+    }
     if (state.pet === 'kitten') {
       if (!el.months) return;
       var kittenMonths = parseInt(el.months.value, 10);
@@ -187,6 +193,7 @@
   }
 
   function readAge() {
+    if (puppy) return readPuppyMonths() / 12;
     if (state.pet === 'kitten') {
       var onlyMonths = el.months ? parseInt(el.months.value, 10) : 0;
       if (!isFinite(onlyMonths) || onlyMonths < 0) onlyMonths = 0;
@@ -203,6 +210,11 @@
     months = clamp(months, 0, 11);
 
     return years + months / 12;
+  }
+
+  function readPuppyMonths() {
+    var months = el.months.valueAsNumber;
+    return Number.isInteger(months) && months >= 1 && months <= 12 ? months : 0;
   }
 
   function currentStageIndex(stages, age) {
@@ -283,7 +295,9 @@
     try { stored = parseInt(sessionStorage.getItem(AGE_KEY), 10); } catch (e) { return; }
     if (!isFinite(stored) || stored <= 0) return;
 
-    if (state.pet === 'kitten') {
+    if (puppy) {
+      if (stored <= 12) el.months.value = String(stored);
+    } else if (state.pet === 'kitten') {
       if (el.months) el.months.value = String(clamp(stored, 1, 24));
     } else if (el.months) {
       if (el.years) el.years.value = String(clamp(Math.floor(stored / 12), 0, 30));
@@ -305,10 +319,10 @@
     var rate = isDog ? size.rate : 4;
     var human = humanYears(age, rate);
     var hasAge = age > 0;
-    var petLabel = isKitten ? 'Kitten' : (isDog ? 'Dog' : 'Cat');
+    var petLabel = puppy ? 'Puppy' : (isKitten ? 'Kitten' : (isDog ? 'Dog' : 'Cat'));
 
     setText(el.resultLabel, 'Human equivalent · ' + petLabel);
-    setText(el.humanAge, hasAge ? formatHuman(human, isKitten) : '—');
+    setText(el.humanAge, hasAge ? formatHuman(human, puppy || isKitten) : '—');
     setText(el.lifeStage, hasAge ? stage.label : '—');
     setText(el.nextStage, hasAge ? nextStageText(stage, next) : '—');
     setText(el.lifespan, LIFESPAN[state.pet]);
@@ -316,7 +330,11 @@
     setText(el.foodNote, hasAge && stage.food ? stage.food : (hasAge ? '—' : '—'));
 
     if (el.paceNote) {
-      if (!hasAge) {
+      if (puppy) {
+        el.paceNote.textContent = hasAge
+          ? 'This estimate scales the first-birthday benchmark of about 15 human years across 12 months.'
+          : 'Enter a whole number from 1 to 12 months.';
+      } else if (!hasAge) {
         el.paceNote.textContent = isKitten
           ? 'Enter the kitten’s age in months to see human years, the development stage, and what to do next.'
           : 'Enter your pet’s age above to see the estimate and life stage.';
@@ -428,7 +446,7 @@
       state.pet = fixedSpecies || 'dog';
       state.size = 'medium';
       if (el.years) el.years.value = compact ? '4' : (state.pet === 'kitten' ? '0' : '4');
-      if (el.months) el.months.value = state.pet === 'kitten' ? '4' : '0';
+      if (el.months) el.months.value = puppy || state.pet === 'kitten' ? '4' : '0';
       if (el.lifestyle) el.lifestyle.value = 'indoor';
       lastPet = null;
       try { sessionStorage.removeItem(AGE_KEY); } catch (e) { /* storage unavailable */ }
