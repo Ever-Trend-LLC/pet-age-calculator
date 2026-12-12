@@ -1,0 +1,145 @@
+# subject | topic | statement. Each line restates something in the Wikipedia article of that subject (revision pinned in facts-sources.json).
+# topic: lifespan, health, growth, background. Keep it to what the article says.
+labrador-retriever | lifespan | Coat color seems to matter. Work by the Royal Veterinary College and the University of Sydney found chocolate Labradors live about 10% shorter lives than black or yellow ones, with more health problems along the way.
+labrador-retriever | lifespan | In Swedish insurance data from 2005, a quarter of Labradors had died by their tenth birthday, against 35% of dogs overall. An Italian study in 2024 put the breed at 11 years, one more than the average dog there.
+labrador-retriever | health | Labradors are predisposed to chronic hepatitis and several other liver and gall bladder diseases, for reasons still unknown.
+golden-retriever | lifespan | Only 22% of insured Goldens in Sweden were dead by ten, one of the better results in that 2005 study. Italian vets’ data gave the breed 10 years, the same as dogs overall.
+golden-retriever | health | Cancer is the main threat: one American study traced roughly half of all Golden Retriever deaths to it, the second-highest share of any breed examined. An underactive thyroid is also inherited more often here, and Goldens made up 17% of cases in a 2015 review.
+golden-retriever | growth | They grow up slowly for a retriever. A Golden can still be in basic training when a Labrador born the same month has finished its first hunting season.
+german-shepherd-dog | lifespan | French researchers calculated a mean of 10.08 years in 2015.
+german-shepherd-dog | health | Joint scans of more than a million North American dogs showed hip dysplasia in 18.9% of Shepherds and elbow dysplasia in 17.8%. Swiss police dogs fared worse at the spine, where 45% in one small sample had degenerative stenosis.
+german-shepherd-dog | health | Hemangiosarcoma, a cancer of the blood vessel lining, was diagnosed at 6.35 times the odds of a crossbreed in a 2025 VetCompass paper.
+french-bulldog | lifespan | The 4.53-year figure needs care. Kennel Club registrations in Britain went from 2,771 in 2011 to 39,266 in 2020, so most Frenchies in the records were young, and the dogs that had died were young too. Pet cemetery records in Japan gave 10.2 years, still last among the breeds counted there.
+french-bulldog | health | In 2013, 72.4% of 2,228 British Frenchies had at least one problem on file. Set against other dogs across 43 common conditions, the breed did worse on 20 and better on 11.
+bulldog | lifespan | Only the French Bulldog scored lower than the Bulldog’s 7.39 years in the 2022 British life tables.
+bulldog | health | Hip dysplasia turned up in 73.9% of 467 Bulldogs screened by the Orthopedic Foundation for Animals over three decades, the worst result of any breed. Kneecaps slip nearly three times as often as in other dogs, and 17% had skin fold dermatitis in a 1963 survey.
+bulldog | background | The modern companion breed descends from the Old English Bulldog, which died out after bull-baiting was banned in 1835.
+poodle-standard | lifespan | Larger Poodles tend to live shorter lives than small ones, so the 14.0 years that McMillan’s UK study gives for Poodles of every size may flatter a Standard.
+poodle-standard | health | Two inherited diseases stand out: sebaceous adenitis, a skin disorder with an estimated prevalence of 2.7%, and Addison’s disease, which affects hormones. Both spread after the breed’s popularity boomed in the 1960s.
+poodle-standard | background | Poodles began as waterfowl hunters, probably in Germany, though the FCI credits France. The Kennel Club recognized them in 1874 and the AKC in 1886.
+poodle-miniature | lifespan | Toy Poodles reached 12.7 years in a Japanese study. Among Miniatures and Toys insured in Sweden, one in four died before turning ten, compared with about one in three dogs of all kinds.
+poodle-miniature | lifespan | UK researchers found a 14-year median for Poodles but did not separate the sizes.
+poodle-miniature | growth | Owners can expect to groom a Poodle every four to eight weeks.
+beagle | lifespan | Italian records from 2024 show 11 years for Beagles, a year above that country’s average.
+beagle | growth | A Beagle’s markings move with age. White areas are set by about eight weeks, while black patches may take one to two years to fade to brown, and some dogs lose their black entirely.
+beagle | background | Today’s breed traces to a pack that Reverend Phillip Honeywood kept in Essex in the 1830s. “Pocket” Beagles had a Kennel Club standard in 1901, but no kennel club accepts them now.
+rottweiler | lifespan | Estimates vary widely: 8 years from English patient files in 2022, and 9 in Italy two years later.
+rottweiler | health | Records from 27 North American teaching hospitals listed hip dysplasia in 10.53% of Rottweilers, about three times the 3.52% seen in all dogs. Torn cranial cruciate ligaments affected 8.29%, the second-highest rate of any breed.
+rottweiler | background | The FCI counts the Rottweiler among the oldest surviving dog breeds. AKC recognition came in 1931.
+dachshund | lifespan | Size makes a small difference. Miniature Dachshunds had a 14.0-year median in the same UK study that gave standards 13.2, and Japanese cemetery records put miniatures at 13.9. In Italy the breed managed 11.5.
+dachshund | health | Two copies of the dapple gene can leave a puppy blind or deaf, which is why the Dachshund Club of America struck “double-dapple” from its standard in 2007.
+dachshund | background | The long, low body was bred to chase badgers out of their burrows. The smooth coat is the oldest style.
+german-shorthaired-pointer | lifespan | A median of 13.4 years puts the pointer almost a year ahead of the typical dog in that study, at 12.5.
+german-shorthaired-pointer | health | Inherited problems recorded in the breed include hemivertebrae, GM2 gangliosidosis, hereditary lupoid dermatosis, cataract, progressive retinal atrophy, cruciate rupture, nasal carcinoma and Von Willebrand’s disease. The source lists them without saying how common each one is.
+german-shorthaired-pointer | background | Germany’s first stud book for the Kurzhaar dates from 1897. Males stand 62–66 cm at the shoulder, females 3 or 4 cm less. A three-year-old won Best in Show at Westminster in 2016.
+pembroke-welsh-corgi | health | Degenerative myelopathy, hip dysplasia, Von Willebrand’s disease and progressive retinal atrophy all occur in the breed. So does a big appetite, and Pembrokes gain weight easily.
+pembroke-welsh-corgi | growth | Young Pembrokes may nip at ankles, a leftover from driving cattle in Pembrokeshire. The double coat sheds all year, most heavily in spring and fall.
+pembroke-welsh-corgi | background | Britain’s Kennel Club registered Pembrokes and Cardigans together in 1928 and split them into two breeds in 1934. Queen Elizabeth II owned more than 30.
+australian-shepherd | lifespan | Treat the 13.7-year median with some caution, since it rests on just 62 deaths. One Aussie named Pockets earned an AKC Rally Novice title at 15 years and 5 weeks.
+australian-shepherd | health | Hip dysplasia is fairly rare, at around 6%. The bigger inherited risk is the merle gene: a puppy with two copies can be born deaf or blind, or with cataracts, a detached retina or very small eyes.
+australian-shepherd | background | The name misleads. The breed took shape on Californian sheep ranches in the 1800s, and the AKC recognized it in the 1990s.
+yorkshire-terrier | lifespan | Yorkies do well everywhere they have been counted: 13 years in Italy against a national 10, and 14.3 in Japanese cemetery data.
+yorkshire-terrier | health | Dental trouble starts before adulthood. A 2019 study found early periodontitis on at least one tooth in 98% of Yorkies by 37 weeks of age.
+yorkshire-terrier | growth | Adult color arrives late. The coat may not come in fully until three or four years old, so a puppy’s final shade cannot be predicted exactly.
+boxer | lifespan | Half of the insured Boxers in Sweden had died by ten in 2005, well over the 35% for all dogs. A 2024 Italian paper gave the breed 9 years.
+boxer | health | White coats carry a cost: an estimated 18% of white Boxers are deaf in one or both ears. Losses are also high early on, with about 22% of puppies dying before seven weeks.
+boxer | background | Boxers come from the Bullenbeisser, a German hunting dog that no longer exists, crossed with British Bulldogs. The AKC registered its first in 1904.
+cavalier-king-charles-spaniel | lifespan | By their tenth birthday 48% of Cavaliers in a Swedish insurance study were dead, versus 35% across breeds. Japanese cemetery data were kinder, at 13.1 years.
+cavalier-king-charles-spaniel | health | Mitral valve disease is the leading killer. In most dogs it belongs to old age, but a Cavalier without a murmur at ten is the exception. Around 30% also had an eye problem when the Canine Eye Registration Foundation checked in 1999.
+cavalier-king-charles-spaniel | background | Cavaliers became a breed of their own in Britain in December 1944, separate from the King Charles Spaniel. American recognition waited until 1995.
+doberman-pinscher | lifespan | Sweden’s insurers recorded 68% of Dobermanns dead by ten, nearly twice the rate for dogs in general. Italian data gave only 8 years.
+doberman-pinscher | health | Dilated cardiomyopathy explains much of that. American studies found it in 5.8% to 7.3% of the breed, and affected Dobermanns survived 52 days on average where other dogs lived 240.
+doberman-pinscher | health | Hypothyroidism is also common, at 6.3% compared with 1.54% of mixed breeds, and one study saw compulsive behavior in 28%.
+great-dane | lifespan | Few Danes see double figures: 83% of those insured in Sweden had died by ten.
+great-dane | health | Bloat, where the stomach twists, is the risk to learn first. One model puts a Dane’s lifetime chance at about 37%, and a study of giant breeds linked around half of cases to raised feeding bowls. Heart muscle disease has earned the Dane the nickname “heartbreak breed.”
+great-dane | growth | Kennel club minimum weights, 54 kg for males and 45 kg for females, apply only once a Dane is past 18 months.
+miniature-schnauzer | lifespan | In Japan, Miniature Schnauzers reached 13.4 years, just short of the 13.7 average.
+miniature-schnauzer | health | The gall bladder and liver need watching. A Japanese team found mucoceles at 5.23 times the usual odds, and 1% of the breed in North America had a congenital liver shunt compared with 0.05% of mixed dogs.
+miniature-schnauzer | background | “Schnauz” was an everyday name for a dog in 19th-century Germany. By 2013 the Miniature ranked tenth among the world’s registered breeds, with 45,263 new dogs.
+siberian-husky | health | Hips are a strong point: the Orthopedic Foundation for Animals ranks Huskies 155th of 160 breeds for dysplasia risk, with 2% affected.
+siberian-husky | background | The Chukchi people of eastern Siberia bred these dogs to pull sleds. They arrived in Nome, Alaska, in 1908, and DNA links them to a line of Siberian dogs more than 9,500 years old.
+siberian-husky | background | Geneticists now separate four populations: show, pet and racing Huskies, plus the Seppala sled dogs.
+shih-tzu | lifespan | Where the dogs live changes the answer. Researchers reported 15 years in Japan, a year above that country’s average, but 11 in Britain in 2022.
+shih-tzu | health | Eyes are a weak spot, with Shih Tzus accounting for 16% of glaucoma cases at a Japanese clinic while being 8.2% of its patients. Poor blood flow to the liver was 4.02 times more likely than in other dogs.
+shih-tzu | background | Tibetan in origin, the breed was shaped at the Chinese court, where Empress Dowager Cixi ran a breeding program. The long coat mats unless brushed every two or three days.
+boston-terrier | health | Hip dysplasia is close to absent, at 0.36% of almost 10,000 Bostons compared with 3.52% of dogs overall. Birth is harder: British females were 12.9 times likelier to have a difficult labor. Skin conditions such as demodicosis, atopic dermatitis and mast cell tumors also run in the breed.
+boston-terrier | background | Nearly every Boston goes back to Hooper’s Judge, a dog bought around 1870. Early ones weighed up to 44 lb, twice today’s size. A Boston named Bruschi held the Guinness record for largest eyes, 28 mm across.
+pomeranian | lifespan | Japanese owners buried their Pomeranians at 14 years on average, a little earlier than small crossbreeds at 15.3.
+pomeranian | health | Slipping kneecaps affected 6.5% of English Pomeranians, more than any other breed studied. Hair loss from alopecia X is another hallmark: Poms were 79.3% of the cases at one Japanese clinic.
+pomeranian | health | Gallbladder mucocele was found at 7.74 times the usual odds, and congenital liver shunts at 5.6 times.
+chihuahua | lifespan | Published figures range from 7.91 years in UK vet records to 11.8 in Japan, with Italy between them at 8.5.
+chihuahua | health | Difficult births were 10.4 times as common as in the average dog in a British study.
+chihuahua | growth | Litters do not grow evenly. Puppies born together can end up very different sizes as adults.
+chihuahua | background | Gene studies disagree about how much pre-colonial Mexican ancestry survives, with estimates from 4% to 70%.
+border-collie | lifespan | At 12.1 years in England’s 2022 life tables, Border Collies outlived crossbreeds by a few months.
+border-collie | background | Every purebred Border Collie alive traces back to one dog, Old Hemp, bred by Adam Telfer on the Anglo-Scottish border. New Zealand’s Heading Dog was later developed from the breed.
+border-collie | background | Show lines look much alike, because judges score structure, coat and color. Working lines vary far more.
+border-collie | background | Working scars are no fault in the show ring, where even teeth broken on the job are not held against a dog. The AKC accepted the breed in 1995 after more than 50 years in its miscellaneous class.
+bernese-mountain-dog | lifespan | Study after study lands near eight: 8 years in the Netherlands, 8.1 in France, and 8.4 in Switzerland, where 381 of the 389 dogs followed had died. In Sweden 72% did not reach ten. Other dogs of this size usually live longer.
+bernese-mountain-dog | health | Cancer caused 55% of deaths in one study. Malignant histiocytosis, a fast-moving inherited form, makes up a quarter of the breed’s tumors. Swiss researchers also found kidney disease 3.2 times more often than average.
+bernese-mountain-dog | health | Elbow dysplasia affects between 13.91% and 26%, depending on the study.
+pug | lifespan | Three countries’ worth of records disagree: Pugs reached 12.8 years in Japanese cemetery data but 7.65 in British clinics, where the typical dog made 11.23.
+pug | health | An American hip survey in 2010 found dysplasia in nearly 64% of Pugs. Reduced blood flow through the liver was 7.49 times as likely as in other dogs.
+pug | health | Imperial College London showed how narrow the breed’s gene pool is: 10,000 British Pugs carried the diversity of about 50 individuals.
+maltese | lifespan | Italian vets’ data for 2024 gave Maltese 11 years, one more than the national average.
+maltese | background | The Victorian breeder R. Mandeville won most of the big English shows between 1869 and 1879, the Crystal Palace included, and his kennels supplied much of the later bloodline. In the US the breed was occasionally crossed with poodles, and a stud book opened in 1901 with the issue of two females.
+maltese | health | Liver disease, heart disease and loose kneecaps are the problems most often mentioned.
+maltese | background | Small dogs called Melitaean appear on a Greek amphora from about 500 BC. Pliny, quoting Callimachus, thought the name came from an Adriatic island and not from Malta. The all-white coat became a requirement only in modern times, and the AKC recognized the breed in 1888.
+cocker-spaniel | health | Glaucoma is the standout risk. In US veterinary data it affected 5.52% of American Cockers, the highest share of any breed. Hypothyroidism is another known predisposition. Hips are better than most, with dysplasia in 0.87% of 44,000 dogs against 3.52% overall.
+cocker-spaniel | background | American and English Cockers had drifted apart by the 1920s. The AKC split them in 1946 and Britain’s Kennel Club in 1970, so check which one a study means. The American is the smallest of the AKC sporting breeds, at 13.5 to 15.5 inches.
+mastiff | lifespan | UK researchers found 9 years, the shortest median of any breed on this site.
+mastiff | health | Hip dysplasia and gastric torsion are the main concerns.
+mastiff | background | Wartime nearly ended the breed in Britain. Distemper killed most of the puppies born afterward, and a single one from the old stock, Nydia of Frithend, lived to maturity.
+mastiff | background | Zorba, the heaviest dog Guinness has recorded, stood 37 inches at the shoulder in 1989, when he was seven.
+hamster | growth | Pups grow up in weeks. They are separated from their mother and by sex at about four weeks, and littermates of one sex can share a cage only until around eight weeks, when they turn territorial and may fight to the death.
+hamster | lifespan | Golden hamsters live 1.5 to 2 years. Adult females weigh 100 to 150 g and are usually the larger sex.
+hamster | background | Almost every golden hamster kept today descends from one female, probably the one caught in Syria in 1930. The species had been described in 1797.
+hamster | health | Chewing the cage bars is a sign of poor welfare in Syrian hamsters, not just a habit.
+guinea-pig | lifespan | Guinness lists a guinea pig that lived 14 years, 10 months and 2 weeks, longer than the AnAge record used in our calculator.
+guinea-pig | growth | Cavies are born furred, with teeth, claws and partial eyesight. Boars can breed at three to five weeks and sows from four, well before they are fully grown.
+guinea-pig | growth | A sow that has never given birth may have the joint in her pelvis fuse for good after six months of age, which makes a later first pregnancy risky.
+guinea-pig | health | Teeth never stop growing, so daily chewing matters for life. Food habits set early are hard to change in an adult, and a poor diet is tied to vitamin deficiency and dental disease.
+rabbit | growth | Breed size sets the pace. Small rabbits such as the Netherland Dwarf mature at 4–5 months, the Rex and New Zealand at 4–6, and a Flemish Giant at 5–8. Does are usually ready before bucks.
+rabbit | lifespan | A pet in Tanzania reportedly came close to 19 years, while zoos and parks top out at about 13. Living indoors adds years by removing predators, parasites and harsh weather.
+rabbit | health | Kits under eight weeks are prone to enteritis, bloat and gut stasis. Does neutered before maturity never grow the fold of skin under the chin called a dewlap.
+gerbil | growth | Females are ready to breed soon after 33–50 days. Males take longer, at 70–80 days, and end up heavier within the species’ 60–130 g range.
+gerbil | health | Some lines inherit seizures, and others have been bred to resist them. Stress makes Tyzzer’s disease more likely, the infection gerbils get most. Heavy white spotting goes with deafness.
+gerbil | background | Pet gerbils are recent: they reached the United States in 1954. More than 20 coat colors have been bred since, and the genome was published in 2018.
+chinchilla | lifespan | Ten years is average, with some reaching 20 in human care.
+chinchilla | growth | Kits nurse for six to eight weeks and count as adults at about eight months. Domestic animals outgrow wild ones: a pet female can weigh 800 g, where wild females average 422 g.
+chinchilla | background | Up to 75 hairs grow from a single follicle. Hunting for that coat left the species endangered, and by 1996 wild populations were known in two areas, Aucó and La Higuera. Breeders recognize three types, named la plata, costina and raton.
+rat | lifespan | Pet rats average two to three years, while a wild brown rat seldom sees its first birthday.
+rat | health | Spaying changes the odds of disease. Pituitary tumors developed in about 5% of females spayed at five to seven months and about 74% of those left intact.
+rat | lifespan | Dwarf rats outlive standard ones, by 20–40% in males and 10–20% in females, with fewer tumors and less kidney disease. Hairless rats go the other way and tend to die younger.
+mouse | lifespan | A healthy fancy mouse lives 18 to 30 months, depending on its genes.
+mouse | growth | Pinkies are born blind, deaf and bare. By three weeks they look like small adults, and the males must leave at four weeks or they will mate with their mother and sisters. Breeding is dangerous for a doe before 12 weeks or past eight months.
+mouse | health | Incisors that overgrow can block the mouth and lead to starvation, so a mouse that cannot gnaw needs a vet to trim them.
+mouse | background | Pet mice go back a long way: a Chinese dictionary, the Erya, mentions them in a passage dated to 1100 BC.
+degu | lifespan | Captive degus average 5–6 years, although 13 has been reported in ideal conditions. Inbreeding among pet lines often cuts that short.
+degu | health | Older degus can develop brain changes like those of human Alzheimer’s disease, the first time this was seen in a rodent that had not been engineered for it. Sugary feed, including mixes with molasses, should be avoided.
+degu | background | Unlike most small rodents they are active by day, and they use up to 15 different calls. The tail skin pulls off easily, which is painful, and the lost end does not grow back.
+sugar-glider | lifespan | Wild gliders live up to 9 years and captive ones typically up to 12.
+sugar-glider | growth | Males mature anywhere from 4 to 12 months and females at 8 to 12. The oldest dominant male in a colony does much of the parenting.
+sugar-glider | health | A resting glider’s heart beats 200 to 300 times a minute. When food is short it can drop into torpor, a short daily shutdown lasting 2 to 23 hours.
+sugar-glider | background | A 2020 study split the species in three, and the true P. breviceps lives only in coastal New South Wales and southern Queensland.
+bearded-dragon | growth | Size decides maturity more than birthdays do. Nobody has measured the age precisely, but one to two years is the usual estimate. Adults reach about 24 inches, more than half of it tail.
+bearded-dragon | health | Agamid adenovirus 1 circulates in captive groups and causes liver disease, gut inflammation and failure to thrive. Scaleless dragons lose water twice as fast as normal ones.
+bearded-dragon | background | Most pet dragons descend from animals smuggled out of Australia between 1974 and 1990. Eggs kept above 90 °F can turn genetic males into working females.
+corn-snake | lifespan | Ten to fifteen years is normal in the wild. Captives can pass 23, and the oldest on record lived 32 years and 3 months.
+corn-snake | growth | Like related snakes, they mature by size: about 30 inches or 250 g. Hatchlings cut out of the egg after roughly ten weeks, already five inches long.
+corn-snake | growth | Colors shift with age. The bold hatchling pattern often fades, and anerythristic snakes turn yellow at the neck as carotenoids from food build up.
+corn-snake | background | Snakes from colder regions spend winter in brumation, at 50 to 61 °F.
+ball-python | lifespan | Fifteen to thirty years is common with good care. The oldest known was 62 when she died, after 59 years at the Saint Louis Zoo, which is well beyond the AnAge record in our table.
+ball-python | growth | Males mature at 11–18 months and females at 20–36, but weight counts as much: breeders usually wait for 800 g in a male and 1,500 g in a female.
+ball-python | health | Nidoviruses cause outbreaks of fatal pneumonia in captive pythons. The spider morph carries a genetic disorder, and the International Herpetological Society stopped its sale at shows in 2018.
+iguana | growth | Eggs hatch after 10–15 weeks. Fast growth in captivity depends on a diet with less than 27% neutral detergent fiber, according to a 1997 trial.
+iguana | health | Iguanas eat plants: turnip, mustard and dandelion greens, flowers and fruit. Some zoologists warn that animal protein damages the kidneys over time and leads to an early death.
+iguana | background | Their leaf-shaped, serrated teeth inspired the name Iguanodon. In 1995 a group reached Anguilla after about three weeks adrift on storm debris, and founded a colony there.
+box-turtle | lifespan | No vertebrate outside the tortoises is known to live longer. One individual reached at least 138.
+box-turtle | growth | Females lay 1 to 11 eggs between May and July, and hatchlings dig out 70 to 80 days later. Such slow breeding makes wild populations hard to rebuild.
+box-turtle | health | Turtles from northern states hibernate from October or November. In heat above 32 °C they wet the head and legs with saliva to cool down.
+box-turtle | background | Linnaeus named the species in 1758. It has five living subspecies, and the eastern form is North Carolina’s and Tennessee’s state reptile.
+budgie | lifespan | Captive budgies average 7.8 years, and ages of 15 to 21 have been reported. One large zoo flock managed just 3.6, mostly because of mycobacteriosis and a yeast called Macrorhabdus.
+budgie | growth | You can read a young bird’s age from its head. Dark stripes run down to the cere until three or four months, then clear.
+budgie | growth | The cere changes as well: pink in youngsters, blue in most adult males, and brown in females ready to breed. Albino, lutino and recessive pied males stay pink for life.
+budgie | background | Wild budgies weigh 30 to 40 g and are always green. Blue, gray, white and violet birds exist only through breeding.

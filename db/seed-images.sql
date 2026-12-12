@@ -1,5 +1,5 @@
 -- Photos from Wikimedia Commons, resized to 960 px and converted to WebP. Each was checked by eye.
--- No suitable photo yet: rat, mouse. Safe to re-run.
+-- Safe to re-run.
 
 INSERT INTO image (species_id, file_path, origin_url, author, license, alt, width, height)
 SELECT s.id, v.file_path, v.origin_url, v.author, v.license, v.alt, v.width, v.height
@@ -16,7 +16,9 @@ FROM (VALUES
   ('hamster', 'assets/images/pets/hamster.webp', 'https://commons.wikimedia.org/wiki/File:Golden_hamster.jpg', 'Hathorhamstery', 'CC BY-SA 4.0', 'Golden Syrian hamster on a piece of wood', 960, 638),
   ('iguana', 'assets/images/pets/iguana.webp', 'https://commons.wikimedia.org/wiki/File:Iguana_V.jpg', 'Rjcastillo', 'CC BY-SA 3.0', 'Iguana resting on a rock beside water', 960, 638),
   ('rabbit', 'assets/images/pets/rabbit.webp', 'https://commons.wikimedia.org/wiki/File:Conejo_com%C3%BAn_(Oryctolagus_cuniculus),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_02.JPG', 'Diego Delso', 'CC BY-SA 3.0', 'White and black rabbit drinking from a bowl', 960, 704),
-  ('sugar-glider', 'assets/images/pets/sugar-glider.webp', 'https://commons.wikimedia.org/wiki/File:Petaurus_breviceps_(sugar_glider).jpg', 'Unknown author', 'CC0', 'Sugar glider eating on a branch', 960, 636)
+  ('sugar-glider', 'assets/images/pets/sugar-glider.webp', 'https://commons.wikimedia.org/wiki/File:Petaurus_breviceps_(sugar_glider).jpg', 'Unknown author', 'CC0', 'Sugar glider eating on a branch', 960, 636),
+  ('rat', 'assets/images/pets/rat.webp', 'https://commons.wikimedia.org/wiki/File:Fancy_rat_blaze.jpg', 'AlexK100', 'CC BY-SA 2.0', 'Black and white fancy rat', 960, 640),
+  ('mouse', 'assets/images/pets/mouse.webp', 'https://commons.wikimedia.org/wiki/File:Fancy_mice.jpg', 'Polarqueen', 'CC BY-SA 3.0', 'Four fancy mice huddled in a shelter', 960, 533)
 ) AS v(slug, file_path, origin_url, author, license, alt, width, height)
 JOIN species s ON s.slug = v.slug
 ON CONFLICT (file_path) DO UPDATE SET origin_url = EXCLUDED.origin_url, author = EXCLUDED.author, license = EXCLUDED.license,

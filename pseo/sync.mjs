@@ -7,7 +7,7 @@ export const model = (s) => ({ maturity: s.maturity_months / 12, top: Number(s.l
 /** "Guinea Pig" → "Guinea pig": database names are title case, page text is sentence case. */
 export const sentence = (s) => s[0] + s.slice(1).toLowerCase();
 
-/** Ages shown in a species table: months for short-lived animals, years for the rest. */
+/** Ages shown in a species table: months for short-lived animals, years for the rest. `leaf_ages` holds the ages that once had pages. */
 export function tableAges(s) {
   const top = Number(s.lifespan_max_y);
   const ages =
@@ -26,9 +26,7 @@ const fill = (pattern, vars) => pattern.replace(/\{(\w+)\}/g, (_, k) => {
 
 export function syncSmallPets() {
   const species = query(`SELECT * FROM species WHERE kind = 'small-pet' ORDER BY sort_order`);
-  const [sub, leaf] = ['sub', 'leaf'].map(
-    (role) => query(`SELECT p.*, c.slug AS cluster FROM pseo_pattern p JOIN cluster c ON c.id = p.cluster_id WHERE c.slug = 'small-pets' AND p.role = '${role}'`)[0],
-  );
+  const sub = query(`SELECT p.* FROM pseo_pattern p JOIN cluster c ON c.id = p.cluster_id WHERE c.slug = 'small-pets' AND p.role = 'sub'`)[0];
 
   const pages = [];
   const ageMap = [];
@@ -41,18 +39,12 @@ export function syncSmallPets() {
       ...row, path, archetype: 'tool', role: 'sub', parent: sub.parent_path, param_value: null,
       primary_keyword: fill(sub.keyword_pattern, kw), nav_label: `${sentence(s.common_name)} age calculator`, indexable: sub.default_index,
     });
-    for (const n of s.leaf_ages) {
-      pages.push({
-        ...row, path: fill(leaf.path_pattern, { ...base, n }), archetype: 'pseo', role: 'leaf', parent: path, param_value: n,
-        primary_keyword: fill(leaf.keyword_pattern, { ...kw, n }), nav_label: `${n}-year-old ${s.common_name.toLowerCase()}`, indexable: leaf.default_index,
-      });
-    }
     for (const age of tableAges(s)) {
       ageMap.push({ species_id: s.id, pet_age_y: age, human_age_y: Number(humanAge(age, model(s)).toFixed(1)), life_stage: stageAt(age, model(s)) });
     }
   }
 
-  // `indexable` is only set on insert: promoting a leaf later is a decision made in the database, not undone here.
+  // `indexable` is only set on insert: changing it later is a decision made in the database, not undone here.
   run(`BEGIN;
     INSERT INTO page (path, archetype, role, cluster_id, primary_keyword, nav_label, species_id, param_kind, param_value, origin, status, indexable, data_complete)
     SELECT r.path, r.archetype, r.role, r.cluster_id, r.primary_keyword, r.nav_label, r.species_id,

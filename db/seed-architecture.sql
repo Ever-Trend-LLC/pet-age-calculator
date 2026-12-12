@@ -69,7 +69,6 @@ INSERT INTO pseo_pattern (cluster_id, role, parent_path, path_pattern, keyword_p
 SELECT c.id, v.role, v.parent_path, v.path_pattern, v.keyword_pattern, v.title_pattern, v.default_index
 FROM (VALUES
   ('small-pets',  'sub',  '/small-pet-age-calculator/',     '/{species}-age-calculator/',            '{species} age calculator',                        '{Species} Age Calculator: {Species} Years to Human Years', true),
-  ('small-pets',  'leaf', '/{species}-age-calculator/',     '/{species}-age-calculator/{n}-years/',  '{n} year old {species} in human years',           'How Old Is a {n}-Year-Old {Species} in Human Years?',      false),
   ('dog-growth',  'sub',  '/puppy-weight-calculator/',      '/puppy-weight/{breed}/',                '{breed} puppy weight chart',                      '{Breed} Puppy Weight Chart by Age',                        true),
   ('dog-growth',  'leaf', '/puppy-weight/{breed}/',         '/puppy-weight/{breed}/{n}-weeks/',      '{n} week old {breed} weight',                     '{n}-Week-Old {Breed} Weight: Typical Range',               false),
   ('cat-growth',  'sub',  '/kitten-weight-calculator/',     '/kitten-weight/{breed}/',               '{breed} kitten weight chart',                     '{Breed} Kitten Weight Chart by Age',                       true),

@@ -1,0 +1,186 @@
+{
+ "australian-shepherd": {
+  "title": "Australian Shepherd",
+  "revision": 1390588890
+ },
+ "ball-python": {
+  "title": "Ball python",
+  "revision": 1383190140
+ },
+ "beagle": {
+  "title": "Beagle",
+  "revision": 1390641359
+ },
+ "bearded-dragon": {
+  "title": "Central bearded dragon",
+  "revision": 1390705808
+ },
+ "bernese-mountain-dog": {
+  "title": "Bernese Mountain Dog",
+  "revision": 1390478636
+ },
+ "border-collie": {
+  "title": "Border Collie",
+  "revision": 1391099011
+ },
+ "boston-terrier": {
+  "title": "Boston Terrier",
+  "revision": 1390799865
+ },
+ "box-turtle": {
+  "title": "Common box turtle",
+  "revision": 1387339315
+ },
+ "boxer": {
+  "title": "Boxer (dog breed)",
+  "revision": 1386809946
+ },
+ "budgie": {
+  "title": "Budgerigar",
+  "revision": 1389544884
+ },
+ "bulldog": {
+  "title": "Bulldog",
+  "revision": 1389335877
+ },
+ "cavalier-king-charles-spaniel": {
+  "title": "Cavalier King Charles Spaniel",
+  "revision": 1384159739
+ },
+ "chihuahua": {
+  "title": "Chihuahua (dog breed)",
+  "revision": 1389975314
+ },
+ "chinchilla": {
+  "title": "Long-tailed chinchilla",
+  "revision": 1383308953
+ },
+ "cocker-spaniel": {
+  "title": "American Cocker Spaniel",
+  "revision": 1380423243
+ },
+ "corn-snake": {
+  "title": "Corn snake",
+  "revision": 1389124990
+ },
+ "dachshund": {
+  "title": "Dachshund",
+  "revision": 1389584374
+ },
+ "degu": {
+  "title": "Common degu",
+  "revision": 1335666221
+ },
+ "doberman-pinscher": {
+  "title": "Dobermann",
+  "revision": 1388251572
+ },
+ "french-bulldog": {
+  "title": "French Bulldog",
+  "revision": 1389645102
+ },
+ "gerbil": {
+  "title": "Mongolian gerbil",
+  "revision": 1390165211
+ },
+ "german-shepherd-dog": {
+  "title": "German Shepherd",
+  "revision": 1390193433
+ },
+ "german-shorthaired-pointer": {
+  "title": "German Shorthaired Pointer",
+  "revision": 1381019085
+ },
+ "golden-retriever": {
+  "title": "Golden Retriever",
+  "revision": 1388222745
+ },
+ "great-dane": {
+  "title": "Great Dane",
+  "revision": 1390898449
+ },
+ "guinea-pig": {
+  "title": "Guinea pig",
+  "revision": 1387465774
+ },
+ "hamster": {
+  "title": "Golden hamster",
+  "revision": 1384374051
+ },
+ "iguana": {
+  "title": "Green iguana",
+  "revision": 1388600991
+ },
+ "labrador-retriever": {
+  "title": "Labrador Retriever",
+  "revision": 1389515612
+ },
+ "maltese": {
+  "title": "Maltese dog",
+  "revision": 1386480222
+ },
+ "mastiff": {
+  "title": "English Mastiff",
+  "revision": 1380277025
+ },
+ "miniature-schnauzer": {
+  "title": "Miniature Schnauzer",
+  "revision": 1369301805
+ },
+ "mouse": {
+  "title": "Fancy mouse",
+  "revision": 1390343012
+ },
+ "pembroke-welsh-corgi": {
+  "title": "Pembroke Welsh Corgi",
+  "revision": 1388693936
+ },
+ "pomeranian": {
+  "title": "Pomeranian dog",
+  "revision": 1376385166
+ },
+ "poodle-miniature": {
+  "title": "Poodle",
+  "revision": 1384404144
+ },
+ "poodle-standard": {
+  "title": "Poodle",
+  "revision": 1384404144
+ },
+ "poodle-toy": {
+  "title": "Poodle",
+  "revision": 1384404144
+ },
+ "pug": {
+  "title": "Pug",
+  "revision": 1387610140
+ },
+ "rabbit": {
+  "title": "Domestic rabbit",
+  "revision": 1384751794
+ },
+ "rat": {
+  "title": "Fancy rat",
+  "revision": 1390390941
+ },
+ "rottweiler": {
+  "title": "Rottweiler",
+  "revision": 1368889170
+ },
+ "shih-tzu": {
+  "title": "Shih Tzu",
+  "revision": 1389924573
+ },
+ "siberian-husky": {
+  "title": "Siberian Husky",
+  "revision": 1384192405
+ },
+ "sugar-glider": {
+  "title": "Sugar glider",
+  "revision": 1391051469
+ },
+ "yorkshire-terrier": {
+  "title": "Yorkshire Terrier",
+  "revision": 1390940203
+ }
+}

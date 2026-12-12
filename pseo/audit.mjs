@@ -9,6 +9,11 @@ const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&qu
 const text = (html) => decode(html.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
 const words = (s) => s.match(/[\p{L}\p{N}]+/gu) ?? [];
 const shingles = (s) => new Set(words(s.toLowerCase()).filter((w) => w.length > 2 && !STOP.has(w)));
+/** Every run of five words in the page copy, leaving out the breadcrumb and the calculator form. */
+const phrases = (main) => {
+  const w = words(text(main.replace(/<(nav|form)[\s\S]*?<\/\1>/g, ' ')).toLowerCase());
+  return new Set(w.slice(4).map((_, i) => w.slice(i, i + 5).join(' ')));
+};
 const jaccard = (a, b) => {
   let inter = 0;
   for (const x of a) if (b.has(x)) inter++;
@@ -44,7 +49,7 @@ export function auditSite(pages, redirects) {
     if (p.origin === 'generated' && leak) add('error', 'html/leak', p.path, `unfilled value "${leak[0]}"`);
 
     const main = p.html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
-    info.set(p, { title: titles[0] ?? '', desc, main: text(main), mainLinks: internal(main), links: internal(p.html) });
+    info.set(p, { title: titles[0] ?? '', desc, main: text(main), phrases: phrases(main), mainLinks: internal(main), links: internal(p.html) });
     if (p.indexable) {
       const tl = (titles[0] ?? '').length;
       if (tl < t.titleMin || tl > t.titleMax) add(own, 'meta/title-length', p.path, `${tl} outside ${t.titleMin}–${t.titleMax}`);
@@ -66,11 +71,20 @@ export function auditSite(pages, redirects) {
   const indexable = pages.filter((p) => p.indexable);
   const sh = new Map(indexable.map((p) => [p, shingles(info.get(p).main)]));
   let closest = { score: 0 };
+  const worst = new Map();
   indexable.forEach((a, i) => indexable.slice(i + 1).forEach((b) => {
+    const shared = jaccard(info.get(a).phrases, info.get(b).phrases);
+    for (const [p, q] of [[a, b], [b, a]]) if (shared > (worst.get(p)?.shared ?? 0)) worst.set(p, { shared, q });
     const score = jaccard(sh.get(a), sh.get(b));
     if (score > closest.score) closest = { score, a: a.path, b: b.path };
     if (score > t.maxSimilarity) add(a.origin === 'generated' || b.origin === 'generated' ? 'error' : 'warn', 'content/near-duplicate', a.path, `${Math.round(score * 100)}% similar to ${b.path}`);
   }));
+
+  for (const [p, { shared, q }] of worst) {
+    // SHOW_PAIRS=1 prints the phrases themselves, to see what to cut.
+    if (process.env.SHOW_PAIRS && shared > t.maxPhraseSimilarity) console.log(`${p.path} + ${q.path} (${info.get(p).phrases.size}): ${[...info.get(p).phrases].filter((x) => info.get(q).phrases.has(x)).join(' | ')}`);
+    if (shared > t.maxPhraseSimilarity) add(p.origin === 'generated' ? 'error' : 'warn', 'content/shared-phrases', p.path, `${(shared * 100).toFixed(1)}% of phrases shared with ${q.path}`);
+  }
 
   const inbound = new Map();
   for (const p of pages) {
@@ -96,7 +110,7 @@ export function auditSite(pages, redirects) {
     if (byPath.has(from)) add('error', 'redirects/shadow', from, 'is both a live page and a redirect');
     if (!byPath.has(to)) add('error', 'redirects/target', from, `redirects to ${to}, which is not a live page`);
   }
-  return { issues, stats: { maxDepth: Math.max(...depth.values()), closest } };
+  return { issues, stats: { maxDepth: Math.max(...depth.values()), closest, phrases: Math.max(0, ...[...worst.values()].map((x) => x.shared)) } };
 }
 
 export function formatIssues(issues) {

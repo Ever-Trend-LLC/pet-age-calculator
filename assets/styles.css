@@ -2537,3 +2537,16 @@ tbody td:first-child {
   color: rgba(255, 255, 255, 0.9);
   font-size: 0.88rem;
 }
+
+/* Age charts grouped by life stage */
+.stage-table .stage-row th {
+  padding-top: 1rem;
+  font-weight: 700;
+  text-align: left;
+  background: transparent;
+}
+
+.source-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}

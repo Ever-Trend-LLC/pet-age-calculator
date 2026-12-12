@@ -6,7 +6,7 @@ export const site = {
   themeColor: '#4F46E5',
   titleTemplate: '%s | AgePaws',
   // Appended to /assets/*.css|js URLs, which are served as immutable. Bump when one of those files changes.
-  assetVersion: '2026121203',
+  assetVersion: '2026121301',
   db: { container: 'agepaws-db', user: 'agepaws', name: 'agepaws' },
 };
 
@@ -18,6 +18,7 @@ export const audit = {
   descriptionMax: 165,
   minUniqueWords: 120,
   maxSimilarity: 0.6,
+  maxPhraseSimilarity: 0.05, // share of five-word phrases two indexable pages have in common
   maxDepth: 3,
 };
 

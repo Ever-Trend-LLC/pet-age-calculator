@@ -1,10 +1,10 @@
 // Page bodies. Each builder takes the page row plus context and returns { title, h1, description, lede, crumbs, body, nodes }.
 import { site } from './config.mjs';
 import { esc, footerHtml, header } from './chrome.mjs';
-import { ext, faqHtml, link, table } from './html.mjs';
+import { cite, conditionName, ext, factCredit, facts, faqHtml, link, pct, photo, stageTable, table } from './html.mjs';
 import { abs, breadcrumbList, collectionPage, faqPage, graph, webApplication } from './jsonld.mjs';
 import { model, sentence } from './sync.mjs';
-import { MATURITY_HUMAN, RECORD_HUMAN, TOP_HUMAN, formatAge, humanAge, humanPerYear, stageAt, stages } from '../assets/pet-age-model.mjs';
+import { MATURITY_HUMAN, RECORD_HUMAN, TOP_HUMAN, formatAge, humanAge, stageAt, stages } from '../assets/pet-age-model.mjs';
 
 const lc = (s) => s.toLowerCase();
 const an = (s) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
@@ -32,21 +32,8 @@ ${xs.map((a) => `<text class="curve-tick" x="${f(x(a))}" y="${h - b + 18}" text-
 <text class="curve-label" x="${f((x(senior) + x(m.top)) / 2)}" y="${h - b - 10}" text-anchor="middle">Senior</text>
 <text class="curve-tick" x="${f((l + w - r) / 2)}" y="${h - 6}" text-anchor="middle">${esc(sentence(s.common_name))} age in years</text>
 </svg>
-<figcaption>Human-year equivalent by age. The slope is steep before maturity, then steady to the top of the typical range.</figcaption>
+<figcaption>${esc(sentence(s.common_name))}, birth to ${m.top}</figcaption>
 </figure>`;
-}
-
-function licenseLink(license) {
-  if (license === 'PD') return 'public domain';
-  if (license === 'CC0') return '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>';
-  const [, type, version] = license.match(/^CC (BY(?:-SA)?) (\d\.\d)$/);
-  return `<a href="https://creativecommons.org/licenses/${type.toLowerCase()}/${version}/" rel="license noopener">${license}</a>`;
-}
-
-function photo(s, ctx) {
-  const img = ctx.images.find((i) => i.species_id === s.id);
-  if (!img) return '';
-  return `<figure class="species-photo"><img src="/${esc(img.file_path)}" width="${img.width}" height="${img.height}" alt="${esc(img.alt)}" loading="lazy" decoding="async"><figcaption>Photo: <a href="${esc(img.origin_url)}" rel="noopener">${esc(img.author)}</a>, ${licenseLink(img.license)}, resized</figcaption></figure>`;
 }
 
 function calculator(s) {
@@ -54,12 +41,12 @@ function calculator(s) {
   const start = Math.max(1, Math.round(m.top / 2));
   const human = humanAge(start, m);
   return `<div class="calc calc--pet" data-maturity="${m.maturity}" data-top="${m.top}" data-record="${s.record_max_y}" data-name="${esc(lc(s.common_name))}">
-<div class="calc-top"><span class="calc-kicker">${esc(sentence(s.common_name))} · Human-year equivalent</span></div>
+<div class="calc-top"><span class="calc-kicker">${esc(sentence(s.common_name))} age</span></div>
 <form id="pet-age-form" novalidate><div class="age-row">
 <div class="age-field"><label for="pet-years">Years</label><input id="pet-years" type="number" inputmode="numeric" min="0" max="${Math.floor(s.record_max_y)}" step="1" value="${start}"></div>
 <div class="age-field"><label for="pet-months">Months</label><input id="pet-months" type="number" inputmode="numeric" min="0" max="11" step="1" value="0"></div>
 </div><div class="calc-actions"><button class="btn" type="submit">Calculate</button></div></form>
-<div class="result" aria-live="polite"><span class="result-label">Estimated human years</span><strong class="result-number" id="pet-result">${n0(human)}</strong><p class="pace-note" id="pet-note">Life stage: ${lc(stageAt(start, m))}.</p></div></div>`;
+<div class="result" aria-live="polite"><span class="result-label">Human years</span><strong class="result-number" id="pet-result">${n0(human)}</strong><p class="pace-note" id="pet-note">${stageAt(start, m)}</p></div></div>`;
 }
 
 const crumbsFor = (page, ctx) => {
@@ -68,115 +55,76 @@ const crumbsFor = (page, ctx) => {
   return out;
 };
 
-const sourcesHtml = (s, ctx) => {
-  const [life, mat, rec] = [s.source_id, s.maturity_source_id, s.record_source_id].map((id) => ctx.sources.get(id));
-  const items = [
-    `Typical lifespan, ${esc(s.lifespan_note)}: ${ext(life)}`,
-    `Sexual maturity, ${esc(s.maturity_note)}: ${ext(mat)}`,
-    `Longest recorded life, ${Number(s.record_max_y)} years: ${ext(rec)} (CC BY 3.0)`,
-  ];
-  return `<h2>Where the numbers come from</h2>\n<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>\n<p>No study has measured human-equivalent ages for ${esc(lc(s.plural_name))}. The conversion is our own comparison built on those three figures, and the ${link(ctx.byPath.get('/methodology/'), 'methodology page')} shows the formula.</p>`;
+const grams = (g) => (g >= 1000 ? `${(g / 1000).toFixed(1)} kg (${(g / 453.6).toFixed(1)} lb)` : `${Number(g.toFixed(g < 10 ? 2 : 0))} g (${(g / 28.35).toFixed(g < 28 ? 2 : 1)} oz)`);
+const TRAITS = [
+  ['adult_weight_g', 'Adult weight', grams], ['birth_weight_g', 'Birth weight', grams], ['weaning_weight_g', 'Weight at weaning', grams],
+  ['gestation_d', 'Pregnancy or incubation', (d) => `${d} days`], ['weaning_d', 'Weaned at', (d) => `${d} days`],
+  ['litter_size', 'Litter or clutch', String], ['litters_per_year', 'Litters a year', String],
+];
+
+const factsTable = (s, ctx) => {
+  const src = (id) => { const x = ctx.sources.get(id); return `<a href="${esc(x.url)}" rel="noopener">${x.slug === 'anage' ? 'AnAge' : 'Merck'}</a>`; };
+  const traits = new Map(ctx.traits.filter((x) => x.species_id === s.id).map((x) => [x.trait, Number(x.value)]));
+  return table(`${sentence(s.common_name)} facts`, ['Measure', `${sentence(s.common_name)} (${s.sci_name})`], [
+    ['Lifespan', `${esc(s.lifespan_note)} (${src(s.source_id)})`],
+    ['Maturity', `${esc(s.maturity_note)} (${src(s.maturity_source_id)})`],
+    ['Record', `${Number(s.record_max_y)} years (${src(s.record_source_id)})`],
+    ...TRAITS.filter(([k]) => traits.has(k)).map(([k, label, f]) => [label, f(traits.get(k))]),
+  ]);
 };
+
+/** Vet-record tables for the species that have an open-access study. */
+function speciesHealth(s, ctx) {
+  const m = model(s);
+  const rows = ctx.conditions.filter((c) => c.species_id === s.id);
+  const top = (level, n) => rows.filter((c) => c.level === level).sort((a, b) => b.percent - a.percent).slice(0, n);
+  const seen = top('disorder', 12).length ? top('disorder', 12) : top('group', 12);
+  if (!seen.length) return '';
+  const deaths = top('death', 10);
+  const name = sentence(s.common_name);
+  const source = cite(ctx.sources.get(seen[0].source_id));
+  const aged = seen.some((c) => c.median_age_y);
+  return `<h2>What vets diagnose in ${esc(lc(s.plural_name))}</h2>
+${table(`${name} diagnoses, share of ${seen[0].sample?.toLocaleString('en-US') ?? ''} UK patients`, ['Diagnosis', 'Share', ...(aged ? ['Median age'] : [])], seen.map((c) => [esc(conditionName(c.name)), pct(c.percent), ...(aged ? [c.median_age_y ? `${Number(c.median_age_y)} years` : '–'] : [])]))}
+${deaths.length ? table(`${name} causes of death`, ['Cause', 'Share', 'Median age at death', 'Human years'], deaths.map((c) => [esc(conditionName(c.name)), pct(c.percent), c.median_age_y ? `${Number(c.median_age_y)} years` : '–', c.median_age_y ? n0(humanAge(Number(c.median_age_y), m)) : '–'])) : ''}
+<p>Data: ${source}, CC BY 4.0.</p>`;
+}
 
 export function speciesPage(page, ctx) {
   const s = ctx.species.get(page.species_id);
-  const copy = ctx.copy[s.slug];
   const m = model(s);
   const name = lc(s.common_name);
-  const plural = lc(s.plural_name);
   const rows = ctx.ageMap.filter((r) => r.species_id === s.id);
-  const leaves = new Map(ctx.pages.filter((p) => p.parent_id === page.id).map((p) => [Number(p.param_value), p]));
   const group = ctx.pages.filter((p) => p.parent_id === page.parent_id && p.id !== page.id);
   const sameGroup = group.filter((p) => ctx.species.get(p.species_id).group_name === s.group_name);
-  const related = [...sameGroup, ...group.filter((p) => !sameGroup.includes(p))].slice(0, 6);
-  const [juv, young, mature, senior] = stages(m);
+  const related = [...sameGroup, ...group.filter((p) => !sameGroup.includes(p))].slice(0, 3);
+  const senior = stages(m)[3];
   const h1 = `${sentence(s.common_name)} age calculator`;
   const at = (a) => n0(humanAge(a, m));
 
   const body = `${calculator(s)}
-<h2>${esc(sentence(s.common_name))} years to human years chart</h2>
-<p>${esc(sentence(s.plural_name))} typically live ${esc(s.lifespan_note)} and mature at ${esc(s.maturity_note)}. Once grown, each ${esc(name)} year counts for about ${humanPerYear(m) < 10 ? humanPerYear(m).toFixed(1) : n0(humanPerYear(m))} human years.</p>
-${table(`${sentence(s.common_name)} age in human years`, [`${sentence(s.common_name)} age`, 'Human years', 'Life stage'], rows.map((r) => {
-    const age = Number(r.pet_age_y);
-    const leaf = leaves.get(age);
-    return [leaf ? `<a href="${leaf.path}">${formatAge(age)}</a>` : formatAge(age), n0(r.human_age_y), esc(r.life_stage)];
-  }))}
+${photo('species_id', s.id, ctx)}
+${factsTable(s, ctx)}
+<h2>${esc(sentence(s.common_name))} years to human years</h2>
+${stageTable(`Human years by age, ${name}`, [sentence(s.common_name), 'Human'], rows.map((r) => [r.life_stage, formatAge(Number(r.pet_age_y)), n0(r.human_age_y)]))}
 ${curve(s)}
-<h2>How ${esc(plural)} age</h2>
-${copy.pace.map((p) => `<p>${esc(p)}</p>`).join('\n')}
-${photo(s, ctx)}
-<h2>Life stages for ${an(name)} ${esc(name)}</h2>
-<ul>
-<li><strong>${juv.label}:</strong> up to ${esc(s.maturity_note)}</li>
-<li><strong>${young.label}:</strong> from maturity to ${formatAge(mature.start)}</li>
-<li><strong>${mature.label}:</strong> ${formatAge(mature.start)} to ${formatAge(senior.start)}</li>
-<li><strong>${senior.label}:</strong> ${formatAge(senior.start)} and over, about ${at(senior.start)} in human years</li>
-</ul>
-<h2>Signs ${an(name)} ${esc(name)} is getting older</h2>
-<ul>${copy.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-<p>Any of these can also mean illness at a younger age, so have a sudden change checked instead of waiting it out.</p>
-<h2>Caring for an aging ${esc(name)}</h2>
-<ul>${copy.care.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${faqHtml(copy.faq)}
-${sourcesHtml(s, ctx)}
-<h2>Compare other pets</h2>
-<ul class="link-grid">${related.map((p) => `<li>${link(p)}</li>`).join('')}<li>${link(ctx.byPath.get('/small-pet-age-calculator/'))}</li></ul>`;
+<h2>When is ${an(name)} ${esc(name)} old?</h2>
+<p>${esc(sentence(s.plural_name))} are senior from ${formatAge(senior.start)}, about ${at(senior.start)} in ${link(ctx.byPath.get('/methodology/'), 'human years')}.</p>
+${facts('species_id', s.id, ['lifespan'], ctx)}
+<h2>${esc(sentence(s.common_name))} growth and health</h2>
+${facts('species_id', s.id, ['growth', 'health'], ctx)}
+${speciesHealth(s, ctx)}
+<p class="source-note">Text: ${factCredit('species_id', s.id, ctx)}</p>
+${facts('species_id', s.id, ['background'], ctx)}
+<p class="related-link">${related.map((p) => link(p, ctx.species.get(p.species_id).common_name)).join(' · ')} · ${link(ctx.byPath.get('/small-pet-age-calculator/'), 'All small pets')}</p>`;
 
-  const description = `Convert ${name} years to human years. ${sentence(s.plural_name)} typically live ${s.lifespan_note}; see the age chart, life stages, and signs of aging.`;
+  const description = `Convert ${name} years to human years. ${sentence(s.plural_name)} typically live ${s.lifespan_note}; see the age chart, life stages, and published facts.`;
   return {
     h1, description, body,
     title: `${s.common_name} Age Calculator: Human Years Chart`,
-    lede: `Enter your ${name}’s age to see the human-year equivalent and life stage.`,
+    lede: `${sentence(s.plural_name)} live ${s.lifespan_note}. Record: ${Number(s.record_max_y)}.`,
     script: '/assets/pet-age.js',
-    nodes: [webApplication({ path: page.path, h1, description }), faqPage(copy.faq)],
-  };
-}
-
-export function leafPage(page, ctx) {
-  const s = ctx.species.get(page.species_id);
-  const copy = ctx.copy[s.slug];
-  const m = model(s);
-  const name = lc(s.common_name);
-  const n = Number(page.param_value);
-  const parent = ctx.byId.get(page.parent_id);
-  const stage = stageAt(n, m);
-  const human = n0(humanAge(n, m));
-  const siblings = ctx.pages.filter((p) => p.parent_id === page.parent_id).sort((a, b) => a.param_value - b.param_value);
-  const i = siblings.findIndex((p) => p.id === page.id);
-  const near = [siblings[i - 1], siblings[i + 1]].filter(Boolean);
-  const peers = ctx.pages.filter((p) => p.role === 'leaf' && p.species_id !== s.id && Number(p.param_value) === n).slice(0, 3);
-  const beyond = n > m.top;
-  const share = Math.round((n / m.top) * 100);
-  const h1 = `How old is a ${n}-year-old ${name} in human years?`;
-  const label = `${n}-year-old ${name}`;
-
-  const context = beyond
-    ? `That is past the typical range of ${s.lifespan_note}, though short of the ${Number(s.record_max_y)}-year record.`
-    : `That is ${share}% of the way to the top of the typical ${s.lifespan_note} range.`;
-  const late = stage === 'Senior' || beyond;
-  const body = `<p class="answer"><strong>A ${esc(label)} is about ${human} in human years.</strong> ${esc(context)} Life stage: ${esc(lc(stage))}.</p>
-${table(`${sentence(s.common_name)} ages around ${formatAge(n)}`, [`${sentence(s.common_name)} age`, 'Human years', 'Life stage'],
-    siblings.slice(Math.max(0, i - 2), i + 3).map((p) => {
-      const a = Number(p.param_value);
-      return [p.id === page.id ? formatAge(a) : link(p, formatAge(a)), n0(humanAge(a, m)), esc(stageAt(a, m))];
-    }))}
-<h2>How we got ${human}</h2>
-<p>${n < m.maturity
-    ? `Maturity comes at ${esc(s.maturity_note)}, which we match to ${MATURITY_HUMAN} human years. At ${formatAge(n)} this ${esc(name)} is still on the way there.`
-    : `Maturity, at ${esc(s.maturity_note)}, is matched to ${MATURITY_HUMAN} human years. Each year after that adds about ${humanPerYear(m).toFixed(1)}, reaching ${TOP_HUMAN} at ${formatAge(m.top)}.${beyond ? ` Past that point the scale slows, so that the ${m.record}-year record lines up with the longest human life, ${RECORD_HUMAN} years.` : ''}`} The same formula drives the ${link(parent, `${name} age calculator`)}, where you can add months.</p>
-<h2>${late ? 'What to watch at this age' : `Looking after a ${esc(label)}`}</h2>
-<ul>${(late ? copy.signs : copy.care).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-${peers.length ? `<h2>Other pets at ${formatAge(n)}</h2>\n<ul>${peers.map((p) => {
-    const o = ctx.species.get(p.species_id);
-    return `<li>${link(p)}: about ${n0(humanAge(n, model(o)))} in human years</li>`;
-  }).join('')}</ul>` : ''}
-<p class="related-link">${near.map((p) => link(p)).join(' · ')}</p>`;
-  return {
-    h1, body,
-    title: `How Old Is a ${n}-Year-Old ${s.common_name} in Human Years?`,
-    description: `A ${label} is about ${human} in human years. See the life stage, nearby ages, and how the estimate is worked out.`,
-    lede: `About ${human}, based on when ${lc(s.plural_name)} mature and how long they typically live.`,
-    nodes: [],
+    nodes: [webApplication({ path: page.path, h1, description })],
   };
 }
 
@@ -190,7 +138,7 @@ export function smallPetHub(page, ctx) {
     ['Are these human ages scientific?', 'The lifespans and maturity ages are published figures. The conversion between species is a comparison we built from them, not a laboratory measurement.'],
     ['Why is my pet missing?', 'We add a species only when a veterinary or scientific source gives both a typical lifespan range and an age at maturity. Ferrets, hedgehogs, leopard geckos, and cockatiels are waiting on one of those two.'],
   ];
-  const body = `<p>Pick your pet for a calculator that accepts years and months, a full age chart, and what to look for as it gets older.</p>
+  const body = `<p>Pick your pet for a calculator that accepts years and months, a full age chart, and published facts on lifespan and health.</p>
 ${groups.map((g) => `<h2>${esc(g)}</h2>
 ${table(`${g}: typical lifespan and human-year pace`, ['Pet', 'Typical lifespan', 'Age 1 in human years', 'Senior from'], subs.filter((x) => x.s.group_name === g).map(({ p, s }) => [link(p, sentence(s.common_name)), esc(s.lifespan_note), n0(humanAge(1, model(s))), formatAge(model(s).top * 0.75)]))}`).join('\n')}
 <h2>Why small pets need separate scales</h2>
@@ -227,9 +175,18 @@ ${table('Published figures used by the small-pet calculators', ['Species', 'Typi
 <h2>Dogs and cats</h2>
 <p>Dogs and cats use a staged curve: about 15 human years at the first birthday and 24 at the second. Cats then add 4 a year. Dogs add 4, 5, 6, or 7 depending on adult size. The ${link(ctx.byPath.get('/dog-age-calculator/'), 'dog')} and ${link(ctx.byPath.get('/cat-age-calculator/'), 'cat')} calculators explain the details.</p>
 <p>The ${link(ctx.byPath.get('/dog-age-calculator-by-breed/'), 'breed pages')} use the same curve, with the size group taken from the middle of the breed’s AKC weight range. They start the senior stage at the last quarter of the breed’s own life expectancy, using the middle of the AKC range rounded to the nearest half year. The general calculators use one senior age per size group, which is earlier for most breeds.</p>
+<h2 id="breed-data">How to read the breed figures</h2>
+<ul>
+<li><strong>Percentages in an age chart</strong> show how far an age is through the breed’s life expectancy in years. One column uses the middle of the AKC range and the other the UK median.</li>
+<li><strong>Median survival</strong> is the age by which half the dogs in a UK study of 584,734 had died. The range after it is the 95% confidence interval. It is a study result, and usually differs from the range a kennel club prints.</li>
+<li><strong>Vet diagnoses</strong> are the share of dogs of that breed with the condition recorded at UK practices during one study year. The median age is that of the affected dogs, so a low figure can also reflect a young population.</li>
+<li><strong>Owner reports</strong> come from the Dog Aging Project in the United States and cover a dog’s whole life so far. “Compared with other purebreds” is the age-adjusted ratio the authors published. We list it only where their corrected p-value is below 0.05.</li>
+<li><strong>Causes of death</strong> use each study’s own groups. Shares do not add up to 100%, because we leave out deaths with no diagnosis.</li>
+</ul>
+<p>A breed page shows only what a source reports for that breed. The UK studies and kennel club survey list the English Cocker Spaniel, so their figures do not appear on our American Cocker Spaniel page. Two sources list “Poodle” without a size. We show those figures on the Standard Poodle page and label them.</p>
 <h2>Data credits</h2>
-<ul>${[...ctx.sources.values()].filter((x) => x.slug !== 'agepaws-model').map((x) => `<li>${ext(x)}${x.citation ? `. ${esc(x.citation)}` : ''}${x.license.startsWith('CC') ? `, ${esc(x.license)}` : ''}</li>`).join('')}</ul>
-<p>Photos are credited beside each image.</p>`;
+<ul>${[...ctx.sources.values()].filter((x) => x.slug !== 'agepaws-model' && !x.slug.startsWith('wikipedia-')).map((x) => `<li>${ext(x)}${x.citation ? `. ${esc(x.citation)}` : ''}${x.license.startsWith('CC') ? `, ${esc(x.license)}` : ''}</li>`).join('')}</ul>
+<p>Background text is restated from Wikipedia articles, linked by revision on each page. Photos are credited beside each image.</p>`;
   return { h1, body, title: 'How AgePaws Calculates Pet Ages: Methods and Sources', description: 'The formulas, published lifespan and maturity figures, and known limits behind every AgePaws pet age calculator.', lede: 'The formulas behind the calculators, the published figures they use, and where they are weakest.', nodes: [] };
 }
 

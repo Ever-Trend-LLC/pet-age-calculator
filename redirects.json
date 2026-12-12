@@ -1,11 +1,411 @@
 {
+  "/ball-python-age-calculator/10-years/": [
+    301,
+    "/ball-python-age-calculator/"
+  ],
+  "/ball-python-age-calculator/15-years/": [
+    301,
+    "/ball-python-age-calculator/"
+  ],
+  "/ball-python-age-calculator/1-years/": [
+    301,
+    "/ball-python-age-calculator/"
+  ],
+  "/ball-python-age-calculator/20-years/": [
+    301,
+    "/ball-python-age-calculator/"
+  ],
+  "/ball-python-age-calculator/2-years/": [
+    301,
+    "/ball-python-age-calculator/"
+  ],
+  "/ball-python-age-calculator/3-years/": [
+    301,
+    "/ball-python-age-calculator/"
+  ],
+  "/ball-python-age-calculator/5-years/": [
+    301,
+    "/ball-python-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/10-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/1-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/2-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/3-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/4-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/5-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/6-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/7-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/8-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/bearded-dragon-age-calculator/9-years/": [
+    301,
+    "/bearded-dragon-age-calculator/"
+  ],
+  "/box-turtle-age-calculator/10-years/": [
+    301,
+    "/box-turtle-age-calculator/"
+  ],
+  "/box-turtle-age-calculator/20-years/": [
+    301,
+    "/box-turtle-age-calculator/"
+  ],
+  "/box-turtle-age-calculator/30-years/": [
+    301,
+    "/box-turtle-age-calculator/"
+  ],
+  "/box-turtle-age-calculator/40-years/": [
+    301,
+    "/box-turtle-age-calculator/"
+  ],
+  "/box-turtle-age-calculator/50-years/": [
+    301,
+    "/box-turtle-age-calculator/"
+  ],
+  "/box-turtle-age-calculator/5-years/": [
+    301,
+    "/box-turtle-age-calculator/"
+  ],
+  "/budgie-age-calculator/10-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/1-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/2-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/3-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/4-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/5-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/6-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/7-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/8-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/budgie-age-calculator/9-years/": [
+    301,
+    "/budgie-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/10-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/12-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/15-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/1-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/2-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/3-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/5-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/chinchilla-age-calculator/8-years/": [
+    301,
+    "/chinchilla-age-calculator/"
+  ],
+  "/corn-snake-age-calculator/10-years/": [
+    301,
+    "/corn-snake-age-calculator/"
+  ],
+  "/corn-snake-age-calculator/15-years/": [
+    301,
+    "/corn-snake-age-calculator/"
+  ],
+  "/corn-snake-age-calculator/1-years/": [
+    301,
+    "/corn-snake-age-calculator/"
+  ],
+  "/corn-snake-age-calculator/2-years/": [
+    301,
+    "/corn-snake-age-calculator/"
+  ],
+  "/corn-snake-age-calculator/3-years/": [
+    301,
+    "/corn-snake-age-calculator/"
+  ],
+  "/corn-snake-age-calculator/5-years/": [
+    301,
+    "/corn-snake-age-calculator/"
+  ],
+  "/corn-snake-age-calculator/8-years/": [
+    301,
+    "/corn-snake-age-calculator/"
+  ],
+  "/degu-age-calculator/1-years/": [
+    301,
+    "/degu-age-calculator/"
+  ],
+  "/degu-age-calculator/2-years/": [
+    301,
+    "/degu-age-calculator/"
+  ],
+  "/degu-age-calculator/3-years/": [
+    301,
+    "/degu-age-calculator/"
+  ],
+  "/degu-age-calculator/5-years/": [
+    301,
+    "/degu-age-calculator/"
+  ],
+  "/degu-age-calculator/6-years/": [
+    301,
+    "/degu-age-calculator/"
+  ],
+  "/degu-age-calculator/8-years/": [
+    301,
+    "/degu-age-calculator/"
+  ],
   "/dog-age/": [
     301,
     "/dog-age-calculator-by-breed/"
   ],
+  "/dog-age/poodle-toy/": [
+    301,
+    "/dog-age/poodle-miniature/"
+  ],
+  "/gerbil-age-calculator/1-years/": [
+    301,
+    "/gerbil-age-calculator/"
+  ],
+  "/gerbil-age-calculator/2-years/": [
+    301,
+    "/gerbil-age-calculator/"
+  ],
+  "/gerbil-age-calculator/3-years/": [
+    301,
+    "/gerbil-age-calculator/"
+  ],
+  "/gerbil-age-calculator/4-years/": [
+    301,
+    "/gerbil-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/1-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/2-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/3-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/4-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/5-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/6-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/7-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/guinea-pig-age-calculator/8-years/": [
+    301,
+    "/guinea-pig-age-calculator/"
+  ],
+  "/hamster-age-calculator/1-years/": [
+    301,
+    "/hamster-age-calculator/"
+  ],
+  "/hamster-age-calculator/2-years/": [
+    301,
+    "/hamster-age-calculator/"
+  ],
+  "/hamster-age-calculator/3-years/": [
+    301,
+    "/hamster-age-calculator/"
+  ],
+  "/iguana-age-calculator/10-years/": [
+    301,
+    "/iguana-age-calculator/"
+  ],
+  "/iguana-age-calculator/15-years/": [
+    301,
+    "/iguana-age-calculator/"
+  ],
+  "/iguana-age-calculator/1-years/": [
+    301,
+    "/iguana-age-calculator/"
+  ],
+  "/iguana-age-calculator/2-years/": [
+    301,
+    "/iguana-age-calculator/"
+  ],
+  "/iguana-age-calculator/3-years/": [
+    301,
+    "/iguana-age-calculator/"
+  ],
+  "/iguana-age-calculator/5-years/": [
+    301,
+    "/iguana-age-calculator/"
+  ],
+  "/iguana-age-calculator/8-years/": [
+    301,
+    "/iguana-age-calculator/"
+  ],
+  "/mouse-age-calculator/1-years/": [
+    301,
+    "/mouse-age-calculator/"
+  ],
+  "/mouse-age-calculator/2-years/": [
+    301,
+    "/mouse-age-calculator/"
+  ],
+  "/mouse-age-calculator/3-years/": [
+    301,
+    "/mouse-age-calculator/"
+  ],
   "/puppy-weight/": [
     301,
     "/puppy-weight-calculator/"
+  ],
+  "/rabbit-age-calculator/10-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/1-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/2-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/3-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/4-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/5-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/6-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/7-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/8-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rabbit-age-calculator/9-years/": [
+    301,
+    "/rabbit-age-calculator/"
+  ],
+  "/rat-age-calculator/1-years/": [
+    301,
+    "/rat-age-calculator/"
+  ],
+  "/rat-age-calculator/2-years/": [
+    301,
+    "/rat-age-calculator/"
+  ],
+  "/rat-age-calculator/3-years/": [
+    301,
+    "/rat-age-calculator/"
+  ],
+  "/sugar-glider-age-calculator/10-years/": [
+    301,
+    "/sugar-glider-age-calculator/"
+  ],
+  "/sugar-glider-age-calculator/12-years/": [
+    301,
+    "/sugar-glider-age-calculator/"
+  ],
+  "/sugar-glider-age-calculator/1-years/": [
+    301,
+    "/sugar-glider-age-calculator/"
+  ],
+  "/sugar-glider-age-calculator/2-years/": [
+    301,
+    "/sugar-glider-age-calculator/"
+  ],
+  "/sugar-glider-age-calculator/3-years/": [
+    301,
+    "/sugar-glider-age-calculator/"
+  ],
+  "/sugar-glider-age-calculator/5-years/": [
+    301,
+    "/sugar-glider-age-calculator/"
+  ],
+  "/sugar-glider-age-calculator/8-years/": [
+    301,
+    "/sugar-glider-age-calculator/"
   ],
   "/tools/cat-age-calculator/": [
     301,

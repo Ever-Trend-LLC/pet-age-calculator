@@ -16,7 +16,7 @@ ALTER TABLE breed
 
 INSERT INTO source (slug, name, url, license, citation, retrieved_at) VALUES
   ('akc-breeds', 'American Kennel Club: Dog Breeds', 'https://www.akc.org/dog-breeds/', 'Facts only', 'Weight and life expectancy from each breed page', '2026-12-12'),
-  ('mcmillan-2024', 'McMillan et al. 2024: Longevity of companion dog breeds', 'https://doi.org/10.1038/s41598-023-50458-w', 'CC BY 4.0', 'Scientific Reports 14, 531. Median survival of UK dogs', '2026-12-12')
+  ('mcmillan-2024', 'Longevity of companion dog breeds: those at risk from early death', 'https://doi.org/10.1038/s41598-023-50458-w', 'CC BY 4.0', 'McMillan et al. 2024, Scientific Reports', '2026-12-12')
 ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO species (slug, common_name, plural_name, sci_name, kind) VALUES ('dog', 'Dog', 'Dogs', 'Canis lupus familiaris', 'dog')

@@ -8,11 +8,9 @@ import { auditSite, formatIssues } from './audit.mjs';
 import { applyChrome } from './chrome.mjs';
 import { site } from './config.mjs';
 import { breedPage, fillRegions, loadBreeds, syncDogBreeds } from './breeds.mjs';
-import breedCopy from './content/breeds.mjs';
-import speciesCopy from './content/species.mjs';
 import { query, recordset, run } from './db.mjs';
 import { syncSmallPets } from './sync.mjs';
-import { leafPage, methodologyPage, renderPage, smallPetHub, speciesPage } from './templates.mjs';
+import { methodologyPage, renderPage, smallPetHub, speciesPage } from './templates.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -35,14 +33,18 @@ const ctx = {
   sources: new Map(query('SELECT * FROM source ORDER BY id').map((s) => [s.id, s])),
   ageMap: query('SELECT * FROM age_map ORDER BY species_id, pet_age_y'),
   images: query('SELECT * FROM image'),
-  copy: speciesCopy,
   breeds,
-  breedCopy,
+  conditions: query('SELECT * FROM condition_fact ORDER BY id'),
+  measures: query('SELECT * FROM breed_measure ORDER BY source_id'),
+  survival: query('SELECT * FROM breed_survival'),
+  ratios: query('SELECT * FROM breed_condition_ratio'),
+  facts: query('SELECT * FROM fact ORDER BY breed_id, species_id, sort_order'),
+  traits: query('SELECT * FROM species_trait'),
 };
 
 const TEMPLATES = { '/small-pet-age-calculator/': smallPetHub, '/methodology/': methodologyPage };
 const templateFor = (p) => {
-  const fn = TEMPLATES[p.path] ?? (p.breed_id && breedPage) ?? (p.species_id && { sub: speciesPage, leaf: leafPage }[p.role]);
+  const fn = TEMPLATES[p.path] ?? (p.breed_id && breedPage) ?? (p.species_id && speciesPage);
   if (!fn) throw new Error(`no template for generated page ${p.path}`);
   return fn;
 };
@@ -68,7 +70,7 @@ const redirects = new Map(redirectRows.map((r) => [r.from_path, r.to_path]));
 const { issues, stats } = auditSite(pages, redirects);
 if (issues.length) console.log(formatIssues(issues));
 const errors = issues.filter((i) => i.level === 'error').length;
-console.log(`seo-audit: ${errors} error(s), ${issues.length - errors} warning(s); max depth ${stats.maxDepth}; closest pair ${Math.round(stats.closest.score * 100)}% (${stats.closest.a} / ${stats.closest.b})`);
+console.log(`seo-audit: ${errors} error(s), ${issues.length - errors} warning(s); max depth ${stats.maxDepth}; closest pair ${Math.round(stats.closest.score * 100)}% (${stats.closest.a} / ${stats.closest.b}); most shared phrases ${(stats.phrases * 100).toFixed(1)}%`);
 if (errors) {
   console.error('Nothing written.');
   process.exit(1);
