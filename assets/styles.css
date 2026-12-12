@@ -558,6 +558,22 @@ h3 {
   margin: 0;
 }
 
+.age-field select {
+  appearance: none;
+  width: 100%;
+  padding: 8px 24px 8px 0;
+  border: 0;
+  font: 600 1rem var(--sans);
+  color: var(--ink);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235B4CF5' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 4px center;
+  cursor: pointer;
+}
+
+.age-field select:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
 .age-field:focus-within {
   border-color: var(--purple);
   background: #fff;
@@ -1084,6 +1100,10 @@ h3 {
 
 .table-wrap--narrow {
   max-width: 620px;
+}
+
+.prose .table-wrap--figures td {
+  white-space: nowrap;
 }
 
 .table-wrap--text th,
@@ -2550,3 +2570,6 @@ tbody td:first-child {
   font-size: 0.875rem;
   color: var(--muted);
 }
+
+.curve-band { fill: var(--bg-lav); }
+.curve-line--alt { stroke: var(--muted); }

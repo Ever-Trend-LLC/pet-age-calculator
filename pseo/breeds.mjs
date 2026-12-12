@@ -3,6 +3,7 @@ import { query, recordset, run } from './db.mjs';
 import { esc } from './chrome.mjs';
 import { webApplication } from './jsonld.mjs';
 import { cite, conditionName, factCredit, facts, link, pct, photo, stageTable, table } from './html.mjs';
+import { weightPage } from './growth.mjs';
 import { RATES, dogHuman, dogStageAt, seniorFrom } from '../assets/dog-age-model.mjs';
 import { formatAge } from '../assets/pet-age-model.mjs';
 
@@ -170,7 +171,7 @@ ${facts('breed_id', b.id, ['health', 'growth'], ctx)}
 ${healthSections(b, ctx)}
 <p class="source-note">Text: ${factCredit('breed_id', b.id, ctx)}</p>
 ${facts('breed_id', b.id, ['background'], ctx)}
-<p class="related-link">${peers.map((o) => link(pageOf(o, ctx), o.name)).join(' · ')} · ${to('/blog/senior-dog-care/')}</p>`;
+<p class="related-link">${peers.map((o) => link(pageOf(o, ctx), o.name)).join(' · ')} · ${weightPage(b, ctx) ? link(weightPage(b, ctx), `${b.name} puppy weight`) : to('/blog/senior-dog-care/')}</p>`;
 
   const description = `${b.name} age in human years, by year. Typical life expectancy is ${b.life}, and the senior stage starts at about ${formatAge(b.senior)}.`;
   return {

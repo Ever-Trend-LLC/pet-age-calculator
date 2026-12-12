@@ -2,9 +2,10 @@
 BEGIN;
 CREATE TABLE IF NOT EXISTS fact (
   id serial PRIMARY KEY, breed_id int REFERENCES breed(id), species_id int REFERENCES species(id),
-  topic text NOT NULL CHECK (topic IN ('lifespan','health','growth','background')), body text NOT NULL, sort_order int NOT NULL,
+  topic text NOT NULL CHECK (topic IN ('lifespan','health','growth','background','size')), body text NOT NULL, sort_order int NOT NULL,
   source_id int NOT NULL REFERENCES source(id), CHECK ((breed_id IS NULL) <> (species_id IS NULL))
 );
+ALTER TABLE fact DROP CONSTRAINT IF EXISTS fact_topic_check, ADD CONSTRAINT fact_topic_check CHECK (topic IN ('lifespan','health','growth','background','size'));
 TRUNCATE fact;
 INSERT INTO source (slug, name, url, license, citation, retrieved_at) VALUES
   ('wikipedia-australian-shepherd', 'Australian Shepherd, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Australian_Shepherd&oldid=1390588890', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
@@ -44,6 +45,7 @@ INSERT INTO source (slug, name, url, license, citation, retrieved_at) VALUES
   ('wikipedia-pomeranian', 'Pomeranian dog, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Pomeranian_dog&oldid=1376385166', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
   ('wikipedia-poodle-miniature', 'Poodle, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Poodle&oldid=1384404144', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
   ('wikipedia-poodle-standard', 'Poodle, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Poodle&oldid=1384404144', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
+  ('wikipedia-poodle-toy', 'Poodle, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Poodle&oldid=1384404144', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
   ('wikipedia-pug', 'Pug, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Pug&oldid=1387610140', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
   ('wikipedia-rabbit', 'Domestic rabbit, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Domestic_rabbit&oldid=1384751794', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
   ('wikipedia-rat', 'Fancy rat, Wikipedia', 'https://en.wikipedia.org/w/index.php?title=Fancy_rat&oldid=1390390941', 'CC BY-SA 4.0', NULL, DATE '2026-12-13'),
@@ -197,7 +199,53 @@ SELECT b.id, sp.id, v.topic, v.body, v.n, s.id FROM (VALUES
   ('budgie', 'lifespan', 'Captive budgies average 7.8 years, and ages of 15 to 21 have been reported. One large zoo flock managed just 3.6, mostly because of mycobacteriosis and a yeast called Macrorhabdus.', 1),
   ('budgie', 'growth', 'You can read a young bird’s age from its head. Dark stripes run down to the cere until three or four months, then clear.', 2),
   ('budgie', 'growth', 'The cere changes as well: pink in youngsters, blue in most adult males, and brown in females ready to breed. Albino, lutino and recessive pied males stay pink for life.', 3),
-  ('budgie', 'background', 'Wild budgies weigh 30 to 40 g and are always green. Blue, gray, white and violet birds exist only through breeding.', 4)
+  ('budgie', 'background', 'Wild budgies weigh 30 to 40 g and are always green. Blue, gray, white and violet birds exist only through breeding.', 4),
+  ('labrador-retriever', 'size', 'Kennel standards ask for a square outline: withers to tail base should measure the same as withers to floor. In the 1800s writers still confused the Labrador with the far bigger Newfoundland.', 4),
+  ('labrador-retriever', 'size', 'Appetite can be inherited. Some Labradors lack part or all of the proopiomelanocortin gene, which may partly explain obesity in the breed, and larger individuals have more hip and elbow dysplasia.', 5),
+  ('golden-retriever', 'size', 'All four yellow pups from one 1868 mating, Primrose, Ada, Cowslip and Crocus, came from a Flat-coated Retriever named Nous and a Tweed Water Spaniel named Belle. Healthy grown Goldens usually fall between 55 and 75 lb.', 4),
+  ('golden-retriever', 'size', 'Britain restricted the breeding of large dogs during the Second World War. Plentiful Goldens overseas kept the bloodlines intact.', 5),
+  ('german-shepherd-dog', 'size', 'Shepherds are built longer than tall, ideally 10 to 8½. Standard height is 24–26 inches for males and 22–24 inches for females, while the American standard names no official weight at all.', 4),
+  ('german-shepherd-dog', 'size', 'Some show strains have been bred for an extremely roached topline, which causes a poor hind-leg gait.', 5),
+  ('french-bulldog', 'size', 'More than four in five litters arrive by Caesarean. The breed grew out of toy-sized bulldogs common by the mid-19th century, mostly 15–24 lb.', 3),
+  ('bulldog', 'size', 'British Bulldogs run heavier on paper than American ones, about 55 lb for males and 50 lb for bitches. Large heads can lodge in the birth canal, so surgeons deliver over 80% of litters.', 4),
+  ('bulldog', 'size', 'The Kennel Club’s changes to the standard drew objections from the British Bulldog Breed Council, as newspapers predicted a smaller head, longer muzzle and taller, thinner posture.', 5),
+  ('beagle', 'size', 'Height decides the variety. Hounds below 13 inches compete as 13-inch Beagles, and those between 13 and 15 inches form the second class.', 4),
+  ('beagle', 'size', 'Elizabeth I kept Pocket Beagles of only 8 to 9 inches, and medieval Glove Beagles reputedly fit on a glove. Honeywood’s pack stood roughly 10 inches. Ireland’s Kerry Beagle, at 22 to 24 inches, is another animal entirely.', 5),
+  ('dachshund', 'size', 'Know which Dachshund you have. Standards weigh 16–32 lb, miniatures normally stay below 12 lb, and the FCI, though not American or British clubs, also recognizes a kaninchen (rabbit) size of 8–11 lb. Only weight separates them.', 4),
+  ('dachshund', 'size', 'German records covering 42,855 litters linked inbreeding to fewer puppies and more stillbirths. Extra pounds, jumping and rough handling all strain the spine.', 5),
+  ('german-shorthaired-pointer', 'size', 'The frame is that of an all-weather gun dog: medium build, a broad strong muzzle for carrying game, and a dense, rough coat. English bird dogs brought to Germany in the 1700s were described as taller and stronger than local ones.', 4),
+  ('german-shorthaired-pointer', 'size', 'Where docking is legal, working tails are cut to about half length. Registration depends on passing a working trial.', 5),
+  ('pembroke-welsh-corgi', 'size', 'Grown Pembrokes stand just 8 to 12 inches yet usually weigh 22–27 lb. They are shorter in body than their Cardigan cousins, with smaller ears and slightly straighter legs.', 4),
+  ('pembroke-welsh-corgi', 'size', 'Docked tails may be no longer than two inches under AKC rules. Britain once listed the breed as at risk, until 456 puppies registered in 2017 lifted it off.', 5),
+  ('australian-shepherd', 'size', 'The parent club wants males of 20 to 23 inches and females of 18 to 21, and tolerates slight departures. Observed weights spread widely, from 35 up to 70 lb.', 4),
+  ('yorkshire-terrier', 'size', 'Watch tiny puppies for low blood sugar, usually between 5 and 16 weeks. They have little muscle to store glucose, and signs include weakness, poor appetite, stumbling and seizures.', 4),
+  ('yorkshire-terrier', 'size', 'Ancestors such as the Skye and extinct Paisley Terriers were larger. One Yorkie that died in 1945, aged two, weighed four ounces and stood 2½ inches high.', 5),
+  ('boxer', 'size', 'As faster dogs came into favor, breeders in Belgian Brabant developed a smaller Bullenbeisser, the Boxer’s ancestor. Juvenile kidney disease mostly shows before age three, often inside the first twelve months.', 4),
+  ('boxer', 'size', 'Owners feeding a high-calorie diet should count treats, which commonly lead to obesity.', 5),
+  ('cavalier-king-charles-spaniel', 'size', 'Two similar names, two sizes: the King Charles Spaniel weighs 9 to 15 lb, less than a Cavalier. A full-grown Cavalier is about as big as an adolescent of the larger spaniel breeds.', 4),
+  ('cavalier-king-charles-spaniel', 'size', 'Solid black or chocolate puppies occasionally appear in litters, though no standard accepts either color.', 5),
+  ('doberman-pinscher', 'size', 'Sexes differ sharply. Males reach 68–72 cm and commonly 40–45 kg, whereas bitches measure 63–68 cm and only 32–35 kg. German breeders whelped around 535 puppies annually from 2009 to 2023.', 4),
+  ('miniature-schnauzer', 'size', 'Farmers wanted a compact ratter. They may have bred down the smallest Standard Schnauzers, or crossed them with Affenpinschers, Miniature Pinschers and Poodles. Seen from the side, body length roughly equals shoulder height.', 4),
+  ('miniature-schnauzer', 'size', 'Wire-haired and smooth-haired pups could once share a litter, since both were simply called Pinschers.', 5),
+  ('siberian-husky', 'size', 'Males stand 20 to 24 inches and females 19 to 23. People in Nome called them “Siberian Rats” for their size, 40–50 lb beside Malamutes of 75–85.', 4),
+  ('siberian-husky', 'size', 'Freighting dogs of that era weighed 100 to 120 lb. The lighter, faster newcomers immediately dominated the Sweepstakes race.', 5),
+  ('shih-tzu', 'size', 'Height should not exceed 10½ inches at the shoulder. The same standard gives 9 to 17 lb as ideal. Short noses bring breathing trouble.', 4),
+  ('boston-terrier', 'size', 'Judge, the founding sire, weighed about 32 lb and his mate just 20. Modern Bostons usually stand 15–17 inches, and international rules cap them at 25 lb.', 3),
+  ('boston-terrier', 'size', 'A Kennel Club survey in Britain counted more than 80% of litters born by Caesarean section.', 4),
+  ('pomeranian', 'size', 'Queen Victoria shrank this breed. Her 12 lb red sable, Marco, caused a sensation in 1891, and Pomeranians reportedly halved in size within her lifetime. Earlier paintings show spitz dogs of 30–50 lb.', 4),
+  ('pomeranian', 'size', 'Obesity is widespread among city pets: Chinese clinics rated 54.6% of visiting Poms obese. Adults stand 8–14 inches.', 5),
+  ('chihuahua', 'size', 'Pet Chihuahuas often outgrow show limits, sometimes passing 10 lb through heavier bone or overfeeding. Most measure 6 to 9 inches tall, though a few reach 15.', 5),
+  ('chihuahua', 'size', '“Teacup” is a sales label commanding higher prices. Such tiny females frequently struggle to whelp, while larger mothers have fewer obstructed labors.', 6),
+  ('border-collie', 'size', 'Males stand 19 to 22 inches, females 18 to 21. Puppies carrying trapped neutrophil syndrome cannot fight infection and eventually die from it.', 5),
+  ('pug', 'size', 'Pugs become obese at three times the rate of other breeds, and vets in Britain diagnose it in one of every five annually.', 4),
+  ('pug', 'size', 'Crossing with English bulldogs reportedly fixed desirable features but cost the Pug some of its former daintiness.', 5),
+  ('maltese', 'size', 'Females stand about 8–9 inches and males a little more. Adults are often quoted at 7–9 lb, which is above the American limit.', 5),
+  ('maltese', 'size', 'The silky coat falls straight down the body, without curls or an undercoat. Pale ivory or light brown spotting is allowed.', 6),
+  ('cocker-spaniel', 'size', 'Show rules disqualify males over 15½ inches and females over 14½. Obo II, an influential early sire, measured a mere 10 inches with a long body.', 3),
+  ('cocker-spaniel', 'size', 'American dogs gradually became lighter, with a smaller muzzle and softer coat.', 4),
+  ('poodle-standard', 'size', 'Standards kept the original wildfowling build. Grown dogs range from 44 to 71 lb, and their famous clip began as swimmers’ wear, stopping soaked fur dragging them down while covering joints and organs.', 4),
+  ('poodle-miniature', 'size', 'Circus trainers in France bred this smaller Poodle because it traveled and handled easily. Until 1907 people called it the toy poodle.', 4),
+  ('poodle-toy', 'size', 'Toys appeared in the early 1900s, when Miniatures were bred down again. Careless dwarfing first produced misshapen pups with behavioral problems. An even smaller “Teacup” project was abandoned over serious genetic abnormalities.', 1)
 ) AS v(slug, topic, body, n)
 LEFT JOIN breed b ON b.slug = v.slug LEFT JOIN species sp ON sp.slug = v.slug JOIN source s ON s.slug = 'wikipedia-' || v.slug;
 COMMIT;

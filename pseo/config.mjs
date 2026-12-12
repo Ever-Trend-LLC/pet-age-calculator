@@ -6,7 +6,7 @@ export const site = {
   themeColor: '#4F46E5',
   titleTemplate: '%s | AgePaws',
   // Appended to /assets/*.css|js URLs, which are served as immutable. Bump when one of those files changes.
-  assetVersion: '2026121301',
+  assetVersion: '2026121303',
   db: { container: 'agepaws-db', user: 'agepaws', name: 'agepaws' },
 };
 
@@ -35,7 +35,7 @@ export const nav = [
         ['/puppy-age-calculator/', 'Months to human years'],
       ]],
       ['Growth and later life', [
-        ['/puppy-weight-calculator/', 'Estimate adult weight'],
+        ['/puppy-weight-calculator/', 'Adult size, with breed charts'],
         ['/blog/how-long-do-dogs-live/', 'Typical lifespan by adult size'],
         ['/blog/senior-dog-care/', 'What changes with age'],
       ]],
@@ -50,7 +50,7 @@ export const nav = [
         ['/kitten-age-calculator/', 'Months to human years'],
       ]],
       ['Growth and later life', [
-        ['/kitten-weight-calculator/', 'Weight by month and breed'],
+        ['/kitten-weight-calculator/', 'Typical range by age'],
         ['/blog/cat-lifespan/', 'Indoor, outdoor, and breed comparisons'],
         ['/blog/senior-cat-care/', 'What changes with age'],
       ]],

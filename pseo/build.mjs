@@ -9,6 +9,7 @@ import { applyChrome } from './chrome.mjs';
 import { site } from './config.mjs';
 import { breedPage, fillRegions, loadBreeds, syncDogBreeds } from './breeds.mjs';
 import { query, recordset, run } from './db.mjs';
+import { breedWeightPage, kittenWeightPage, loadGrowth, puppyWeightHub, syncGrowthPages } from './growth.mjs';
 import { syncSmallPets } from './sync.mjs';
 import { methodologyPage, renderPage, smallPetHub, speciesPage } from './templates.mjs';
 
@@ -20,6 +21,7 @@ const synced = syncSmallPets();
 console.log(`synced ${synced.species} species, ${synced.pages} pages, ${synced.ages} age rows`);
 const breeds = loadBreeds();
 console.log(`synced ${syncDogBreeds(breeds)} dog breed pages`);
+console.log(`synced ${syncGrowthPages(breeds)} puppy weight pages`);
 
 const pages = query(`SELECT p.*, c.nav_group FROM page p LEFT JOIN cluster c ON c.id = p.cluster_id WHERE p.status = 'live' ORDER BY p.path`);
 // Redirects to pages that are not live yet stay in the database until their target ships.
@@ -40,11 +42,12 @@ const ctx = {
   ratios: query('SELECT * FROM breed_condition_ratio'),
   facts: query('SELECT * FROM fact ORDER BY breed_id, species_id, sort_order'),
   traits: query('SELECT * FROM species_trait'),
+  growth: loadGrowth(),
 };
 
-const TEMPLATES = { '/small-pet-age-calculator/': smallPetHub, '/methodology/': methodologyPage };
+const TEMPLATES = { '/small-pet-age-calculator/': smallPetHub, '/methodology/': methodologyPage, '/puppy-weight-calculator/': puppyWeightHub, '/kitten-weight-calculator/': kittenWeightPage };
 const templateFor = (p) => {
-  const fn = TEMPLATES[p.path] ?? (p.breed_id && breedPage) ?? (p.species_id && speciesPage);
+  const fn = TEMPLATES[p.path] ?? (p.breed_id && (p.path.startsWith('/puppy-weight/') ? breedWeightPage : breedPage)) ?? (p.species_id && speciesPage);
   if (!fn) throw new Error(`no template for generated page ${p.path}`);
   return fn;
 };

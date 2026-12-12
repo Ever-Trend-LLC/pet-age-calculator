@@ -11,7 +11,7 @@ npm run build            # sync, render, audit, write
 npm run check            # same, without writing files
 ```
 
-First run only: apply the `db/` files in this order: `schema.sql`, `seed-architecture.sql`, `seed-small-pets.sql`, `seed-images.sql`, `seed-breeds.sql`, `seed-breed-images.sql`, `seed-research.sql`, `seed-facts.sql`, `seed-retire-ages.sql`. Run the build once, then `seed-merges.sql`, then build again.
+First run only: apply the `db/` files in this order: `schema.sql`, `seed-architecture.sql`, `seed-small-pets.sql`, `seed-images.sql`, `seed-breeds.sql`, `seed-breed-images.sql`, `seed-research.sql`, `seed-growth.sql`, `seed-facts.sql`, `seed-retire-ages.sql`. Run the build once, then `seed-merges.sql`, then build again.
 
 ```bash
 docker exec -i agepaws-db psql -v ON_ERROR_STOP=1 -U agepaws -d agepaws < db/schema.sql
@@ -31,6 +31,7 @@ Breed and species pages carry no copy written in code. They print rows from thes
 
 - `condition_fact`, `breed_condition_ratio`, `breed_measure`, `breed_survival`, `life_table`, `species_trait`: read from open-access papers, the Dog Aging Project supplement and AnAge by `db/import/papers.py`. It checks cases ÷ sample against the printed percentage and drops a confidence interval that does not contain its value.
 - `fact`: one statement per row in `db/import/facts.txt`, restated from a Wikipedia article whose revision is pinned in `facts-sources.json`. Rebuild with `python3 db/import/facts.py`.
+- `growth_curve`, `kitten_weight`: medians and 10th/90th percentiles computed by `db/import/growth.py` from two University of Liverpool datasets. The same script stores litter sizes and birth weights, and the size group of each breed. Giant breeds have no group, so they get no weight page: the study found they do not share a curve.
 - `image`: Wikimedia Commons photos with author, license and file page.
 
 ## Similarity rule

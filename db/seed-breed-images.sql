@@ -3,6 +3,7 @@
 INSERT INTO image (breed_id, file_path, origin_url, author, license, alt, width, height)
 SELECT s.id, v.file_path, v.origin_url, v.author, v.license, v.alt, v.width, v.height
 FROM (VALUES
+  ('poodle-toy', 'assets/images/breeds/poodle-toy.webp', 'https://commons.wikimedia.org/wiki/File:White_Toy_poodle.jpg', 'Harpagornis', 'CC BY-SA 4.0', 'White Toy Poodle standing, wearing a blue harness', 960, 640),
   ('australian-shepherd', 'assets/images/breeds/australian-shepherd.webp', 'https://commons.wikimedia.org/wiki/File:Australian_Shepherd_red_merle_portrait_Canon_EOS_700D_Pentacon_200mm_f4.jpg', 'Gerrit Werner Sonka', 'CC BY 4.0', 'Red merle Australian Shepherd in profile', 960, 640),
   ('beagle', 'assets/images/breeds/beagle.webp', 'https://commons.wikimedia.org/wiki/File:Beagle_in_Viroinval_(DSC04556).jpg', 'Trougnouf (Benoit Brummer)', 'CC BY 4.0', 'Beagle with a white face lying in grass, wearing a red harness', 960, 619),
   ('bernese-mountain-dog', 'assets/images/breeds/bernese-mountain-dog.webp', 'https://commons.wikimedia.org/wiki/File:3-BerneseMountainDogInGrass.jpg', 'FriendlyToaster', 'CC BY 4.0', 'Bernese Mountain Dog standing on grass', 960, 640),

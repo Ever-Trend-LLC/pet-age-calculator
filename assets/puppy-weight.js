@@ -1,39 +1,38 @@
-(function () {
-  const form = document.getElementById('weight-form');
-  if (!form) return;
-  const bands = { small: [0, 20], medium: [20, 50], large: [50, 90], giant: [90, 250] };
-  function calculate(event) {
-    if (event) event.preventDefault();
-    if (!form.reportValidity()) return;
-    const weight = Number(document.getElementById('puppy-weight').value);
-    const weeks = Number(document.getElementById('puppy-weeks').value);
-    const unit = document.getElementById('weight-unit').value;
-    const size = document.getElementById('parent-size').value;
-    if (!Number.isFinite(weight) || !Number.isFinite(weeks) || weight <= 0 || weeks < 4 || weeks > 78) return;
-    const pounds = unit === 'kg' ? weight * 2.20462 : weight;
-    const fraction = Math.min(0.98, Math.max(0.08, 1 - Math.exp(-weeks / 23)));
-    const midpoint = pounds / fraction;
-    let low = midpoint * 0.72;
-    let high = midpoint * 1.28;
-    let note = 'Broad estimate from one measurement. Recheck as your puppy grows.';
-    if (bands[size]) {
-      const overlapLow = Math.max(low, bands[size][0]);
-      const overlapHigh = Math.min(high, bands[size][1]);
-      if (overlapLow <= overlapHigh) {
-        low = overlapLow;
-        high = overlapHigh;
-        note = 'Range overlaps the selected parent-size group. Parent size remains an imperfect clue.';
-      } else {
-        note = 'Growth estimate and parent-size group do not overlap. Check the inputs and ask your veterinarian about the mismatch.';
-      }
-    }
-    const factor = unit === 'kg' ? 1 / 2.20462 : 1;
-    const round = value => (value * factor).toFixed(unit === 'kg' ? 1 : 0);
-    document.getElementById('weight-result').textContent = round(low) + '–' + round(high);
-    document.getElementById('weight-result-unit').textContent = unit;
-    document.getElementById('weight-note').textContent = note;
+import { LB, adultWeight, at, groupFor, show } from './growth-model.mjs';
+
+const form = document.getElementById('weight-form');
+const { groups, breeds } = JSON.parse(document.getElementById('growth-data').textContent);
+const $ = (id) => document.getElementById(id);
+const MAX_KG = 40;
+
+function render() {
+  const unit = $('weight-unit').value;
+  const weeks = Number($('puppy-weeks').value);
+  const kg = Number($('puppy-weight').value) / (unit === 'lb' ? LB : 1);
+  const sex = $('puppy-sex').value;
+  const out = (x) => show(unit === 'lb' ? x * LB : x);
+  $('weight-result-unit').textContent = unit;
+  if (!(kg > 0) || !(weeks >= 8 && weeks <= 78)) {
+    $('weight-result').textContent = '—';
+    $('weight-note').textContent = 'Enter a weight and an age from 8 to 78 weeks.';
+    return;
   }
-  form.addEventListener('submit', calculate);
-  document.getElementById('weight-reset').addEventListener('click', () => { form.reset(); calculate(); });
-  calculate();
-}());
+  const sized = groups.map((g) => ({ ...g, curve: g[sex] }));
+  const breed = breeds.find((b) => b.slug === ($('puppy-breed')?.value ?? form.dataset.breed));
+  const group = breed ? sized.find((g) => g.id === breed.group) : groupFor(sized, weeks, kg);
+  const [low, mid, high] = adultWeight(group.curve, weeks, kg);
+  if (!breed && mid > MAX_KG * 1.05) {
+    $('weight-result').textContent = `Over ${out(MAX_KG)}`;
+    $('weight-note').textContent = 'Giant breeds do not share one growth curve, so we give no figure above this weight.';
+    return;
+  }
+  $('weight-result').textContent = out(mid);
+  const typical = breed?.[sex] ? ` A typical ${sex === 'm' ? 'male' : 'female'} ${breed.name} weighs about ${out((breed[sex] * at(group.curve, weeks)[1]) / 100)} ${unit} at this age.` : '';
+  $('weight-note').textContent = `Eight in ten dogs land between ${out(low)} and ${out(high)} ${unit}.${typical}`;
+}
+
+if (form) {
+  form.addEventListener('submit', (event) => { event.preventDefault(); render(); });
+  form.addEventListener('input', render);
+  render();
+}

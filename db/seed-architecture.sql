@@ -35,7 +35,7 @@ INSERT INTO seed VALUES
   ('/blog/how-to-tell-how-old-a-dog-is/', '/blog/',                    'dog-age', 'guide', 'support', 'how to tell how old a dog is',  'How to tell a dog''s age','handwritten', 'live'),
 
   -- puppy weight cluster (pillar doubles as the breed hub)
-  ('/puppy-weight-calculator/',      '/',   'dog-growth', 'tool',  'pillar',  'puppy weight calculator',           'Puppy weight calculator',    'handwritten', 'live'),
+  ('/puppy-weight-calculator/',      '/',   'dog-growth', 'tool',  'pillar',  'puppy weight calculator',           'Puppy weight calculator',    'generated',   'live'),
 
   -- cat age cluster
   ('/cat-age-calculator/',           '/',                      'cat-age', 'tool',  'pillar',  'cat age calculator',            'Cat age calculator',      'handwritten', 'live'),
@@ -45,7 +45,7 @@ INSERT INTO seed VALUES
   ('/blog/senior-cat-care/',         '/blog/',                 'cat-age', 'guide', 'support', 'senior cat care',               'Senior cat care',         'handwritten', 'live'),
 
   -- kitten weight cluster
-  ('/kitten-weight-calculator/',     '/',   'cat-growth', 'tool',  'pillar',  'kitten weight calculator',          'Kitten weight calculator',   'generated',   'planned'),
+  ('/kitten-weight-calculator/',     '/',   'cat-growth', 'tool',  'pillar',  'kitten weight calculator',          'Kitten weight calculator',   'generated',   'live'),
 
   -- small pets cluster
   ('/small-pet-age-calculator/',     '/',   'small-pets', 'hub',   'pillar',  'small pet age calculator',          'Small pet age calculators',  'generated',   'planned'),

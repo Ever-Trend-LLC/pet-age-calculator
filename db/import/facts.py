@@ -32,9 +32,10 @@ open(os.path.join(HERE, '..', 'seed-facts.sql'), 'w', encoding='utf-8').write(f"
 BEGIN;
 CREATE TABLE IF NOT EXISTS fact (
   id serial PRIMARY KEY, breed_id int REFERENCES breed(id), species_id int REFERENCES species(id),
-  topic text NOT NULL CHECK (topic IN ('lifespan','health','growth','background')), body text NOT NULL, sort_order int NOT NULL,
+  topic text NOT NULL CHECK (topic IN ('lifespan','health','growth','background','size')), body text NOT NULL, sort_order int NOT NULL,
   source_id int NOT NULL REFERENCES source(id), CHECK ((breed_id IS NULL) <> (species_id IS NULL))
 );
+ALTER TABLE fact DROP CONSTRAINT IF EXISTS fact_topic_check, ADD CONSTRAINT fact_topic_check CHECK (topic IN ('lifespan','health','growth','background','size'));
 TRUNCATE fact;
 INSERT INTO source (slug, name, url, license, citation, retrieved_at) VALUES
 {src}
