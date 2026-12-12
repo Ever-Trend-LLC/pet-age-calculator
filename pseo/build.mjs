@@ -10,6 +10,7 @@ import { site } from './config.mjs';
 import { breedPage, fillRegions, loadBreeds, syncDogBreeds } from './breeds.mjs';
 import { query, recordset, run } from './db.mjs';
 import { breedWeightPage, kittenWeightPage, loadGrowth, puppyWeightHub, syncGrowthPages } from './growth.mjs';
+import { aboutPage, privacyPage, termsPage } from './legal.mjs';
 import { syncSmallPets } from './sync.mjs';
 import { methodologyPage, renderPage, smallPetHub, speciesPage } from './templates.mjs';
 
@@ -45,7 +46,7 @@ const ctx = {
   growth: loadGrowth(),
 };
 
-const TEMPLATES = { '/small-pet-age-calculator/': smallPetHub, '/methodology/': methodologyPage, '/puppy-weight-calculator/': puppyWeightHub, '/kitten-weight-calculator/': kittenWeightPage };
+const TEMPLATES = { '/small-pet-age-calculator/': smallPetHub, '/methodology/': methodologyPage, '/puppy-weight-calculator/': puppyWeightHub, '/kitten-weight-calculator/': kittenWeightPage, '/about/': aboutPage, '/privacy/': privacyPage, '/terms/': termsPage };
 const templateFor = (p) => {
   const fn = TEMPLATES[p.path] ?? (p.breed_id && (p.path.startsWith('/puppy-weight/') ? breedWeightPage : breedPage)) ?? (p.species_id && speciesPage);
   if (!fn) throw new Error(`no template for generated page ${p.path}`);

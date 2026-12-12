@@ -67,7 +67,7 @@ export function footerHtml(byPath) {
       </div>
       <div class="footer-bottom">
         <p>Estimates only. ${site.brand} is for general information and is not veterinary advice. Always discuss health changes with your veterinarian.</p>
-        <p>© 2026 ${site.brand}</p>
+        <p>© 2026 ${site.company}</p>
       </div>
     </div>
   </footer>`;

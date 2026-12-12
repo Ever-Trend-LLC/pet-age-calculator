@@ -2,6 +2,9 @@
 export const site = {
   domain: 'https://agepaws.com',
   brand: 'AgePaws',
+  company: 'EverTrend LLC',
+  // Shown on /about/, /privacy/ and /terms/. agepaws.com itself has no mail server.
+  contactEmail: 'dev@evetrend.com',
   locale: 'en',
   themeColor: '#4F46E5',
   titleTemplate: '%s | AgePaws',

@@ -52,9 +52,9 @@ INSERT INTO seed VALUES
 
   -- trust pages (footer)
   ('/methodology/',                  '/',   'site',       'page',  'utility', NULL,                                'Methodology and sources',    'generated',   'planned'),
-  ('/about/',                        '/',   'site',       'page',  'utility', NULL,                                'About',                      'generated',   'planned'),
-  ('/privacy/',                      '/',   'site',       'page',  'utility', NULL,                                'Privacy',                    'generated',   'planned'),
-  ('/terms/',                        '/',   'site',       'page',  'utility', NULL,                                'Terms',                      'generated',   'planned');
+  ('/about/',                        '/',   'site',       'page',  'utility', NULL,                                'About',                      'generated',   'live'),
+  ('/privacy/',                      '/',   'site',       'page',  'utility', NULL,                                'Privacy',                    'generated',   'live'),
+  ('/terms/',                        '/',   'site',       'page',  'utility', NULL,                                'Terms',                      'generated',   'live');
 
 INSERT INTO page (path, archetype, role, cluster_id, primary_keyword, nav_label, origin, status, indexable)
 SELECT s.path, s.archetype, s.role, c.id, s.kw, s.nav, s.origin, s.status, s.status = 'live'
