@@ -242,7 +242,7 @@ ${relatedNav([
   const img = ctx.images.find((i) => i.breed_id === b.id);
   return {
     h1: `${b.name} age in human years`, description, body, title: [`${b.name} Age in Human Years: Chart and Calculator`, `${b.name} Age in Human Years: Chart`].find((t) => `${t} | AgePaws`.length <= 60) ?? `${b.name} Age in Human Years`,
-    lede: `${b.name} age in human years, by the ${b.name} calculator and chart below. ${b.plural_name} typically live ${b.life}.`,
+    lede: `${b.name} age in human years: use the ${b.name} calculator or the chart below. ${b.plural_name} typically live ${b.life}.`,
     script: '/assets/dog-breed-age.js',
     files: [ageChart.file, chart.file],
     nodes: [
