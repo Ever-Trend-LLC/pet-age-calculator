@@ -223,7 +223,7 @@ ${chart.html}
 ${own ? `<p>By median survival, ${beside} are closest to ${pooled ? 'Poodles' : plural}, ${ordinal(rank)} of <a href="/methodology/#breed-data">${ranked.length}</a>.</p>` : `<p>${esc(standing(b, ctx.breeds))}</p>`}
 ${census.length ? `<h2>${plural} in vet clinics today</h2>\n${table(`${b.name} patients`, ['Measure', b.name], census)}` : ''}
 <h2>${name} health and growth</h2>
-${facts('breed_id', b.id, ['health'], ctx)}
+${facts('breed_id', b.id, ctx.byPath.has(`/puppy-weight/${b.slug}/`) ? ['health'] : ['health', 'growth'], ctx)}
 ${systems.length ? `<h2>Which body systems trouble ${plural} most</h2>
 ${table(`${systems.find((c) => c.sample) ? `${systems.find((c) => c.sample).sample.toLocaleString('en-US')} ` : ''}${b.plural_name}, UK vets`, ['System', b.name], systems.map((c) => [esc(conditionName(c.name)), pct(c.percent)]))}
 <p>${cite(ctx.sources.get(systems[0].source_id))}</p>` : ''}
