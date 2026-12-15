@@ -61,6 +61,9 @@ SELECT s.path, s.archetype, s.role, c.id, s.kw, s.nav, s.origin, s.status, s.sta
 FROM seed s JOIN cluster c ON c.slug = s.cluster
 ON CONFLICT (path) DO NOTHING;
 
+-- Terms of use stay live for visitors but out of search results.
+UPDATE page SET indexable = false WHERE path = '/terms/';
+
 UPDATE page p SET parent_id = parent.id
 FROM seed s JOIN page parent ON parent.path = s.parent
 WHERE p.path = s.path AND p.parent_id IS DISTINCT FROM parent.id;

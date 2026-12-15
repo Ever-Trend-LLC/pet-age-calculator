@@ -50,7 +50,7 @@ ${ages.map((a) => `<text class="t" x="${x(a)}" y="${h - bt + 18}" text-anchor="m
 <text class="l" x="${((Number(x(b.senior)) + Number(x(b.max))) / 2).toFixed(1)}" y="${h - bt - 10}" text-anchor="middle">Senior</text>
 <text class="t" x="${((l + w - r) / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle">Dog age in years</text>`);
   return chartImage(`/assets/images/charts/${b.slug}-age-chart.svg`, svg, w, h,
-    `${b.name} age chart: human years rise to 15 at one, 24 at two and ${n0(dogHuman(b.max, b.size))} at ${b.max}; senior from ${formatAge(b.senior)}`,
+    `${b.name} age in human years chart: 15 at one, 24 at two and ${n0(dogHuman(b.max, b.size))} at ${b.max}; senior from ${formatAge(b.senior)}`,
     `${esc(b.name)} senior from ${formatAge(b.senior)} (shaded), birth to ${b.max}`);
 }
 
@@ -209,7 +209,7 @@ export function breedPage(page, ctx) {
 </div><div class="calc-actions"><button class="btn" type="submit">Calculate</button></div></form>
 <div class="result" aria-live="polite"><span class="result-label">Human years</span><strong class="result-number" id="pet-result">${at(start)}</strong><p class="pace-note" id="pet-note">${dogStageAt(start, b)}</p></div></div>
 ${photo('breed_id', b.id, ctx)}
-<h2>${name} age chart</h2>
+<h2>${name} age in human years</h2>
 ${stageTable(`Human years by age, ${b.name}`, ['Dog', 'Human', `% of ${b.mid} (AKC)`, ...(median ? [`% of ${median.toFixed(1)} (UK)`] : [])], ages.map((a) => [dogStageAt(a, b), String(a), at(a), n0((a / b.mid) * 100), ...(median ? [((a / median) * 100).toFixed(1)] : [])]))}
 ${ageChart.html}
 <h2 id="senior">When is ${an(b.name)} ${name} a senior?</h2>
@@ -241,8 +241,8 @@ ${relatedNav([
   const description = `${b.name} age in human years, by year. Typical life expectancy is ${b.life}, and the senior stage starts at about ${formatAge(b.senior)}.`;
   const img = ctx.images.find((i) => i.breed_id === b.id);
   return {
-    h1: `${b.name} age in human years`, description, body, title: `${b.name} Age Chart in Human Years`,
-    lede: `${b.name} age calculator: turn ${an(b.name)} ${b.name}’s years into human years. ${b.plural_name} typically live ${b.life}.`,
+    h1: `${b.name} age in human years`, description, body, title: [`${b.name} Age in Human Years: Chart and Calculator`, `${b.name} Age in Human Years: Chart`].find((t) => `${t} | AgePaws`.length <= 60) ?? `${b.name} Age in Human Years`,
+    lede: `${b.name} age in human years, by the ${b.name} calculator and chart below. ${b.plural_name} typically live ${b.life}.`,
     script: '/assets/dog-breed-age.js',
     files: [ageChart.file, chart.file],
     nodes: [

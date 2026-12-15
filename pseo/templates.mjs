@@ -174,23 +174,31 @@ export function smallPetHub(page, ctx) {
   const subs = ctx.pages.filter((p) => p.parent_id === page.id).map((p) => ({ p, s: ctx.species.get(p.species_id) })).sort((a, b) => a.s.sort_order - b.s.sort_order);
   const groups = [...new Set(subs.map((x) => x.s.group_name))];
   const h1 = 'Small pet age calculators';
-  const description = `Convert the age of ${subs.length} small and exotic pets to human years, from hamsters and rabbits to bearded dragons, snakes, and budgies.`;
+  const description = `Small pet age calculator for ${subs.length} species: convert the age of hamsters, rabbits, guinea pigs, bearded dragons, snakes, and budgies to human years.`;
+  const spread = barChart(subs.map(({ s }) => ({ name: sentence(s.common_name), value: Number(s.lifespan_max_y) })).sort((a, b) => b.value - a.value || a.name.localeCompare(b.name)), '', 'Top of the typical lifespan, years', (v) => String(v));
+  const longest = subs.reduce((a, b) => (Number(b.s.lifespan_max_y) > Number(a.s.lifespan_max_y) ? b : a)).s;
+  const shortest = subs.reduce((a, b) => (Number(b.s.lifespan_max_y) < Number(a.s.lifespan_max_y) ? b : a)).s;
+  const spreadChart = chartImage('/assets/images/charts/small-pet-lifespans.svg', spread.svg, spread.w, spread.h,
+    `Small pet age calculator species by typical lifespan, from ${Number(shortest.lifespan_max_y)} years for the ${lc(shortest.common_name)} to ${Number(longest.lifespan_max_y)} for the ${lc(longest.common_name)}`, 'Top of each species’ typical lifespan, in years');
   const faq = [
     ['Why can’t I multiply by seven?', 'The seven-year rule was a rough fit for dogs and fits small pets far worse. By our estimate a hamster gets through most of a human lifetime in two years, while a box turtle needs about fifty.'],
     ['Are these human ages scientific?', 'The lifespans and maturity ages are published figures. The conversion between species is a comparison we built from them, not a laboratory measurement.'],
     ['Why is my pet missing?', 'We add a species only when a veterinary or scientific source gives both a typical lifespan range and an age at maturity. Ferrets, hedgehogs, leopard geckos, and cockatiels are waiting on one of those two.'],
   ];
   const body = `<p>Pick your pet for a calculator that accepts years and months, a full age chart, and published facts on lifespan and health.</p>
-${groups.map((g) => `<h2>${esc(g)}</h2>
+${groups.map((g) => `<h2>Age calculators for ${esc(lc(g))}</h2>
 ${table(`${g}: typical lifespan and human-year pace`, ['Pet', 'Typical lifespan', 'Age 1 in human years', 'Senior from'], subs.filter((x) => x.s.group_name === g).map(({ p, s }) => [link(p, sentence(s.common_name)), esc(s.lifespan_note), n0(humanAge(1, model(s))), formatAge(model(s).top * 0.75)]))}`).join('\n')}
-<h2>Why small pets need separate scales</h2>
+${spreadChart.html}
+<h2>Why the small pet age calculator uses separate scales</h2>
 <p>Among these animals, the first birthday means very different things. A one-year-old mouse is middle-aged, a one-year-old guinea pig is a young adult, and a one-year-old ball python is years from breeding. A single multiplier cannot cover that, so each calculator uses its own species’ maturity age and lifespan.</p>
 <p>The pattern is loosely tied to size in mammals, where mice and hamsters live shorter lives than rabbits and chinchillas. It breaks down across groups: a budgie weighs about as much as a mouse and can live several times longer, and a box turtle outlasts nearly everything else kept at home.</p>
 <h2>Where dogs and cats fit</h2>
 <p>Dogs and cats have better-studied curves of their own. Use the ${link(ctx.byPath.get('/dog-age-calculator/'), 'dog age calculator')} or the ${link(ctx.byPath.get('/cat-age-calculator/'), 'cat age calculator')} for those.</p>
 ${faqHtml(faq)}
+<h2>Where the lifespans come from</h2>
+${[...new Set(subs.map((x) => x.s.source_id))].map((id) => { const src = ctx.sources.get(id); const names = subs.filter((x) => x.s.source_id === id).map((x) => lc(x.s.plural_name)); return `<p><a href="${esc(src.url)}" rel="noopener">${esc(src.name)}</a> gives the typical lifespan for ${esc(names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0])}.</p>`; }).join('\n')}
 <p>Every lifespan and maturity figure is listed with its source on the ${link(ctx.byPath.get('/methodology/'), 'methodology page')}.</p>`;
-  return { h1, description, body, title: 'Small Pet Age Calculators: Human Years by Species', lede: `${subs.length} species, each with its own lifespan and its own scale.`, nodes: [collectionPage({ path: page.path, h1, description }, subs.map((x) => x.p)), faqPage(faq)] };
+  return { h1, description, body, title: 'Small Pet Age Calculators: Human Years by Species', lede: `Small pet age calculator for ${subs.length} species, each with its own lifespan and its own scale.`, files: [spreadChart.file], nodes: [collectionPage({ path: page.path, h1, description }, subs.map((x) => x.p)), faqPage(faq)] };
 }
 
 export function methodologyPage(page, ctx) {
