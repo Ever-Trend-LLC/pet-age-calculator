@@ -1,8 +1,8 @@
 // Dog breed age pages: /dog-age/{breed}/, plus the generated blocks inside the handwritten breed hub.
-import { createHash } from 'node:crypto';
 import { query, recordset, run } from './db.mjs';
 import { esc } from './chrome.mjs';
 import { abs, faqPage, webApplication } from './jsonld.mjs';
+import { barChart, chartImage, svgFile } from './charts.mjs';
 import { cite, conditionName, factCredit, facts, link, pct, photo, relatedNav, stageTable, table } from './html.mjs';
 import { weightPage } from './growth.mjs';
 import { RATES, dogHuman, dogStageAt, seniorFrom } from '../assets/dog-age-model.mjs';
@@ -35,21 +35,6 @@ export function syncDogBreeds(breeds) {
 
 const pageOf = (b, ctx) => ctx.pages.find((p) => p.breed_id === (b.merged_into_id ?? b.id) && p.path.startsWith('/dog-age/'));
 
-// Charts ship as standalone SVG files under /assets/, so they are real images: indexable, with alt text, and cached.
-// /assets/ is served immutable, so the URL carries a hash of the file.
-const SVG_STYLE = `<style>text{font-family:Manrope,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.g{stroke:#e9e7f5;stroke-width:1}.t{fill:#767390;font-size:13px;font-weight:600}.l{fill:#4a4762;font-size:13px;font-weight:700}.c{fill:none;stroke:#5b4cf5;stroke-width:3;stroke-linejoin:round}.s{fill:#f1efff}.b{fill:#dcd8f3}.o{fill:#5b4cf5}.v{fill:#332a86;font-size:13px;font-weight:700}</style>`;
-const svgFile = (w, h, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${SVG_STYLE}<rect width="${w}" height="${h}" fill="#fff"/>${inner}</svg>\n`;
-
-/** A chart file plus the <figure> that shows it. Returns { file: [path, svg], html }. */
-function chartImage(path, svg, w, h, alt, caption) {
-  const v = createHash('sha256').update(svg).digest('hex').slice(0, 10);
-  return {
-    file: [path, svg],
-    src: abs(path),
-    html: `<figure class="species-photo chart-image"><img src="${path}?v=${v}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${caption}</figcaption></figure>`,
-  };
-}
-
 function curve(b) {
   const [w, h, l, r, t, bt] = [720, 300, 46, 18, 18, 44];
   const yMax = Math.ceil(dogHuman(b.max, b.size) / 20) * 20;
@@ -71,15 +56,7 @@ ${ages.map((a) => `<text class="t" x="${x(a)}" y="${h - bt + 18}" text-anchor="m
 
 /** Horizontal bars: median survival of this breed and its neighbors in the UK ranking, or AKC midpoints when the breed has no UK row. */
 function lifespanChart(b, rows, ownName, source) {
-  const [w, l, r, bar, gap, top] = [720, 230, 70, 24, 12, 16];
-  const h = top + rows.length * (bar + gap) + 30;
-  const max = Math.ceil(Math.max(...rows.map((x) => x.value)) / 2) * 2;
-  const x = (v) => l + (v / max) * (w - l - r);
-  const svg = svgFile(w, h, rows.map((row, i) => {
-    const y = top + i * (bar + gap);
-    const own = row.name === ownName;
-    return `<text class="${own ? 'v' : 'l'}" x="${l - 10}" y="${y + bar / 2 + 5}" text-anchor="end">${esc(row.name)}</text><rect class="${own ? 'o' : 'b'}" x="${l}" y="${y}" width="${(x(row.value) - l).toFixed(1)}" height="${bar}" rx="5"/><text class="${own ? 'v' : 't'}" x="${(x(row.value) + 8).toFixed(1)}" y="${y + bar / 2 + 5}">${row.value.toFixed(1)}</text>`;
-  }).join('') + `<text class="t" x="${l}" y="${h - 8}">Years, ${esc(source)}</text>`);
+  const { svg, w, h } = barChart(rows, ownName, `Years, ${source}`);
   const pos = rows.findIndex((row) => row.name === ownName);
   const near = rows.filter((row) => row.name !== ownName).slice(0, 2).map((row) => `${row.name} ${row.value.toFixed(1)}`).join(', ');
   return chartImage(`/assets/images/charts/${b.slug}-lifespan.svg`, svg, w, h,

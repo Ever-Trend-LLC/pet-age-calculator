@@ -1,7 +1,8 @@
 // Puppy weight pages (/puppy-weight-calculator/ and /puppy-weight/{breed}/) and /kitten-weight-calculator/.
 import { query, recordset, run } from './db.mjs';
 import { esc } from './chrome.mjs';
-import { collectionPage, webApplication } from './jsonld.mjs';
+import { abs, collectionPage, faqPage, webApplication } from './jsonld.mjs';
+import { barChart, chartImage, svgFile } from './charts.mjs';
 import { cite, factCredit, facts, link, pct, photo, relatedNav, table } from './html.mjs';
 import { LB, at, show } from '../assets/growth-model.mjs';
 
@@ -66,24 +67,29 @@ function weeksTo(curve, share) {
   return Math.round(w);
 }
 
-function chart({ lines, band, unitMax, label, caption }) {
+function chartInner({ lines, band, unitMax }) {
   const [w, h, l, r, t, b] = [720, 300, 46, 18, 18, 44];
   const step = [1, 2, 5, 10, 20].find((s) => unitMax / s <= 7) ?? 20;
   const yMax = Math.ceil(unitMax / step) * step;
   const x = (a) => (l + ((a - 8) / 70) * (w - l - r)).toFixed(1);
   const y = (v) => (h - b - (v / yMax) * (h - t - b)).toFixed(1);
   const pts = (line) => line.map(([a, v]) => `${x(a)},${y(v)}`).join(' ');
-  return `<figure class="age-curve">
-<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
-${Array.from({ length: yMax / step + 1 }, (_, i) => i * step).map((v) => `<line class="curve-grid" x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}"/><text class="curve-tick" x="${l - 8}" y="${(Number(y(v)) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}
+  return `${Array.from({ length: yMax / step + 1 }, (_, i) => i * step).map((v) => `<line class="curve-grid" x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}"/><text class="curve-tick" x="${l - 8}" y="${(Number(y(v)) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}
 ${[8, 16, 26, 39, 52, 65, 78].map((a) => `<text class="curve-tick" x="${x(a)}" y="${h - b + 18}" text-anchor="middle">${a}</text>`).join('')}
 ${band ? `<polygon class="curve-band" points="${pts(band.map((p) => [p[0], p[1]]))} ${pts(band.map((p) => [p[0], p[2]]).reverse())}"/>` : ''}
 ${lines.map((line, i) => `<polyline class="curve-line${i ? ' curve-line--alt' : ''}" points="${pts(line.points)}"/>${line.name ? `<text class="curve-label" x="${w - r - 4}" y="${(Number(y(line.points.at(-1)[1])) + (i ? 18 : -8)).toFixed(1)}" text-anchor="end">${esc(line.name)}</text>` : ''}`).join('\n')}
-<text class="curve-tick" x="${((l + w - r) / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle">Age in weeks</text>
-</svg>
-<figcaption>${esc(caption)}</figcaption>
-</figure>`;
+<text class="curve-tick" x="${((l + w - r) / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle">Age in weeks</text>`;
 }
+
+const chart = (c) => `<figure class="age-curve">
+<svg viewBox="0 0 720 300" role="img" aria-label="${esc(c.label)}">
+${chartInner(c)}
+</svg>
+<figcaption>${esc(c.caption)}</figcaption>
+</figure>`;
+
+/** The same growth chart as a standalone image file. */
+const chartFile = (path, c) => chartImage(path, svgFile(720, 300, chartInner(c)), 720, 300, c.label, esc(c.caption));
 
 const payload = (value) => `<script type="application/json" id="growth-data">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`;
 const trim = (curve) => curve.map((p) => p.map((x) => Number(x.toFixed(2))));
@@ -94,6 +100,7 @@ const figures = (...args) => table(...args).replace('class="table-wrap"', 'class
 const select = (id, options) => `<select id="${id}">${options.map(([v, text]) => `<option value="${v}">${esc(text)}</option>`).join('')}</select>`;
 const UNITS = [['lb', 'lb'], ['kg', 'kg']];
 const SEXES = [['m', 'Male'], ['f', 'Female']];
+const an = (s) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
 
 function calculator({ kicker, result, fields, breed }) {
   return `<div class="calc" id="weight-calculator"><div class="calc-top"><span class="calc-kicker">${esc(kicker)}</span></div>
@@ -137,37 +144,74 @@ export function breedWeightPage(page, ctx) {
   const mid = (middle(a.m) + middle(a.f)) / 2;
   const half = weeksTo(g.both, 50);
 
+  const n1 = (x) => x.toFixed(1);
+  const lbAt = (range, curve, weeks) => middle(range) * (at(curve, weeks)[1] / 100) * LB;
+  const ageLabel = (w) => (w <= 16 ? `${w} weeks` : `${n1(w / MONTH)} months`);
+  // Milestones: first age at which the median puppy in the size group reaches each share of adult weight.
+  const top = g.both.at(-1)[2];
+  const marks = [25, 50, 75, 90, 95].filter((share) => share <= top).map((share) => ({ share, weeks: weeksTo(g.both, share) }));
+  const mark = (share) => marks.find((m) => m.share === share);
+
+  const growthChart = chartFile(`/assets/images/charts/${b.slug}-puppy-weight.svg`, {
+    lines: one ? [{ points: g.both.map((p) => [p[0], p[2] / 100 * mid * LB]) }] : [{ name: 'Male', points: g.m.map((p) => [p[0], p[2] / 100 * middle(a.m) * LB]) }, { name: 'Female', points: g.f.map((p) => [p[0], p[2] / 100 * middle(a.f) * LB]) }],
+    band: one ? g.both.map((p) => [p[0], p[1] / 100 * mid * LB, p[3] / 100 * mid * LB]) : null,
+    unitMax: middle(a.m) * LB * (one ? 1.1 : 1),
+    label: `${b.name} puppy weight chart: pounds from 8 to 78 weeks, half of adult weight at about ${half} weeks`,
+    caption: `8–78 weeks (lb), ${b.name} puppy weight chart`,
+  });
+  const sizeRows = [...peers, b].map((o) => ({ name: o.name, value: ((middle(adult(o).m) + middle(adult(o).f)) / 2) * LB })).sort((x, y) => y.value - x.value);
+  const sized = barChart(sizeRows, b.name, 'Adult weight in lb, middle of the AKC range', (v) => show(v));
+  const sizeChart = chartImage(`/assets/images/charts/${b.slug}-adult-weight.svg`, sized.svg, sized.w, sized.h,
+    `${b.name} adult weight against similar breeds: about ${show(mid * LB)} lb`, `${name} in purple: ${show(mid * LB)} lb`);
+  const heavier = sizeRows.findIndex((r) => r.name === b.name);
+
+  const lighter = sizeRows.slice(heavier + 1).map((r) => r.name);
+  const heavierNames = sizeRows.slice(0, heavier).map((r) => r.name);
+  const faq = [
+    [`What does ${an(b.name)} ${b.name} puppy weigh at 12 weeks?`, one ? `${cell(a.m, g.both, 12)} lb, ${b.name} males and females alike.` : `${cell(a.m, g.m, 12)} lb for a male ${b.name}, ${cell(a.f, g.f, 12)} lb for a female ${b.name}.`],
+    [`How big do ${b.plural_name} get?`, `${b.weight_note} (AKC) for grown ${b.plural_name}${uk ? `; UK ${b.name} median ${lb(uk.value)} lb` : ''}.`],
+    ...(find('birth_g') ? [[`How much does a newborn ${b.name} weigh?`, `${oz(val('birth_g'))}, the mean across ${val('birth_sample').toLocaleString('en-US')} ${b.name} puppies.`]] : []),
+  ];
+
   const body = `${calculator({ kicker: `${b.name} puppy`, result: 'Estimated adult weight', breed: b.slug, fields: [
     field('puppy-weight', 'Weight now', number('puppy-weight', start, 0.1, 200, 0.1)), field('weight-unit', 'Unit', select('weight-unit', UNITS)),
     field('puppy-weeks', 'Age in weeks', number('puppy-weeks', 16, 8, 78, 1)), field('puppy-sex', 'Sex', select('puppy-sex', SEXES)),
   ] })}
 ${payload({ groups: [groupData(g)], breeds: [breedData(b)] })}
-<h2>${name} weight chart by age</h2>
-${figures(`${b.name} puppy weight in lb`, [b.name, ...columns.map((c) => c[0])], AGES.map(([label, w]) => [label, ...columns.map((c) => c[1](w))]))}
-${chart({
-    lines: one ? [{ points: g.both.map((p) => [p[0], p[2] / 100 * mid * LB]) }] : [{ name: 'Male', points: g.m.map((p) => [p[0], p[2] / 100 * middle(a.m) * LB]) }, { name: 'Female', points: g.f.map((p) => [p[0], p[2] / 100 * middle(a.f) * LB]) }],
-    band: one ? g.both.map((p) => [p[0], p[1] / 100 * mid * LB, p[3] / 100 * mid * LB]) : null,
-    unitMax: middle(a.m) * LB * (one ? 1.1 : 1), label: `Line chart: ${b.name} weight in pounds from 8 to 78 weeks. Half of adult weight at about ${half} weeks.`, caption: `${b.name}, lb`,
-  })}
-<p>Adult range: ${esc(b.weight_note)} (<a href="https://www.akc.org/dog-breeds/${b.slug}/" rel="noopener">AKC</a>). ${link(ctx.byPath.get('/puppy-weight-calculator/'), 'Method')}.</p>
 ${photo('breed_id', b.id, ctx)}
+<h2>${name} puppy weight chart by age</h2>
+${figures(`${b.name} puppy weight chart (lb)`, [b.name, ...columns.map((c) => c[0])], AGES.map(([label, w]) => [label, ...columns.map((c) => c[1](w))]))}
+${growthChart.html}
+<p>Adult ${name} range: ${esc(b.weight_note)} (<a href="https://www.akc.org/dog-breeds/${b.slug}/" rel="noopener">AKC</a>).</p>
+${mark(90) ? `<h2>When does ${an(b.name)} ${name} stop growing?</h2>
+<p class="answer"><strong>Around ${ageLabel(mark(95)?.weeks ?? mark(90).weeks)}</strong> (${mark(95) ? 95 : 90}% of ${name} adult weight).</p>` : ''}
+<h2>How ${name} size compares</h2>
+${sizeChart.html}
+<p>${heavierNames.length ? `${esc(heavierNames.join(', '))} ${heavierNames.length > 1 ? 'outweigh' : 'outweighs'} ${an(b.name)} ${name}` : `${b.plural_name} top this group`}${lighter.length ? `; ${esc(lighter.join(', '))} ${heavierNames.length ? 'come' : 'all come'} in lighter` : ''}.</p>
 <h2>${name} size and litters</h2>
 ${facts('breed_id', b.id, ['size'], ctx)}
 ${table(`${b.name} records`, ['Measure', b.name], rows)}
 <p class="source-note">Text: ${factCredit('breed_id', b.id, ctx)}</p>
+<h2>Questions about ${name} puppy weight</h2>
+<div class="faq">${faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}</div>
 ${relatedNav([
   { label: `More on the ${b.name}`, links: [[agePage(b, ctx).path, `${b.merged_into_id ? 'Miniature and Toy Poodle' : b.name} age in human years`]] },
   { label: 'Puppies of a similar size', links: peers.map((o) => [weightPage(o, ctx).path, `${o.name} puppy weight`]) },
   { label: 'Puppy tools', links: ['/puppy-weight-calculator/', '/puppy-age-calculator/', '/dog-age-calculator-by-breed/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
 ])}`;
 
-  const description = `${b.name} puppy weight by age from 8 weeks to 18 months, with an adult weight calculator. Adult range: ${b.weight_note}.`;
+  const description = `${b.name} puppy weight chart by age, 8 weeks to 18 months, with an adult weight calculator. Adult range: ${b.weight_note}.`;
+  const img = ctx.images.find((i) => i.breed_id === b.id);
   return {
     h1: `${b.name} puppy weight chart`, title: `${b.name} Puppy Weight Chart by Age`, body,
-    description: description.length <= 165 ? description : `${b.name} puppy weight by age from 8 weeks to 18 months, with a calculator for adult weight.`,
-    lede: `${b.name} puppies are half grown at about ${half} weeks.`,
+    description: description.length <= 165 ? description : `${b.name} puppy weight chart by age, 8 weeks to 18 months, with a calculator for adult weight.`,
+    lede: `${b.name} puppy weight chart and calculator. Half of ${an(b.name)} ${b.name}’s adult weight comes by about ${half} weeks.`,
     script: '/assets/puppy-weight.js',
-    nodes: [webApplication({ path: page.path, h1: `${b.name} puppy weight calculator`, description: `Estimates a ${b.name} puppy’s adult weight from its age and weight.` })],
+    files: [growthChart.file, sizeChart.file],
+    nodes: [
+      { ...webApplication({ path: page.path, h1: `${b.name} puppy weight calculator`, description: `Estimates a ${b.name} puppy’s adult weight from its age and weight.` }), image: [...(img ? [abs(`/${img.file_path}`)] : []), growthChart.src, sizeChart.src] },
+      faqPage(faq),
+    ],
   };
 }
 
