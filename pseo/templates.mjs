@@ -5,6 +5,7 @@ import { cite, conditionName, ext, factCredit, facts, faqHtml, link, pct, photo,
 import { abs, breadcrumbList, collectionPage, faqPage, graph, webApplication } from './jsonld.mjs';
 import { barChart, chartImage, svgFile } from './charts.mjs';
 import { model, sentence } from './sync.mjs';
+import { visualRegion } from './visuals.mjs';
 import { MATURITY_HUMAN, RECORD_HUMAN, TOP_HUMAN, formatAge, humanAge, stageAt, stages } from '../assets/pet-age-model.mjs';
 
 const lc = (s) => s.toLowerCase();
@@ -174,6 +175,7 @@ export function smallPetHub(page, ctx) {
   const subs = ctx.pages.filter((p) => p.parent_id === page.id).map((p) => ({ p, s: ctx.species.get(p.species_id) })).sort((a, b) => a.s.sort_order - b.s.sort_order);
   const groups = [...new Set(subs.map((x) => x.s.group_name))];
   const h1 = 'Small pet age calculators';
+  const hubFiles = [];
   const description = `Small pet age calculator for ${subs.length} species: convert the age of hamsters, rabbits, guinea pigs, bearded dragons, snakes, and budgies to human years.`;
   const spread = barChart(subs.map(({ s }) => ({ name: sentence(s.common_name), value: Number(s.lifespan_max_y) })).sort((a, b) => b.value - a.value || a.name.localeCompare(b.name)), '', 'Top of the typical lifespan, years', (v) => String(v));
   const longest = subs.reduce((a, b) => (Number(b.s.lifespan_max_y) > Number(a.s.lifespan_max_y) ? b : a)).s;
@@ -186,22 +188,25 @@ export function smallPetHub(page, ctx) {
     ['Why is my pet missing?', 'We add a species only when a veterinary or scientific source gives both a typical lifespan range and an age at maturity. Ferrets, hedgehogs, leopard geckos, and cockatiels are waiting on one of those two.'],
   ];
   const body = `<p>Pick your pet for a calculator that accepts years and months, a full age chart, and published facts on lifespan and health.</p>
+${visualRegion('visual-photo-hamster', ctx, hubFiles)}
 ${groups.map((g) => `<h2>Age calculators for ${esc(lc(g))}</h2>
 ${table(`${g}: typical lifespan and human-year pace`, ['Pet', 'Typical lifespan', 'Age 1 in human years', 'Senior from'], subs.filter((x) => x.s.group_name === g).map(({ p, s }) => [link(p, sentence(s.common_name)), esc(s.lifespan_note), n0(humanAge(1, model(s))), formatAge(model(s).top * 0.75)]))}`).join('\n')}
 ${spreadChart.html}
 <h2>Why the small pet age calculator uses separate scales</h2>
 <p>Among these animals, the first birthday means very different things. A one-year-old mouse is middle-aged, a one-year-old guinea pig is a young adult, and a one-year-old ball python is years from breeding. A single multiplier cannot cover that, so each calculator uses its own species’ maturity age and lifespan.</p>
 <p>The pattern is loosely tied to size in mammals, where mice and hamsters live shorter lives than rabbits and chinchillas. It breaks down across groups: a budgie weighs about as much as a mouse and can live several times longer, and a box turtle outlasts nearly everything else kept at home.</p>
+${visualRegion('visual-small-pet-age-one', ctx, hubFiles)}
 <h2>Where dogs and cats fit</h2>
 <p>Dogs and cats have better-studied curves of their own. Use the ${link(ctx.byPath.get('/dog-age-calculator/'), 'dog age calculator')} or the ${link(ctx.byPath.get('/cat-age-calculator/'), 'cat age calculator')} for those.</p>
 ${faqHtml(faq)}
 <h2>Where the lifespans come from</h2>
 ${[...new Set(subs.map((x) => x.s.source_id))].map((id) => { const src = ctx.sources.get(id); const names = subs.filter((x) => x.s.source_id === id).map((x) => lc(x.s.plural_name)); return `<p><a href="${esc(src.url)}" rel="noopener">${esc(src.name)}</a> gives the typical lifespan for ${esc(names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0])}.</p>`; }).join('\n')}
 <p>Every lifespan and maturity figure is listed with its source on the ${link(ctx.byPath.get('/methodology/'), 'methodology page')}.</p>`;
-  return { h1, description, body, title: 'Small Pet Age Calculators: Human Years by Species', lede: `Small pet age calculator for ${subs.length} species, each with its own lifespan and its own scale.`, files: [spreadChart.file], nodes: [collectionPage({ path: page.path, h1, description }, subs.map((x) => x.p)), faqPage(faq)] };
+  return { h1, description, body, title: 'Small Pet Age Calculators: Human Years by Species', lede: `Small pet age calculator for ${subs.length} species, each with its own lifespan and its own scale.`, files: [spreadChart.file, ...hubFiles], nodes: [collectionPage({ path: page.path, h1, description }, subs.map((x) => x.p)), faqPage(faq)] };
 }
 
 export function methodologyPage(page, ctx) {
+  const files = [];
   const species = [...ctx.species.values()].sort((a, b) => a.sort_order - b.sort_order);
   const h1 = 'Methodology and sources';
   const ham = species.find((s) => s.slug === 'hamster');
@@ -216,6 +221,7 @@ export function methodologyPage(page, ctx) {
 </ol>
 <p>Example: a one-year-old hamster. Hamsters mature at ${esc(ham.maturity_note)} and the typical range tops out at two years. One year falls a little under halfway between those points, which gives about ${n0(humanAge(1, model(ham)))}.</p>
 <p>The senior stage starts at the last quarter of the typical range. <a href="https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/" rel="noopener">Canine guidelines from the American Animal Hospital Association</a> define senior dogs that way; applying it to other animals is our extension.</p>
+${visualRegion('visual-hamster-model', ctx, files)}
 <h2>Species data</h2>
 ${table('Published figures used by the small-pet calculators', ['Species', 'Typical lifespan', 'Maturity', 'Record', 'Sources'], species.map((s) => [
     link(ctx.byPath.get(`/${s.slug}-age-calculator/`), sentence(s.common_name)), esc(s.lifespan_note), esc(s.maturity_note), `${Number(s.record_max_y)} years`,
@@ -225,6 +231,8 @@ ${table('Published figures used by the small-pet calculators', ['Species', 'Typi
 <h2>Dogs and cats</h2>
 <p>Dogs and cats use a staged curve: about 15 human years at the first birthday and 24 at the second. Cats then add 4 a year. Dogs add 4, 5, 6, or 7 depending on adult size. The ${link(ctx.byPath.get('/dog-age-calculator/'), 'dog')} and ${link(ctx.byPath.get('/cat-age-calculator/'), 'cat')} calculators explain the details.</p>
 <p>The ${link(ctx.byPath.get('/dog-age-calculator-by-breed/'), 'breed pages')} use the same curve, with the size group taken from the middle of the breed’s AKC weight range. They start the senior stage at the last quarter of the breed’s own life expectancy, using the middle of the AKC range rounded to the nearest half year. The general calculators use one senior age per size group, which is earlier for most breeds.</p>
+${visualRegion('visual-dog-by-size', ctx, files)}
+${visualRegion('visual-cat-curve', ctx, files)}
 <h2 id="breed-data">How to read the breed figures</h2>
 <ul>
 <li><strong>Percentages in an age chart</strong> show how far an age is through the breed’s life expectancy in years. One column uses the middle of the AKC range and the other the UK median.</li>
@@ -237,7 +245,7 @@ ${table('Published figures used by the small-pet calculators', ['Species', 'Typi
 <h2>Data credits</h2>
 <ul>${[...ctx.sources.values()].filter((x) => x.slug !== 'agepaws-model' && !x.slug.startsWith('wikipedia-')).map((x) => `<li>${ext(x)}${x.citation ? `. ${esc(x.citation)}` : ''}${x.license.startsWith('CC') ? `, ${esc(x.license)}` : ''}</li>`).join('')}</ul>
 <p>Background text is restated from Wikipedia articles, linked by revision on each page. Photos are credited beside each image.</p>`;
-  return { h1, body, title: 'How AgePaws Calculates Pet Ages: Methods and Sources', description: 'The formulas, published lifespan and maturity figures, and known limits behind every AgePaws pet age calculator.', lede: 'The formulas behind the calculators, the published figures they use, and where they are weakest.', nodes: [] };
+  return { h1, body, files, title: 'How AgePaws Calculates Pet Ages: Methods and Sources', description: 'The formulas, published lifespan and maturity figures, and known limits behind every AgePaws pet age calculator.', lede: 'The formulas behind the calculators, the published figures they use, and where they are weakest.', nodes: [] };
 }
 
 export function renderPage(page, parts, ctx) {

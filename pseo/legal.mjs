@@ -1,4 +1,5 @@
 // /about/, /privacy/ and /terms/. Every statement here describes what the site does today.
+import { visualRegion } from './visuals.mjs';
 // Adding analytics, ads, accounts or a form means updating privacyPage in the same change.
 import { esc } from './chrome.mjs';
 import { site } from './config.mjs';
@@ -11,19 +12,24 @@ const contact = (lead) => (site.contactEmail ? `<h2>Contact</h2>\n<p>${lead} <a 
 
 export function aboutPage(page, ctx) {
   const small = [...ctx.species.values()].length;
+  const files = [];
   return {
     h1: `About ${site.brand}`,
     title: `About ${site.brand}: Who Runs It and How It Works`,
     description: `${site.brand} is a free set of pet age and weight calculators run by ${site.company}. How the figures are chosen and what they cannot tell you.`,
     lede: `Free pet age and weight calculators, run by ${site.company}.`,
+    files,
     nodes: [{ '@type': 'Organization', name: site.company, url: abs('/'), brand: { '@type': 'Brand', name: site.brand }, ...(site.contactEmail ? { email: site.contactEmail } : {}) }],
     body: `<h2>What you can do here</h2>
 <p>Turn a ${to(ctx, '/dog-age-calculator/', 'dog’s')} or ${to(ctx, '/cat-age-calculator/', 'cat’s')} age into human years, look up ${ctx.breeds.length} ${to(ctx, '/dog-age-calculator-by-breed/', 'dog breeds')}, and check ${small} ${to(ctx, '/small-pet-age-calculator/', 'small pets, reptiles and birds')}. The ${to(ctx, '/puppy-weight-calculator/', 'puppy')} and ${to(ctx, '/kitten-weight-calculator/', 'kitten')} weight pages show how young animals usually grow.</p>
+${visualRegion('visual-illus-hero', ctx, files)}
 <h2>Where the numbers come from</h2>
 <p>Lifespans, weights and health figures come from published studies, veterinary references and kennel club breed pages, cited next to the figure or on the ${to(ctx, '/methodology/', 'methodology page')}. Converting an age to human years is a model, and that page explains which parts are our own choice.</p>
 <p>When a source does not cover an animal, we leave the figure out. That is why giant breeds have no puppy weight chart.</p>
+${visualRegion('visual-illus-tools', ctx, files)}
 <h2>What we are not</h2>
 <p>${site.brand} is not a veterinary practice, and no page has been reviewed by a veterinarian. If your pet seems unwell, call one.</p>
+${visualRegion('visual-illus-dog', ctx, files)}
 <h2>Who runs the site</h2>
 <p>${site.company} owns and operates agepaws.com. Using it costs nothing and needs no account. See the ${to(ctx, '/privacy/', 'privacy policy')} and ${to(ctx, '/terms/', 'terms of use')}.</p>
 ${contact('Found a wrong number or a broken page? Write to')}`,

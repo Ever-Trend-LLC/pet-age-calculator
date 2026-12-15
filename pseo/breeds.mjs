@@ -5,6 +5,7 @@ import { abs, faqPage, webApplication } from './jsonld.mjs';
 import { barChart, chartImage, svgFile } from './charts.mjs';
 import { cite, conditionName, factCredit, facts, link, pct, photo, relatedNav, stageTable, table } from './html.mjs';
 import { weightPage } from './growth.mjs';
+import { visualRegion } from './visuals.mjs';
 import { RATES, dogHuman, dogStageAt, seniorFrom } from '../assets/dog-age-model.mjs';
 import { formatAge } from '../assets/pet-age-model.mjs';
 
@@ -270,8 +271,10 @@ ${SIZES.map((size) => table(`${size[0].toUpperCase()}${size.slice(1)} breeds, ${
 <p>Life expectancy is from each breed’s AKC page. Senior means the last quarter of it.</p>`,
 };
 
-export function fillRegions(html, ctx) {
+export function fillRegions(html, ctx, files = []) {
   return html.replace(/<!-- pseo:([\w-]+) -->[\s\S]*?<!-- \/pseo:\1 -->/g, (_, name) => {
+    const visual = visualRegion(name, ctx, files);
+    if (visual !== null) return `<!-- pseo:${name} -->${visual}<!-- /pseo:${name} -->`;
     if (!regions[name]) throw new Error(`unknown pseo region "${name}"`);
     return `<!-- pseo:${name} -->${regions[name](ctx)}<!-- /pseo:${name} -->`;
   });

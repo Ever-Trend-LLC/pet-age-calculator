@@ -57,7 +57,8 @@ const today = new Date().toLocaleDateString('en-CA');
 const changed = [];
 for (const p of pages) {
   if (p.origin === 'handwritten') {
-    p.html = fillRegions(applyChrome(fs.readFileSync(fileFor(p.path), 'utf8'), p, ctx.byPath), ctx);
+    p.files = [];
+    p.html = fillRegions(applyChrome(fs.readFileSync(fileFor(p.path), 'utf8'), p, ctx.byPath), ctx, p.files);
     continue;
   }
   const parts = templateFor(p)(p, ctx);

@@ -225,6 +225,10 @@ export function puppyWeightHub(page, ctx) {
   const trait = (name) => Number(ctx.traits.find((t) => t.trait === name)?.value);
   const total = ctx.growth.weights;
   const h1 = 'Puppy weight calculator';
+  const half = barChart(groups.map((g) => ({ name: `${range(g)} adult`, value: weeksTo(g.both, 50) })), '', 'Weeks to reach half of adult weight', (v) => `${v} wk`);
+  const halfChart = chartImage('/assets/images/charts/puppy-half-weight-by-size.svg', half.svg, half.w, half.h,
+    `Puppy weight calculator data: weeks to half of adult weight, from ${weeksTo(groups[0].both, 50)} for small dogs to ${weeksTo(groups[4].both, 50)} for dogs of 66–88 lb`, 'Age at half of adult weight, by adult size');
+  const lab = ctx.breeds.find((b) => b.slug === 'labrador-retriever');
   const hubChart = chartFile('/assets/images/charts/puppy-weight-by-size.svg', {
     lines: [{ name: range(groups[0]), points: groups[0].both.map((p) => [p[0], p[2]]) }, { name: range(groups[4]), points: groups[4].both.map((p) => [p[0], p[2]]) }],
     unitMax: 100, label: 'Puppy weight calculator growth curves: percent of adult weight by age in weeks. Small dogs are ahead of large dogs until about 36 weeks.', caption: 'Percent of adult weight, smallest and largest group',
@@ -241,7 +245,9 @@ ${figures('Typical weight in lb, by adult weight', ['Age', ...[10, 18, 30, 50, 7
 ${figures('Median share of adult weight', ['Age', ...groups.map(range)], AGES.map(([label, w]) => [label, ...groups.map((g) => `${Math.round(at(g.both, w)[1])}%`)]))}
 ${hubChart.html}
 <p>Small dogs reach half their adult weight at about ${weeksTo(groups[0].both, 50)} weeks, and dogs of 66–88 lb at about ${weeksTo(groups[4].both, 50)}.</p>
+${halfChart.html}
 <h2 id="breeds">Puppy weight charts by breed</h2>
+${photo('breed_id', lab.id, ctx)}
 ${table('Adult weight, and typical puppy weight in lb', ['Breed', 'Adult weight', '8 weeks', '16 weeks', '6 months'], breeds.map((b) => {
     const [a, g] = [adult(b), groupOf(b, ctx)];
     const span = [a.f[0] ?? null, Math.max(a.m[1], a.f[1])];
@@ -262,7 +268,7 @@ ${relatedNav([
 ])}`;
   const description = `Puppy weight calculator: estimate a puppy’s adult weight from its age and weight now, with weight charts by age for ${breeds.length} breeds from US vet records.`;
   return {
-    h1, body, description, title: 'Puppy Weight Calculator and Growth Charts by Breed', lede: 'Puppy weight calculator: how big your puppy will get, from its age and weight today.', files: [hubChart.file],
+    h1, body, description, title: 'Puppy Weight Calculator and Growth Charts by Breed', lede: 'Puppy weight calculator: how big your puppy will get, from its age and weight today.', files: [hubChart.file, halfChart.file],
     script: '/assets/puppy-weight.js',
     nodes: [webApplication({ path: page.path, h1, description }), collectionPage({ path: page.path, h1, description }, breeds.map((b) => weightPage(b, ctx)))],
   };
@@ -272,11 +278,14 @@ export function kittenWeightPage(page, ctx) {
   const { kitten, samples } = ctx.growth;
   const src = [...ctx.sources.values()].find((s) => s.slug === 'salt-2022-data');
   const h1 = 'Kitten weight calculator';
+  const gap = (w) => Math.round((at(kitten.m, w)[1] / at(kitten.f, w)[1] - 1) * 100);
+  const kgChart = chartFile('/assets/images/charts/kitten-weight-kg.svg', { lines: [{ name: 'Male', points: kitten.m.map((p) => [p[0], p[2]]) }, { name: 'Female', points: kitten.f.map((p) => [p[0], p[2]]) }], unitMax: 5, label: 'Kitten weight in kilograms from 8 to 78 weeks, median male and female', caption: 'Domestic shorthair kittens, median weight in kg' });
+  const gapBars = barChart([8, 16, 26, 39, 52, 78].map((w) => ({ name: `${w} weeks`, value: Math.max(0, gap(w)) })), '', 'How much heavier the median male is, %', (v) => `${v}%`);
+  const gapChart = chartImage('/assets/images/charts/kitten-weight-male-female-gap.svg', gapBars.svg, gapBars.w, gapBars.h, `Male kittens against female kittens: ${gap(16)}% heavier at 16 weeks, ${gap(52)}% at a year`, 'Male lead over female median weight');
   const kittenChart = chartFile('/assets/images/charts/kitten-weight-by-age.svg', { lines: [{ name: 'Male', points: kitten.m.map((p) => [p[0], p[2] * LB]) }, { name: 'Female', points: kitten.f.map((p) => [p[0], p[2] * LB]) }], unitMax: 11, label: 'Kitten weight calculator chart: median kitten weight in pounds from 8 to 78 weeks, male above female', caption: 'Domestic shorthair kittens, median weight in lb' });
   const range = (sex, w, f) => { const [lo, mid, hi] = at(kitten[sex], w); return `${f(mid)} (${f(lo)}–${f(hi)})`; };
   const kg = (x) => x.toFixed(1);
   const n = ['m', 'f'].flatMap((s) => samples[s].map((r) => r[1])).reduce((a, b) => a + b, 0);
-  const gap = (w) => Math.round((at(kitten.m, w)[1] / at(kitten.f, w)[1] - 1) * 100);
   const body = `${calculator({ kicker: 'Kitten growth', result: 'Typical weight at this age', fields: [
     field('kitten-weight', 'Weight now', number('kitten-weight', 4, 0.1, 30, 0.1)), field('weight-unit', 'Unit', select('weight-unit', UNITS)),
     field('kitten-weeks', 'Age in weeks', number('kitten-weeks', 16, 8, 78, 1)), field('kitten-sex', 'Sex', select('kitten-sex', SEXES)),
@@ -286,9 +295,11 @@ ${payload({ m: trim(kitten.m), f: trim(kitten.f) })}
 ${figures('Median weight in lb, with the range of the middle 80%', ['Age', 'Male', 'Female'], AGES.map(([label, w]) => [label, range('m', w, lb), range('f', w, lb)]))}
 ${kittenChart.html}
 <h2>Kitten weight in kilograms</h2>
+${kgChart.html}
 ${figures('Median weight in kg, with the range of the middle 80%', ['Age', 'Male', 'Female'], AGES.map(([label, w]) => [label, range('m', w, kg), range('f', w, kg)]))}
 <h2>When males pull ahead</h2>
 <p>At eight weeks the two medians are the same. Males are ${gap(16)}% heavier at 16 weeks and ${gap(52)}% heavier at a year.</p>
+${gapChart.html}
 <h2 id="method">How the kitten weight calculator works</h2>
 <p>These are medians from ${n.toLocaleString('en-US')} weights of healthy, unneutered domestic shorthair kittens seen at US Banfield Pet Hospitals. All were in ideal condition as young adults (${cite(src)}, CC BY 3.0). Few kittens were weighed between seven and ten months, so that stretch is less certain.</p>
 <p>The data cover one type of cat. Large breeds such as the Maine Coon will run heavier, and neutered cats were not included. The calculator does not predict adult weight, because too few kittens in the records were weighed again as adults.</p>
@@ -299,5 +310,5 @@ ${relatedNav([
   { label: 'Dogs', links: ['/puppy-weight-calculator/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
 ])}`;
   const description = 'Kitten weight calculator and chart by age, 8 weeks to 18 months, for male and female kittens in pounds and kilograms, from US vet records.';
-  return { h1, body, description, title: 'Kitten Weight Calculator and Chart by Age', lede: 'Kitten weight calculator: typical weight from 8 weeks to 18 months, and where your kitten sits in the range.', files: [kittenChart.file], script: '/assets/kitten-weight.js', nodes: [webApplication({ path: page.path, h1, description })] };
+  return { h1, body, description, title: 'Kitten Weight Calculator and Chart by Age', lede: 'Kitten weight calculator: typical weight from 8 weeks to 18 months, and where your kitten sits in the range.', files: [kittenChart.file, kgChart.file, gapChart.file], script: '/assets/kitten-weight.js', nodes: [webApplication({ path: page.path, h1, description })] };
 }
