@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "build": "node pseo/build.mjs",
-    "check": "node pseo/build.mjs --check"
+    "check": "node pseo/build.mjs --check",
+    "indexnow": "node pseo/indexnow.mjs"
   },
   "engines": {
     "node": ">=18"

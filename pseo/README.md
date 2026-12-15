@@ -44,3 +44,7 @@ Two indexable pages may share at most 5% of their five-word phrases (`maxPhraseS
 - Changed `assets/*.css` or `assets/*.js`: bump `assetVersion` in `config.mjs`.
 - Edited a handwritten page: set its `updated_at` in `page`, which feeds the sitemap.
 - Remove a generated page: delete its `page` row, add a `redirect` row, delete its folder, then build.
+
+## IndexNow
+
+The key file `ac4c2454a798b72da920249448bc9338.txt` at the site root proves the submissions are ours. After a deploy, run `npm run indexnow -- --changed` to submit the URLs whose sitemap `lastmod` is today, or `npm run indexnow` to submit every sitemap URL. Add `--dry-run` to list them without sending.
