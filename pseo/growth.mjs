@@ -190,7 +190,7 @@ ${mark(90) ? `<h2>When does ${an(b.name)} ${name} stop growing?</h2>
 ${sizeChart.html}
 <p>${heavierNames.length ? `${esc(heavierNames.join(', '))} ${heavierNames.length > 1 ? 'outweigh' : 'outweighs'} ${an(b.name)} ${name}` : `${b.plural_name} top this group`}${lighter.length ? `; ${esc(lighter.join(', '))} ${heavierNames.length ? 'come' : 'all come'} in lighter` : ''}.</p>
 <h2>${name} size and litters</h2>
-${facts('breed_id', b.id, ['size'], ctx)}
+${facts('breed_id', b.id, ['size', 'growth'], ctx)}
 ${table(`${b.name} records`, ['Measure', b.name], rows)}
 <p class="source-note">Text: ${factCredit('breed_id', b.id, ctx)}</p>
 <h2>Questions about ${name} puppy weight</h2>

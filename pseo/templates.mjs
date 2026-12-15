@@ -196,6 +196,12 @@ ${spreadChart.html}
 <p>Among these animals, the first birthday means very different things. A one-year-old mouse is middle-aged, a one-year-old guinea pig is a young adult, and a one-year-old ball python is years from breeding. A single multiplier cannot cover that, so each calculator uses its own species’ maturity age and lifespan.</p>
 <p>The pattern is loosely tied to size in mammals, where mice and hamsters live shorter lives than rabbits and chinchillas. It breaks down across groups: a budgie weighs about as much as a mouse and can live several times longer, and a box turtle outlasts nearly everything else kept at home.</p>
 ${visualRegion('visual-small-pet-age-one', ctx, hubFiles)}
+<p>${(() => {
+    const byTop = [...subs].sort((x, y) => Number(x.s.lifespan_max_y) - Number(y.s.lifespan_max_y));
+    const byOne = [...subs].sort((x, y) => humanAge(1, model(y.s)) - humanAge(1, model(x.s)));
+    const [short, long, fast, slow] = [byTop[0].s, byTop.at(-1).s, byOne[0].s, byOne.at(-1).s];
+    return `Typical lifespans on these pages run from ${Number(short.lifespan_max_y)} years for ${esc(lc(short.plural_name))} to ${Number(long.lifespan_max_y)} for ${esc(lc(long.plural_name))}. At the first birthday ${an(lc(fast.common_name))} ${esc(lc(fast.common_name))} is already about ${n0(humanAge(1, model(fast)))} in human years, while ${an(lc(slow.common_name))} ${esc(lc(slow.common_name))} is about ${n0(humanAge(1, model(slow)))}.`;
+  })()}</p>
 <h2>Where dogs and cats fit</h2>
 <p>Dogs and cats have better-studied curves of their own. Use the ${link(ctx.byPath.get('/dog-age-calculator/'), 'dog age calculator')} or the ${link(ctx.byPath.get('/cat-age-calculator/'), 'cat age calculator')} for those.</p>
 ${faqHtml(faq)}
