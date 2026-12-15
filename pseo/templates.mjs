@@ -1,7 +1,7 @@
 // Page bodies. Each builder takes the page row plus context and returns { title, h1, description, lede, crumbs, body, nodes }.
 import { site } from './config.mjs';
 import { esc, footerHtml, header } from './chrome.mjs';
-import { cite, conditionName, ext, factCredit, facts, faqHtml, link, pct, photo, stageTable, table } from './html.mjs';
+import { cite, conditionName, ext, factCredit, facts, faqHtml, link, pct, photo, relatedNav, stageTable, table } from './html.mjs';
 import { abs, breadcrumbList, collectionPage, faqPage, graph, webApplication } from './jsonld.mjs';
 import { model, sentence } from './sync.mjs';
 import { MATURITY_HUMAN, RECORD_HUMAN, TOP_HUMAN, formatAge, humanAge, stageAt, stages } from '../assets/pet-age-model.mjs';
@@ -96,8 +96,10 @@ export function speciesPage(page, ctx) {
   const name = lc(s.common_name);
   const rows = ctx.ageMap.filter((r) => r.species_id === s.id);
   const group = ctx.pages.filter((p) => p.parent_id === page.parent_id && p.id !== page.id);
-  const sameGroup = group.filter((p) => ctx.species.get(p.species_id).group_name === s.group_name);
-  const related = [...sameGroup, ...group.filter((p) => !sameGroup.includes(p))].slice(0, 3);
+  // The three species before and after this one, wrapping around, so every species page gets the same number of links.
+  const ring = [...group, page].sort((x, y) => x.path.localeCompare(y.path));
+  const i = ring.indexOf(page);
+  const related = [-3, -2, -1, 1, 2, 3].map((d) => ring[(i + d + ring.length) % ring.length]).filter((p, k, all) => p !== page && all.indexOf(p) === k);
   const senior = stages(m)[3];
   const h1 = `${sentence(s.common_name)} age calculator`;
   const at = (a) => n0(humanAge(a, m));
@@ -116,7 +118,10 @@ ${facts('species_id', s.id, ['growth', 'health'], ctx)}
 ${speciesHealth(s, ctx)}
 <p class="source-note">Text: ${factCredit('species_id', s.id, ctx)}</p>
 ${facts('species_id', s.id, ['background'], ctx)}
-<p class="related-link">${related.map((p) => link(p, ctx.species.get(p.species_id).common_name)).join(' · ')} · ${link(ctx.byPath.get('/small-pet-age-calculator/'), 'All small pets')}</p>`;
+${relatedNav([
+  { label: 'Other small pets', links: related.map((p) => [p.path, `${sentence(ctx.species.get(p.species_id).common_name)} age calculator`]) },
+  { label: 'More from AgePaws', links: [['/small-pet-age-calculator/', 'All small pet age calculators'], ['/methodology/', 'How the human-year scale works']] },
+])}`;
 
   const description = `Convert ${name} years to human years. ${sentence(s.plural_name)} typically live ${s.lifespan_note}; see the age chart, life stages, and published facts.`;
   return {

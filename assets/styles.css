@@ -2573,3 +2573,46 @@ tbody td:first-child {
 
 .curve-band { fill: var(--bg-lav); }
 .curve-line--alt { stroke: var(--muted); }
+
+/* Related pages, below generated pages and inside the dog guides */
+.related-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px 28px;
+  margin: 34px 0 8px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-soft);
+}
+
+.related-nav .related-title {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.related-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-nav li {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+}
+
+.related-nav a {
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.related-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

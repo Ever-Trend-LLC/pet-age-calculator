@@ -2,7 +2,7 @@
 import { query, recordset, run } from './db.mjs';
 import { esc } from './chrome.mjs';
 import { collectionPage, webApplication } from './jsonld.mjs';
-import { cite, factCredit, facts, link, pct, photo, table } from './html.mjs';
+import { cite, factCredit, facts, link, pct, photo, relatedNav, table } from './html.mjs';
 import { LB, at, show } from '../assets/growth-model.mjs';
 
 // Adult-weight limits in kg of the size groups in Salt et al. 2017.
@@ -133,7 +133,7 @@ export function breedWeightPage(page, ctx) {
     ...(heavy ? [['Overweight adults', `${pct(heavy.percent)} of ${heavy.sample.toLocaleString('en-US')} at UK vets (${cite(ctx.sources.get(heavy.source_id))})`]] : []),
   ];
   const peers = ctx.breeds.filter((o) => o.growth_group && o.id !== b.id)
-    .sort((x, y) => Math.abs(middle(adult(x).m) - middle(a.m)) - Math.abs(middle(adult(y).m) - middle(a.m)) || x.sort_order - y.sort_order).slice(0, 3);
+    .sort((x, y) => Math.abs(middle(adult(x).m) - middle(a.m)) - Math.abs(middle(adult(y).m) - middle(a.m)) || x.sort_order - y.sort_order).slice(0, 6);
   const mid = (middle(a.m) + middle(a.f)) / 2;
   const half = weeksTo(g.both, 50);
 
@@ -155,7 +155,11 @@ ${photo('breed_id', b.id, ctx)}
 ${facts('breed_id', b.id, ['size'], ctx)}
 ${table(`${b.name} records`, ['Measure', b.name], rows)}
 <p class="source-note">Text: ${factCredit('breed_id', b.id, ctx)}</p>
-<p class="related-link">${link(agePage(b, ctx), `${b.merged_into_id ? 'Miniature and Toy Poodle' : b.name} age in human years`)} · ${peers.map((o) => link(weightPage(o, ctx), `${o.name} puppy`)).join(' · ')}</p>`;
+${relatedNav([
+  { label: `More on the ${b.name}`, links: [[agePage(b, ctx).path, `${b.merged_into_id ? 'Miniature and Toy Poodle' : b.name} age in human years`]] },
+  { label: 'Puppies of a similar size', links: peers.map((o) => [weightPage(o, ctx).path, `${o.name} puppy weight`]) },
+  { label: 'Puppy tools', links: ['/puppy-weight-calculator/', '/puppy-age-calculator/', '/dog-age-calculator-by-breed/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+])}`;
 
   const description = `${b.name} puppy weight by age from 8 weeks to 18 months, with an adult weight calculator. Adult range: ${b.weight_note}.`;
   return {
@@ -205,7 +209,11 @@ ${table('Adult weight, and typical puppy weight in lb', ['Breed', 'Adult weight'
 <p>We calculated the curves from ${Number(total).toLocaleString('en-US')} weights in the US Banfield Pet Hospital records published with ${cite(src('salt-2017-data'))}. We kept healthy purebred dogs in normal body condition as adults, and divided each puppy weight by the same dog’s weight after its second birthday. The breed charts multiply the median share by the breed’s AKC weight range.</p>
 <p>The calculator divides your puppy’s weight by that share. With no breed selected, it uses the size group whose curve fits best. Early neutering shifted growth only slightly in the same study.</p>
 <p>Data: ${cite(src('salt-2017-data'))}, CC BY 4.0. A puppy whose weight stalls or drops needs a vet, whatever the chart says.</p>
-<p class="related-link">${link(ctx.byPath.get('/puppy-age-calculator/'))} · ${link(ctx.byPath.get('/dog-age-calculator-by-breed/'))} · ${link(ctx.byPath.get('/kitten-weight-calculator/'))}</p>`;
+${relatedNav([
+  { label: 'Dog tools', links: ['/puppy-age-calculator/', '/dog-age-calculator-by-breed/', '/dog-age-calculator/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+  { label: 'Guides', links: ['/blog/how-long-do-dogs-live/', '/blog/how-to-tell-how-old-a-dog-is/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+  { label: 'Cats', links: ['/kitten-weight-calculator/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+])}`;
   const description = `Estimate a puppy’s adult weight from its age and weight now, and see weight charts by age for ${breeds.length} breeds, built from US vet records.`;
   return {
     h1, body, description, title: 'Puppy Weight Calculator and Growth Charts by Breed', lede: 'How big your puppy will get, from its age and weight today.',
@@ -238,7 +246,11 @@ ${figures('Median weight in kg, with the range of the middle 80%', ['Age', 'Male
 <p>These are medians from ${n.toLocaleString('en-US')} weights of healthy, unneutered domestic shorthair kittens seen at US Banfield Pet Hospitals. All were in ideal condition as young adults (${cite(src)}, CC BY 3.0). Few kittens were weighed between seven and ten months, so that stretch is less certain.</p>
 <p>The data cover one type of cat. Large breeds such as the Maine Coon will run heavier, and neutered cats were not included. The calculator does not predict adult weight, because too few kittens in the records were weighed again as adults.</p>
 <p>A kitten that loses weight or stops gaining should see a vet.</p>
-<p class="related-link">${link(ctx.byPath.get('/kitten-age-calculator/'))} · ${link(ctx.byPath.get('/cat-age-calculator/'))} · ${link(ctx.byPath.get('/puppy-weight-calculator/'))}</p>`;
+${relatedNav([
+  { label: 'Cat tools', links: ['/kitten-age-calculator/', '/cat-age-calculator/', '/cat-years-to-human-years/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+  { label: 'Guides', links: ['/blog/cat-lifespan/', '/blog/senior-cat-care/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+  { label: 'Dogs', links: ['/puppy-weight-calculator/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+])}`;
   const description = 'Kitten weight chart by age from 8 weeks to 18 months, male and female, in pounds and kilograms. Check where your kitten sits in the normal range.';
   return { h1, body, description, title: 'Kitten Weight Calculator and Chart by Age', lede: 'Typical weight from 8 weeks to 18 months, and where your kitten sits in the range.', script: '/assets/kitten-weight.js', nodes: [webApplication({ path: page.path, h1, description })] };
 }

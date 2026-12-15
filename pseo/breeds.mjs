@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { query, recordset, run } from './db.mjs';
 import { esc } from './chrome.mjs';
 import { abs, faqPage, webApplication } from './jsonld.mjs';
-import { cite, conditionName, factCredit, facts, link, pct, photo, stageTable, table } from './html.mjs';
+import { cite, conditionName, factCredit, facts, link, pct, photo, relatedNav, stageTable, table } from './html.mjs';
 import { weightPage } from './growth.mjs';
 import { RATES, dogHuman, dogStageAt, seniorFrom } from '../assets/dog-age-model.mjs';
 import { formatAge } from '../assets/pet-age-model.mjs';
@@ -153,7 +153,7 @@ export function breedPage(page, ctx) {
   const at = (a) => n0(dogHuman(a, b.size));
   const ages = Array.from({ length: b.max }, (_, i) => i + 1);
   const peers = ctx.breeds.filter((o) => o.size === b.size && o.id !== b.id && !o.merged_into_id)
-    .sort((x, y) => Math.abs(x.mid - b.mid) - Math.abs(y.mid - b.mid) || x.sort_order - y.sort_order).slice(0, 3);
+    .sort((x, y) => Math.abs(x.mid - b.mid) - Math.abs(y.mid - b.mid) || x.sort_order - y.sort_order).slice(0, 6);
   const start = Math.max(1, Math.round(b.mid / 2));
   const to = (path, label) => link(ctx.byPath.get(path), label);
   const measure = (metric) => ctx.measures.find((m) => m.breed_id === b.id && m.metric === metric);
@@ -167,7 +167,9 @@ export function breedPage(page, ctx) {
   const median = own ? Number(own.median_y) : null;
   const rank = own ? ranked.filter((s) => Number(s.median_y) > median).length + 1 : null;
   const spot = ranked.indexOf(own);
-  const beside = own ? [ranked[spot - 1], ranked[spot + 1]].filter(Boolean).map((s) => `${esc(s.name)} (${Number(s.median_y).toFixed(1)})`).join(' and ') : '';
+  // Neighbors that have their own page on the site are linked.
+  const named = (s) => { const o = s.breed_id && ctx.breeds.find((x) => x.id === s.breed_id); const p = o && pageOf(o, ctx); return p ? link(p, s.name) : esc(s.name); };
+  const beside = own ? [ranked[spot - 1], ranked[spot + 1]].filter(Boolean).map((s) => `${named(s)} (${Number(s.median_y).toFixed(1)})`).join(' and ') : '';
 
   const measures = [
     ['Life expectancy', `${b.life} (<a href="https://www.akc.org/dog-breeds/${b.slug}/" rel="noopener">AKC</a>)`],
@@ -252,7 +254,12 @@ ${healthSections(b, ctx)}
 <div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 ${background ? `<h2>Where the ${name} comes from</h2>\n${background}` : ''}
 <p class="source-note">Text: ${factCredit('breed_id', b.id, ctx)}</p>
-<p class="related-link">${peers.map((o) => link(pageOf(o, ctx), o.name)).join(' · ')} · ${weightPage(b, ctx) ? link(weightPage(b, ctx), `${b.name} puppy weight`) : to('/blog/senior-dog-care/')}</p>`;
+${relatedNav([
+  { label: `More on the ${b.name}`, links: [...(weightPage(b, ctx) ? [[weightPage(b, ctx).path, `${b.name} puppy weight chart`]] : []), ['/dog-age-calculator-by-breed/', 'All breed age charts']] },
+  { label: `Other ${b.size} breeds`, links: peers.map((o) => [pageOf(o, ctx).path, `${o.name} age`]) },
+  { label: 'Dog age tools', links: ['/dog-age-calculator/', '/dog-years-to-human-years/', '/puppy-age-calculator/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+  { label: 'Guides', links: ['/blog/how-long-do-dogs-live/', '/blog/senior-dog-care/', '/blog/how-to-tell-how-old-a-dog-is/'].filter((p) => ctx.byPath.has(p)).map((p) => [p, ctx.byPath.get(p).nav_label]) },
+])}`;
 
   const description = `${b.name} age in human years, by year. Typical life expectancy is ${b.life}, and the senior stage starts at about ${formatAge(b.senior)}.`;
   const img = ctx.images.find((i) => i.breed_id === b.id);
@@ -268,8 +275,16 @@ ${background ? `<h2>Where the ${name} comes from</h2>\n${background}` : ''}
   };
 }
 
+/** Breed age pages grouped by size, for the dog guides. `note` gives the text after each breed name. */
+const breedNav = (ctx, label, note) => relatedNav(SIZES.map((size) => ({
+  label: `${size[0].toUpperCase()}${size.slice(1)} breeds, ${BAND[size]}`,
+  links: ctx.breeds.filter((b) => b.size === size && !b.merged_into_id).sort((x, y) => x.name.localeCompare(y.name)).map((b) => [pageOf(b, ctx).path, `${b.name}: ${note(b)}`]),
+})), label);
+
 /** Blocks the generator owns inside handwritten pages, between <!-- pseo:name --> and <!-- /pseo:name -->. */
 export const regions = {
+  'breed-lifespan-nav': (ctx) => breedNav(ctx, 'Lifespan by breed', (b) => b.life),
+  'breed-senior-nav': (ctx) => breedNav(ctx, 'Senior age by breed', (b) => `senior from ${formatAge(b.senior)}`),
   'breed-options': (ctx) => `<option value="">Choose a breed</option>${[...ctx.breeds].sort((a, b) => a.name.localeCompare(b.name)).map((b) => `<option value="${b.slug}" data-size="${b.size}">${esc(b.name)}</option>`).join('')}`,
   'breed-index': (ctx) => `<h2 id="breeds">Age charts for ${ctx.breeds.length} breeds</h2>
 <p>Each breed page has its own calculator, a year-by-year chart, and the age the senior stage begins, worked out from that breed’s life expectancy.</p>

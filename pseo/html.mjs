@@ -16,6 +16,9 @@ export const stageTable = (caption, head, rows) => {
   return `<div class="table-wrap"><table class="stage-table"><caption>${esc(caption)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>${groups
     .map((g) => `<tbody><tr class="stage-row"><th scope="rowgroup" colspan="${head.length}">${esc(g.stage)}</th></tr>${g.rows.join('')}</tbody>`).join('')}</table></div>`;
 };
+/** Grouped links to related pages. A <nav>, so the audit treats it as navigation, not page copy. `groups` is [{ label, links: [[href, text]] }]. */
+export const relatedNav = (groups, label = 'Related pages') => `<nav class="related-nav" aria-label="${esc(label)}">${groups.filter((g) => g.links.length)
+  .map((g) => `<div class="related-group"><p class="related-title">${esc(g.label)}</p><ul>${g.links.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join('')}</ul></div>`).join('')}</nav>`;
 export const faqHtml = (faq) => `<h2>Questions</h2>\n<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 
 function licenseLink(license) {

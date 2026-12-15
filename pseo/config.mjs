@@ -9,7 +9,7 @@ export const site = {
   themeColor: '#4F46E5',
   titleTemplate: '%s | AgePaws',
   // Appended to /assets/*.css|js URLs, which are served as immutable. Bump when one of those files changes.
-  assetVersion: '2026121303',
+  assetVersion: '2026121501',
   db: { container: 'agepaws-db', user: 'agepaws', name: 'agepaws' },
 };
 
