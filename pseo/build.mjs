@@ -62,6 +62,7 @@ for (const p of pages) {
   }
   const parts = templateFor(p)(p, ctx);
   p.html = renderPage(p, parts, ctx);
+  p.files = parts.files;
   // lastmod follows the page's own content, so a header or footer edit does not bump every date.
   const hash = createHash('sha256').update(JSON.stringify([parts.title, parts.description, parts.lede, parts.body])).digest('hex').slice(0, 16);
   if (hash !== p.content_hash) {
@@ -96,6 +97,8 @@ function sitemaps() {
 }
 
 const files = Object.fromEntries(pages.map((p) => [fileFor(p.path), p.html]));
+// Files a template generates next to its page, such as chart images.
+for (const p of pages) for (const [rel, body] of p.files ?? []) files[path.join(ROOT, rel)] = body;
 for (const [name, body] of Object.entries(sitemaps())) files[path.join(ROOT, name)] = body;
 files[path.join(ROOT, 'redirects.json')] = JSON.stringify(Object.fromEntries(redirectRows.map((r) => [r.from_path, [r.code, r.to_path]])), null, 2) + '\n';
 
