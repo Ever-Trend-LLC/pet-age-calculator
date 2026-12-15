@@ -3,6 +3,7 @@ import { site } from './config.mjs';
 import { esc, footerHtml, header } from './chrome.mjs';
 import { cite, conditionName, ext, factCredit, facts, faqHtml, link, pct, photo, relatedNav, stageTable, table } from './html.mjs';
 import { abs, breadcrumbList, collectionPage, faqPage, graph, webApplication } from './jsonld.mjs';
+import { barChart, chartImage, svgFile } from './charts.mjs';
 import { model, sentence } from './sync.mjs';
 import { MATURITY_HUMAN, RECORD_HUMAN, TOP_HUMAN, formatAge, humanAge, stageAt, stages } from '../assets/pet-age-model.mjs';
 
@@ -21,19 +22,29 @@ function curve(s) {
   const xs = Array.from({ length: Math.floor(m.top / step) + 1 }, (_, i) => i * step);
   const senior = m.top * 0.75;
   const name = lc(s.common_name);
-  return `<figure class="age-curve">
-<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Line chart: ${esc(name)} age against human years. ${n0(MATURITY_HUMAN)} at maturity, ${n0(humanAge(m.top / 2, m))} at ${formatAge(m.top / 2)}, 80 at ${formatAge(m.top)}.">
-<rect class="curve-senior" x="${f(x(senior))}" y="${t}" width="${f(x(m.top) - x(senior))}" height="${h - t - b}"/>
+  const svg = svgFile(w, h, `<rect class="curve-senior" x="${f(x(senior))}" y="${t}" width="${f(x(m.top) - x(senior))}" height="${h - t - b}"/>
 ${[0, 20, 40, 60, 80].map((v) => `<line class="curve-grid" x1="${l}" x2="${w - r}" y1="${f(y(v))}" y2="${f(y(v))}"/><text class="curve-tick" x="${l - 8}" y="${f(y(v) + 4)}" text-anchor="end">${v}</text>`).join('')}
 ${xs.map((a) => `<text class="curve-tick" x="${f(x(a))}" y="${h - b + 18}" text-anchor="middle">${a}</text>`).join('')}
 <polyline class="curve-line" points="${f(x(0))},${f(y(0))} ${f(x(m.maturity))},${f(y(MATURITY_HUMAN))} ${f(x(m.top))},${f(y(TOP_HUMAN))}"/>
 <circle class="curve-dot" cx="${f(x(m.maturity))}" cy="${f(y(MATURITY_HUMAN))}" r="5"/>
 <text class="curve-label" x="${f(x(m.maturity) + 12)}" y="${f(y(MATURITY_HUMAN) + 16)}">Maturity</text>
 <text class="curve-label" x="${f((x(senior) + x(m.top)) / 2)}" y="${h - b - 10}" text-anchor="middle">Senior</text>
-<text class="curve-tick" x="${f((l + w - r) / 2)}" y="${h - 6}" text-anchor="middle">${esc(sentence(s.common_name))} age in years</text>
-</svg>
-<figcaption>${esc(sentence(s.common_name))}, birth to ${m.top}</figcaption>
-</figure>`;
+<text class="curve-tick" x="${f((l + w - r) / 2)}" y="${h - 6}" text-anchor="middle">${esc(sentence(s.common_name))} age in years</text>`);
+  return chartImage(`/assets/images/charts/${s.slug}-age-chart.svg`, svg, w, h,
+    `${sentence(s.common_name)} age chart: ${n0(MATURITY_HUMAN)} human years at maturity, ${n0(humanAge(m.top / 2, m))} at ${formatAge(m.top / 2)}, 80 at ${formatAge(m.top)}`,
+    `${esc(sentence(s.common_name))} age curve, senior ${esc(lc(s.common_name))} years shaded`);
+}
+
+/** Typical top lifespan of this species among the small pets on the site, as a bar chart image. */
+function lifespanChart(s, ctx) {
+  const all = [...ctx.species.values()].map((x) => ({ name: sentence(x.common_name), value: Number(x.lifespan_max_y) })).sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
+  const own = sentence(s.common_name);
+  const i = all.findIndex((x) => x.name === own);
+  const start = Math.max(0, Math.min(i - 3, all.length - 7));
+  const rows = all.slice(start, start + 7);
+  const { svg, w, h } = barChart(rows, own, 'Top of the typical lifespan, years', (v) => String(v));
+  return { rows, own, ...chartImage(`/assets/images/charts/${s.slug}-lifespan.svg`, svg, w, h,
+    `${own} lifespan compared with other small pets: up to ${Number(s.lifespan_max_y)} years`, `${esc(own)} lifespan in purple`) };
 }
 
 function calculator(s) {
@@ -104,32 +115,58 @@ export function speciesPage(page, ctx) {
   const h1 = `${sentence(s.common_name)} age calculator`;
   const at = (a) => n0(humanAge(a, m));
 
+  const Name = sentence(s.common_name);
+  const Plural = sentence(s.plural_name);
+  const ageChart = curve(s);
+  const life = lifespanChart(s, ctx);
+  const traits = new Map(ctx.traits.filter((x) => x.species_id === s.id).map((x) => [x.trait, Number(x.value)]));
+  const mid = Math.max(0.5, Math.round(m.top / 2));
+  const background = facts('species_id', s.id, ['background'], ctx);
+  const care = facts('species_id', s.id, ['size'], ctx);
+  const faq = [
+    [`How old is a ${formatAge(mid)} ${name} in human years?`, `${at(mid)} human years for that ${name}.`],
+    [`When is ${an(name)} ${name} fully grown?`, `${Plural} mature at ${s.maturity_note} (${name} maturity = ${MATURITY_HUMAN} human years).`],
+    ...(traits.has('adult_weight_g') ? [[`How much does an adult ${name} weigh?`, `${grams(traits.get('adult_weight_g'))}, ${name} adult mean (AnAge).`]] : []),
+    ...(traits.has('litter_size') ? [[`How many young does ${an(name)} ${name} have?`, `${traits.get('litter_size')} per ${name} litter${traits.has('litters_per_year') ? `; ${traits.get('litters_per_year')} ${name} litters yearly` : ''} (AnAge).`]] : []),
+  ];
+
   const body = `${calculator(s)}
 ${photo('species_id', s.id, ctx)}
 ${factsTable(s, ctx)}
-<h2>${esc(sentence(s.common_name))} years to human years</h2>
-${stageTable(`Human years by age, ${name}`, [sentence(s.common_name), 'Human'], rows.map((r) => [r.life_stage, formatAge(Number(r.pet_age_y)), n0(r.human_age_y)]))}
-${curve(s)}
+<h2>${esc(Name)} age calculator chart: years to human years</h2>
+${stageTable(`Human years by age, ${name}`, [Name, 'Human'], rows.map((r) => [r.life_stage, formatAge(Number(r.pet_age_y)), n0(r.human_age_y)]))}
+${ageChart.html}
 <h2>When is ${an(name)} ${esc(name)} old?</h2>
-<p>${esc(sentence(s.plural_name))} are senior from ${formatAge(senior.start)}, about ${at(senior.start)} in ${link(ctx.byPath.get('/methodology/'), 'human years')}.</p>
+<p>${esc(Plural)} are senior from ${formatAge(senior.start)}, about ${at(senior.start)} in ${link(ctx.byPath.get('/methodology/'), 'human years')}.</p>
 ${facts('species_id', s.id, ['lifespan'], ctx)}
-<h2>${esc(sentence(s.common_name))} growth and health</h2>
+<h2>${esc(Name)} lifespan against other small pets</h2>
+${life.html}
+<h2>${esc(Name)} growth and health</h2>
 ${facts('species_id', s.id, ['growth', 'health'], ctx)}
 ${speciesHealth(s, ctx)}
+${care ? `<h2>${esc(Name)} size, habits and care</h2>
+${care}` : ''}
+<h2>Questions about ${esc(name)} age</h2>
+<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+${background ? `<h2>Where ${esc(lc(s.plural_name))} come from</h2>\n${background}` : ''}
 <p class="source-note">Text: ${factCredit('species_id', s.id, ctx)}</p>
-${facts('species_id', s.id, ['background'], ctx)}
 ${relatedNav([
   { label: 'Other small pets', links: related.map((p) => [p.path, `${sentence(ctx.species.get(p.species_id).common_name)} age calculator`]) },
   { label: 'More from AgePaws', links: [['/small-pet-age-calculator/', 'All small pet age calculators'], ['/methodology/', 'How the human-year scale works']] },
 ])}`;
 
-  const description = `Convert ${name} years to human years. ${sentence(s.plural_name)} typically live ${s.lifespan_note}; see the age chart, life stages, and published facts.`;
+  const description = `${Name} age calculator: convert ${name} years to human years. ${Plural} typically live ${s.lifespan_note}; see the age chart, life stages and facts.`;
+  const img = ctx.images.find((x) => x.species_id === s.id);
   return {
     h1, description, body,
     title: `${s.common_name} Age Calculator: Human Years Chart`,
-    lede: `${sentence(s.plural_name)} live ${s.lifespan_note}. Record: ${Number(s.record_max_y)}.`,
+    lede: `${Name} age calculator: convert ${an(name)} ${name}’s age to human years, up to the ${Number(s.record_max_y)}-year ${name} record.`,
     script: '/assets/pet-age.js',
-    nodes: [webApplication({ path: page.path, h1, description })],
+    files: [ageChart.file, life.file],
+    nodes: [
+      { ...webApplication({ path: page.path, h1, description }), image: [...(img ? [abs(`/${img.file_path}`)] : []), ageChart.src, life.src] },
+      faqPage(faq),
+    ],
   };
 }
 
