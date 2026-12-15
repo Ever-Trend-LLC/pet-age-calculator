@@ -1,7 +1,8 @@
 // Dog breed age pages: /dog-age/{breed}/, plus the generated blocks inside the handwritten breed hub.
+import { createHash } from 'node:crypto';
 import { query, recordset, run } from './db.mjs';
 import { esc } from './chrome.mjs';
-import { webApplication } from './jsonld.mjs';
+import { abs, faqPage, webApplication } from './jsonld.mjs';
 import { cite, conditionName, factCredit, facts, link, pct, photo, stageTable, table } from './html.mjs';
 import { weightPage } from './growth.mjs';
 import { RATES, dogHuman, dogStageAt, seniorFrom } from '../assets/dog-age-model.mjs';
@@ -34,6 +35,21 @@ export function syncDogBreeds(breeds) {
 
 const pageOf = (b, ctx) => ctx.pages.find((p) => p.breed_id === (b.merged_into_id ?? b.id) && p.path.startsWith('/dog-age/'));
 
+// Charts ship as standalone SVG files under /assets/, so they are real images: indexable, with alt text, and cached.
+// /assets/ is served immutable, so the URL carries a hash of the file.
+const SVG_STYLE = `<style>text{font-family:Manrope,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.g{stroke:#e9e7f5;stroke-width:1}.t{fill:#767390;font-size:13px;font-weight:600}.l{fill:#4a4762;font-size:13px;font-weight:700}.c{fill:none;stroke:#5b4cf5;stroke-width:3;stroke-linejoin:round}.s{fill:#f1efff}.b{fill:#dcd8f3}.o{fill:#5b4cf5}.v{fill:#332a86;font-size:13px;font-weight:700}</style>`;
+const svgFile = (w, h, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${SVG_STYLE}<rect width="${w}" height="${h}" fill="#fff"/>${inner}</svg>\n`;
+
+/** A chart file plus the <figure> that shows it. Returns { file: [path, svg], html }. */
+function chartImage(path, svg, w, h, alt, caption) {
+  const v = createHash('sha256').update(svg).digest('hex').slice(0, 10);
+  return {
+    file: [path, svg],
+    src: abs(path),
+    html: `<figure class="species-photo chart-image"><img src="${path}?v=${v}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${caption}</figcaption></figure>`,
+  };
+}
+
 function curve(b) {
   const [w, h, l, r, t, bt] = [720, 300, 46, 18, 18, 44];
   const yMax = Math.ceil(dogHuman(b.max, b.size) / 20) * 20;
@@ -42,17 +58,33 @@ function curve(b) {
   const grid = Array.from({ length: yMax / 20 + 1 }, (_, i) => i * 20);
   const step = b.max > 10 ? 2 : 1;
   const ages = Array.from({ length: Math.floor(b.max / step) + 1 }, (_, i) => i * step);
-  return `<figure class="age-curve">
-<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Line chart: ${esc(b.name)} age against human years. 15 at one year, 24 at two, ${n0(dogHuman(b.max, b.size))} at ${b.max}. Senior from ${formatAge(b.senior)}.">
-<rect class="curve-senior" x="${x(b.senior)}" y="${t}" width="${(x(b.max) - x(b.senior)).toFixed(1)}" height="${h - t - bt}"/>
-${grid.map((v) => `<line class="curve-grid" x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}"/><text class="curve-tick" x="${l - 8}" y="${(Number(y(v)) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}
-${ages.map((a) => `<text class="curve-tick" x="${x(a)}" y="${h - bt + 18}" text-anchor="middle">${a}</text>`).join('')}
-<polyline class="curve-line" points="${[0, 1, 2, b.max].map((a) => `${x(a)},${y(dogHuman(a, b.size))}`).join(' ')}"/>
-<text class="curve-label" x="${((Number(x(b.senior)) + Number(x(b.max))) / 2).toFixed(1)}" y="${h - bt - 10}" text-anchor="middle">Senior</text>
-<text class="curve-tick" x="${((l + w - r) / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle">Dog age in years</text>
-</svg>
-<figcaption>${esc(b.name)}, birth to ${b.max}</figcaption>
-</figure>`;
+  const svg = svgFile(w, h, `<rect class="s" x="${x(b.senior)}" y="${t}" width="${(x(b.max) - x(b.senior)).toFixed(1)}" height="${h - t - bt}"/>
+${grid.map((v) => `<line class="g" x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}"/><text class="t" x="${l - 8}" y="${(Number(y(v)) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join('')}
+${ages.map((a) => `<text class="t" x="${x(a)}" y="${h - bt + 18}" text-anchor="middle">${a}</text>`).join('')}
+<polyline class="c" points="${[0, 1, 2, b.max].map((a) => `${x(a)},${y(dogHuman(a, b.size))}`).join(' ')}"/>
+<text class="l" x="${((Number(x(b.senior)) + Number(x(b.max))) / 2).toFixed(1)}" y="${h - bt - 10}" text-anchor="middle">Senior</text>
+<text class="t" x="${((l + w - r) / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle">Dog age in years</text>`);
+  return chartImage(`/assets/images/charts/${b.slug}-age-chart.svg`, svg, w, h,
+    `${b.name} age chart: human years rise to 15 at one, 24 at two and ${n0(dogHuman(b.max, b.size))} at ${b.max}; senior from ${formatAge(b.senior)}`,
+    `${esc(b.name)} senior from ${formatAge(b.senior)} (shaded), birth to ${b.max}`);
+}
+
+/** Horizontal bars: median survival of this breed and its neighbors in the UK ranking, or AKC midpoints when the breed has no UK row. */
+function lifespanChart(b, rows, ownName, source) {
+  const [w, l, r, bar, gap, top] = [720, 230, 70, 24, 12, 16];
+  const h = top + rows.length * (bar + gap) + 30;
+  const max = Math.ceil(Math.max(...rows.map((x) => x.value)) / 2) * 2;
+  const x = (v) => l + (v / max) * (w - l - r);
+  const svg = svgFile(w, h, rows.map((row, i) => {
+    const y = top + i * (bar + gap);
+    const own = row.name === ownName;
+    return `<text class="${own ? 'v' : 'l'}" x="${l - 10}" y="${y + bar / 2 + 5}" text-anchor="end">${esc(row.name)}</text><rect class="${own ? 'o' : 'b'}" x="${l}" y="${y}" width="${(x(row.value) - l).toFixed(1)}" height="${bar}" rx="5"/><text class="${own ? 'v' : 't'}" x="${(x(row.value) + 8).toFixed(1)}" y="${y + bar / 2 + 5}">${row.value.toFixed(1)}</text>`;
+  }).join('') + `<text class="t" x="${l}" y="${h - 8}">Years, ${esc(source)}</text>`);
+  const pos = rows.findIndex((row) => row.name === ownName);
+  const near = rows.filter((row) => row.name !== ownName).slice(0, 2).map((row) => `${row.name} ${row.value.toFixed(1)}`).join(', ');
+  return chartImage(`/assets/images/charts/${b.slug}-lifespan.svg`, svg, w, h,
+    `${b.name} lifespan compared with other breeds: ${rows[pos].value.toFixed(1)} years against ${near}`,
+    `${esc(b.name)} in purple, ${rows[pos].value.toFixed(1)} years`);
 }
 
 /** Where the breed's life expectancy falls among the breeds on the site. */
@@ -149,6 +181,47 @@ export function breedPage(page, ctx) {
     ...(measure('dap_no_condition_pct') && b.slug !== 'poodle-standard' ? [['No illness reported', `${pct(val('dap_no_condition_pct'))} of ${val('dap_dogs').toLocaleString('en-US')} US dogs (${from('dap_dogs')})`]] : []),
   ];
 
+  // Unused until now: the body-system rows, the UK age profile and the Dog Aging Project means.
+  const rows = ctx.conditions.filter((c) => c.breed_id === b.id);
+  const byShare = (list) => [...list].sort((x, y) => y.percent - x.percent);
+  const systems = byShare(rows.filter((c) => c.level === 'group' && !/^mass/i.test(c.name))).slice(0, 10);
+  const vet = byShare(rows.filter((c) => c.level === 'disorder'));
+  const reported = byShare(rows.filter((c) => c.level === 'reported'));
+  const deaths = rows.filter((c) => c.level === 'death' && !VAGUE.test(c.name));
+  const firstDeaths = deaths.filter((c) => ctx.sources.get(c.source_id).slug !== 'pmc6191922');
+  const causes = byShare(firstDeaths.length ? firstDeaths : deaths);
+  const label = (src) => (src.citation ?? src.name).split(',')[0].replace(' et al.', '');
+  const plural = esc(b.plural_name);
+  const human = (a) => n0(dogHuman(Number(a), b.size));
+  const lc = (s) => conditionName(s).toLowerCase();
+
+  // Lifespan chart: the breed among its neighbors in the UK ranking, or among same-size breeds by AKC midpoint.
+  const around = (list, i) => list.slice(Math.max(0, Math.min(i - 3, list.length - 7)), Math.max(0, Math.min(i - 3, list.length - 7)) + 7);
+  const sameSize = ctx.breeds.filter((o) => o.size === b.size && !o.merged_into_id).sort((x, y) => y.mid - x.mid || x.sort_order - y.sort_order);
+  const chart = own
+    ? lifespanChart(b, around(ranked, spot).map((s) => ({ name: s.name, value: Number(s.median_y) })), own.name, `median survival, ${label(ctx.sources.get(own.source_id))}`)
+    : lifespanChart(b, around(sameSize, sameSize.indexOf(b)).map((o) => ({ name: o.name, value: o.mid })), b.name, `${b.size} breeds, midpoint of AKC life expectancy`);
+  const ageChart = curve(b);
+
+  const uk = measure('uk_median_age_y');
+  const dap = measure('dap_mean_age_y');
+  const census = [
+    ...(uk ? [['UK median age', `${val('uk_median_age_y').toFixed(1)} years (${human(val('uk_median_age_y'))} human)`], ['UK share', `${pct(val('uk_share_pct'))} (${from('uk_median_age_y')})`]] : []),
+    ...(dap && b.slug !== 'poodle-standard' ? [['US enrolled', `${val('dap_dogs').toLocaleString('en-US')} ${plural} (${from('dap_mean_age_y')})`], ['US mean age', `${val('dap_mean_age_y').toFixed(1)} years`], ['US mean weight', kg(val('dap_mean_kg'))]] : []),
+  ];
+
+  const n2 = start * 2;
+  const faq = [
+    [`How long do ${b.plural_name} live?`, `${b.plural_name}: ${b.life} (AKC).${own ? ` ${pooled ? 'Poodles of all sizes' : `UK ${b.plural_name}`}: median ${median.toFixed(1)} years, ${own.dogs.toLocaleString('en-US')} dogs, ${ordinal(rank)} of ${ranked.length}.` : ''}`],
+    [`What is a ${n2}-year-old ${b.name} in human years?`, `${at(n2)}, ${an(dogStageAt(n2, b))} ${dogStageAt(n2, b).toLowerCase()} ${b.name}.`],
+    ...(measure('litter_size') ? [[`How big is ${an(b.name)} ${b.name} litter?`, `${val('litter_size').toFixed(1)} puppies on average, across ${val('litter_count')} Danish litters of ${b.plural_name}.`]] : []),
+    ...(vet.length ? [[`What health problems do ${b.plural_name} get?`, `${b.name} diagnoses at UK vets: ${vet.slice(0, 3).map((c) => `${lc(c.name)} ${pct(c.percent)}`).join(', ')}.`]]
+      : reported.length ? [[`What health problems do ${b.plural_name} get?`, `US ${b.name} owners reported ${reported.slice(0, 3).map((c) => `${lc(c.name)} ${pct(c.percent)}`).join(', ')}.`]] : []),
+    ...(causes.length ? [[`What do ${b.plural_name} die of?`, `${conditionName(causes[0].name)}, ${pct(causes[0].percent)} of ${b.name} deaths${causes[1] ? `; ${lc(causes[1].name)}, ${pct(causes[1].percent)}` : ''}.`]] : []),
+    ...(measure('adult_kg') ? [[`What does ${an(b.name)} ${b.name} weigh?`, `${kg(val('adult_kg'))} at UK vets. ${b.name} females ${val('adult_kg_f')} kg, males ${val('adult_kg_m')} kg; standard ${b.weight_note}.`]] : []),
+  ];
+  const background = facts('breed_id', b.id, ['background'], ctx);
+
   const body = `<div class="calc calc--dog-breed" data-size="${b.size}" data-senior="${b.senior}" data-top="${b.max}">
 <div class="calc-top"><span class="calc-kicker">${name} age</span></div>
 <form id="pet-age-form" novalidate><div class="age-row">
@@ -159,26 +232,39 @@ export function breedPage(page, ctx) {
 ${photo('breed_id', b.id, ctx)}
 <h2>${name} age chart</h2>
 ${stageTable(`Human years by age, ${b.name}`, ['Dog', 'Human', `% of ${b.mid} (AKC)`, ...(median ? [`% of ${median.toFixed(1)} (UK)`] : [])], ages.map((a) => [dogStageAt(a, b), String(a), at(a), n0((a / b.mid) * 100), ...(median ? [((a / median) * 100).toFixed(1)] : [])]))}
-${curve(b)}
+${ageChart.html}
 <h2 id="senior">When is ${an(b.name)} ${name} a senior?</h2>
 <p class="answer"><strong>From ${formatAge(b.senior)}</strong>, when ${an(b.name)} ${name} reaches ${at(b.senior)} in ${to('/methodology/', 'human years')}.</p>
-<h2>How long ${esc(b.plural_name)} live</h2>
+<h2>How long ${plural} live</h2>
 ${table(`${b.name} weight and lifespan`, ['Measure', b.name], measures)}
-${own ? `<p>By median survival, ${beside} are closest to ${pooled ? 'Poodles' : esc(b.plural_name)}, ${ordinal(rank)} of <a href="/methodology/#breed-data">${ranked.length}</a>.</p>` : `<p>${esc(standing(b, ctx.breeds))}</p>`}
 ${facts('breed_id', b.id, ['lifespan'], ctx)}
+<h2>${name} lifespan against other breeds</h2>
+${chart.html}
+${own ? `<p>By median survival, ${beside} are closest to ${pooled ? 'Poodles' : plural}, ${ordinal(rank)} of <a href="/methodology/#breed-data">${ranked.length}</a>.</p>` : `<p>${esc(standing(b, ctx.breeds))}</p>`}
+${census.length ? `<h2>${plural} in vet clinics today</h2>\n${table(`${b.name} patients`, ['Measure', b.name], census)}` : ''}
 <h2>${name} health and growth</h2>
 ${facts('breed_id', b.id, ['health', 'growth'], ctx)}
+${systems.length ? `<h2>Which body systems trouble ${plural} most</h2>
+${table(`${systems.find((c) => c.sample) ? `${systems.find((c) => c.sample).sample.toLocaleString('en-US')} ` : ''}${b.plural_name}, UK vets`, ['System', b.name], systems.map((c) => [esc(conditionName(c.name)), pct(c.percent)]))}
+<p>${cite(ctx.sources.get(systems[0].source_id))}</p>` : ''}
 ${healthSections(b, ctx)}
+<h2>Questions about ${plural}</h2>
+<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+${background ? `<h2>Where the ${name} comes from</h2>\n${background}` : ''}
 <p class="source-note">Text: ${factCredit('breed_id', b.id, ctx)}</p>
-${facts('breed_id', b.id, ['background'], ctx)}
 <p class="related-link">${peers.map((o) => link(pageOf(o, ctx), o.name)).join(' · ')} · ${weightPage(b, ctx) ? link(weightPage(b, ctx), `${b.name} puppy weight`) : to('/blog/senior-dog-care/')}</p>`;
 
   const description = `${b.name} age in human years, by year. Typical life expectancy is ${b.life}, and the senior stage starts at about ${formatAge(b.senior)}.`;
+  const img = ctx.images.find((i) => i.breed_id === b.id);
   return {
     h1: `${b.name} age in human years`, description, body, title: `${b.name} Age Chart in Human Years`,
-    lede: `${b.plural_name} typically live ${b.life}.`,
+    lede: `${b.name} age calculator: turn ${an(b.name)} ${b.name}’s years into human years. ${b.plural_name} typically live ${b.life}.`,
     script: '/assets/dog-breed-age.js',
-    nodes: [webApplication({ path: page.path, h1: `${b.name} age calculator`, description })],
+    files: [ageChart.file, chart.file],
+    nodes: [
+      { ...webApplication({ path: page.path, h1: `${b.name} age calculator`, description }), image: [...(img ? [abs(`/${img.file_path}`)] : []), ageChart.src, chart.src] },
+      faqPage(faq),
+    ],
   };
 }
 
