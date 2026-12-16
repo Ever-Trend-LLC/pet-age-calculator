@@ -295,7 +295,7 @@ export function renderPage(page, parts, ctx) {
 ${parts.body}
     </article></div></main>
 
-  ${footerHtml(ctx.byPath)}
+  ${footerHtml(ctx.byPath, page)}
   <script src="/assets/nav.js?v=${site.assetVersion}" defer></script>${parts.script ? `
   <script type="module" src="${parts.script}?v=${site.assetVersion}"></script>` : ''}
 </body>

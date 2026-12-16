@@ -51,7 +51,15 @@ export function header(page, byPath) {
   </header>`;
 }
 
-export function footerHtml(byPath) {
+/** Directory badges shown only in the homepage footer (badge-required free directories). */
+const HOME_BADGES = `
+      <div class="footer-badges">
+        <a href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40"></a>
+        <a href="https://findly.tools/agepaws?utm_source=agepaws&utm_medium=badge" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" /></a>
+        <a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge" /></a>
+      </div>`;
+
+export function footerHtml(byPath, page) {
   const cols = footer.map(([label, paths]) => `
         <div class="footer-col">
           <h3>${esc(label)}</h3>${paths.filter((p) => byPath.has(p)).map((p) => `
@@ -64,7 +72,7 @@ export function footerHtml(byPath) {
           <a class="footer-brand" href="/" aria-label="${site.brand} home"><span class="brand-mark" aria-hidden="true">${PAW}</span>${site.brand}</a>
           <p class="footer-blurb">${site.brand} converts pet ages into human years, with life stages, charts, and the sources behind each number.</p>
         </div>${cols}
-      </div>
+      </div>${page?.path === '/' ? HOME_BADGES : ''}
       <div class="footer-bottom">
         <p>Estimates only. ${site.brand} is for general information and is not veterinary advice. Always discuss health changes with your veterinarian.</p>
         <p>© 2026 ${site.company}</p>
@@ -81,6 +89,6 @@ export function applyChrome(html, page, byPath) {
     if (found.length !== 1) throw new Error(`${page.path}: expected one <${tag} class="${cls}">, found ${found.length}`);
     return src.replace(re, () => next);
   };
-  return swap(swap(html, 'header', 'site-header', header(page, byPath)), 'footer', 'site-footer', footerHtml(byPath))
+  return swap(swap(html, 'header', 'site-header', header(page, byPath)), 'footer', 'site-footer', footerHtml(byPath, page))
     .replace(/(\/assets\/(?:styles\.css|nav\.js))(?:\?v=\d+)?"/g, `$1?v=${site.assetVersion}"`);
 }
